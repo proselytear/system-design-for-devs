@@ -1,0 +1,19 @@
+{
+  "total_kopecks": null,
+  "orders_per_day": null,
+  "daily_rps": null,
+  "peak_rps": null,
+  "peak_in_mbps": null,
+  "peak_out_mbps": null,
+  "peak_mean_in_flight": null,
+  "acceptance_budget": null,
+  "speed_budget": null,
+  "downtime_seconds": null,
+  "two_attempts": {
+    "orders": null,
+    "jobs": null,
+    "fast_events": null
+  },
+  "changed_address": null,
+  "at_expiry": null
+}

@@ -1,0 +1,52 @@
+{
+  "profiles": {
+    "base": {
+      "orders_per_day": null,
+      "daily_rps": null,
+      "peak_rps": null,
+      "mean_at_120": null,
+      "mean_at_440": null,
+      "capacity_rps_integer": null
+    },
+    "S1": {
+      "orders_per_day": null,
+      "daily_rps": null,
+      "peak_rps": null,
+      "mean_at_120": null,
+      "mean_at_440": null,
+      "capacity_rps_integer": null
+    },
+    "S2": {
+      "orders_per_day": null,
+      "daily_rps": null,
+      "peak_rps": null,
+      "mean_at_120": null,
+      "mean_at_440": null,
+      "capacity_rps_integer": null
+    }
+  },
+  "runs": {
+    "normal": {
+      "max_active": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "final_201": null,
+      "final_429": null,
+      "fast_pct": null,
+      "minimum_slots": null
+    },
+    "slow": {
+      "max_active": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "final_201": null,
+      "final_429": null,
+      "fast_pct": null,
+      "minimum_slots": null
+    }
+  },
+  "background": {
+    "unfinished": null,
+    "drain_seconds": null
+  }
+}

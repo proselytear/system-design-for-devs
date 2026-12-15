@@ -1,0 +1,29 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Container>
+
+title Modular Monolith - C4 Container (Single Deploy, Internal Modules)
+
+Person(customer, "Пользователь", "Работает с системой через UI/API")
+System_Ext(paymentProvider, "Payment Provider", "Внешний платёжный провайдер (HTTP)")
+System_Ext(notificationGateway, "Notification Gateway", "Email/SMS/Push провайдер (HTTP/SMTP)")
+System_Ext(ci, "CI Pipeline", "Проверяет модульные границы (ArchUnit/линтеры) и блокирует merge при нарушениях")
+
+System_Boundary(sys, "Product Platform") {
+
+  Container(web, "Web UI", "React SPA", "Клиентское приложение в браузере")
+
+  Container(app, "Modular Monolith App", "Spring Boot", "Один деплой. Внутри: Orders / Payments / Users / Notifications. Взаимодействие между модулями только через публичные фасады (..api../..public..). Границы enforced через ArchUnit + ревью + ADR.")
+
+  ContainerDb(db, "PostgreSQL", "DB", "Единое хранилище. Рекомендуемая практика: раздельные схемы/таблицы по модулям (orders.*, payments.*, users.*, notifications.*) + запрет прямых кросс-модульных доступов кроме контрактов.")
+}
+
+Rel(customer, web, "Работа с UI", "HTTPS")
+Rel(web, app, "REST API", "HTTPS")
+Rel(app, db, "Read/Write", "JDBC")
+
+Rel(app, paymentProvider, "Платёжные операции", "HTTPS")
+Rel(app, notificationGateway, "Отправка уведомлений", "HTTP/SMTP")
+
+Rel(ci, app, "Build + tests + ArchUnit + линтеры (gated)", "CI/CD")
+@enduml

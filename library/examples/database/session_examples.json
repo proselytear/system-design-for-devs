@@ -1,0 +1,11 @@
+{
+  "58.109": "-- Сессия 1. Начальный остаток 100.\nBEGIN ISOLATION LEVEL READ COMMITTED;\nSELECT balance FROM accounts WHERE id = 1;",
+  "58.110": "-- Сессия 2. Прибавьте 50 и зафиксируйте изменение.\nBEGIN ISOLATION LEVEL READ COMMITTED;\nUPDATE accounts SET balance = balance + 50 WHERE id = 1;\nCOMMIT;",
+  "58.111": "-- Сессия 1. Повторное чтение вернёт 150.\nSELECT balance FROM accounts WHERE id = 1;\nCOMMIT;",
+  "58.117": "-- Сессия 1. В снимке остаток 150 и две записи.\nBEGIN ISOLATION LEVEL REPEATABLE READ;\nSELECT balance FROM accounts WHERE id = 1;\nSELECT count(*) FROM transactions WHERE account_id = 1;",
+  "58.118": "-- Сессия 2. Остаток вырастет до 200.\nBEGIN ISOLATION LEVEL READ COMMITTED;\nUPDATE accounts SET balance = balance + 50 WHERE id = 1;\nINSERT INTO transactions(account_id, amount) VALUES (1, 50);\nCOMMIT;",
+  "58.119": "-- Сессия 1. В прежнем снимке всё ещё 150 и две записи.\nSELECT balance FROM accounts WHERE id = 1;\nSELECT count(*) FROM transactions WHERE account_id = 1;\nCOMMIT;",
+  "58.126": "-- Сессия 1. В начале на смене двое.\nBEGIN ISOLATION LEVEL SERIALIZABLE;\nSELECT count(*) FROM oncall WHERE on_duty;\nUPDATE oncall SET on_duty=false WHERE doctor='Alice' AND EXISTS (\n    SELECT FROM oncall WHERE on_duty AND doctor <> 'Alice'\n);",
+  "58.127": "-- Сессия 2 до фиксации первой. Тоже видит двоих.\nBEGIN ISOLATION LEVEL SERIALIZABLE;\nSELECT count(*) FROM oncall WHERE on_duty;\nUPDATE oncall SET on_duty=false WHERE doctor='Bob' AND EXISTS (\n    SELECT FROM oncall WHERE on_duty AND doctor <> 'Bob'\n);",
+  "58.128": "-- Выполните в сессии 1.\nCOMMIT;\n-- Затем отдельно в сессии 2. При 40001 повторите всю её транзакцию.\nCOMMIT;"
+}

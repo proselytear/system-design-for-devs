@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+skinparam componentStyle rectangle
+skinparam nodesep 38
+skinparam ranksep 46
+skinparam componentBackgroundColor #E3F3F4
+skinparam componentBorderColor #187783
+skinparam rectangleBackgroundColor #F4F8FA
+skinparam rectangleBorderColor #7A9FB6
+skinparam databaseBackgroundColor #E9EDFF
+skinparam databaseBorderColor #555690
+skinparam queueBackgroundColor #FFF2DA
+skinparam queueBorderColor #B77327
+rectangle "Шаг 0     v1   v1   v1   v1" as A
+rectangle "Шаг 1     v2   v1   v1   v1" as B
+rectangle "Шаг 2     v2   v2   v1   v1" as C
+rectangle "Шаг 3     v2   v2   v2   v1" as D
+rectangle "Шаг 4     v2   v2   v2   v2" as E #D9F6DB
+A --> B : Проверка готовности
+B --> C
+C --> D
+D --> E
+@enduml

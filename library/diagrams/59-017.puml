@@ -1,0 +1,33 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+skinparam componentStyle rectangle
+skinparam nodesep 38
+skinparam ranksep 46
+skinparam componentBackgroundColor #E3F3F4
+skinparam componentBorderColor #187783
+skinparam rectangleBackgroundColor #F4F8FA
+skinparam rectangleBorderColor #7A9FB6
+skinparam databaseBackgroundColor #E9EDFF
+skinparam databaseBorderColor #555690
+skinparam queueBackgroundColor #FFF2DA
+skinparam queueBorderColor #B77327
+rectangle "Файл 1\nA, B" as F1
+rectangle "Файл 2\nB, C" as F2
+storage "Блок A" as A
+storage "Блок B\n2 ссылки" as B #FFF2DA
+storage "Блок C" as C
+F1 --> A
+F1 --> B
+F2 --> B
+F2 --> C
+@enduml

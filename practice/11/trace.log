@@ -1,0 +1,9 @@
+10:50:00.000 config   tenant=B payment_timeout_ms=2500->250
+10:55:03.200 orders   tenant=B order=42 trace=b7 accepted elapsed_ms=180
+10:55:04.000 payments tenant=B order=42 trace=b7 attempt=b9 started
+10:55:04.100 payments tenant=B order=42 trace=b7 attempt=b9 AUTHORIZED
+10:55:04.250 payments tenant=B order=42 trace=b7 attempt=b9 phase=capture timeout status=UNKNOWN
+10:55:05.100 orders   tenant=A order=42 trace=a3 accepted elapsed_ms=160
+10:55:05.300 payments tenant=A order=42 trace=a3 attempt=a8 started
+10:55:05.700 payments tenant=A order=42 trace=a3 attempt=a8 DECLINED
+10:55:49.000 payments tenant=B order=42 trace=b7 attempt=b9 poll=CAPTURED

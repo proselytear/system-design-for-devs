@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+hide footbox
+skinparam sequence {
+  LifeLineBorderColor #8AA8BA
+  ParticipantBackgroundColor #E1F1F6
+  ParticipantBorderColor #256779
+  ParticipantFontStyle bold
+  DividerBackgroundColor #F0F5F7
+  GroupBorderColor #739AA6
+  GroupHeaderFontColor #10384A
+}
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 14
+skinparam NoteBackgroundColor #FFF3D7
+skinparam NoteBorderColor #CC8941
+actor Клиент as U
+participant Реплика as R
+participant Лидер as L
+U -> R : Прочитать статус
+R -> R : Локальное чтение, 3 мс
+alt Можно вернуть копию
+ R --> U : 3 мс
+else Нужна проверка версии
+ R -> L : Версия актуальна?
+ L --> R : Ответ через 60 мс
+ R --> U : 63 мс
+end
+@enduml

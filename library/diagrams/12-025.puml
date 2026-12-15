@@ -1,0 +1,16 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Component>
+Container_Boundary(api, "Core API") {
+ Component(c,"OrderController","HTTP","Проверяет вход")
+ Component(s,"OrderService","Java","Открывает общую транзакцию")
+ Component(r,"OrderRepository","JDBC","Заказ и ключ повтора")
+ Component(q,"OutboxRepository","JDBC","Задание OrderCreated")
+}
+ContainerDb(db,"PostgreSQL","SQL")
+Rel(c,s,"Создать заказ")
+Rel(s,r,"Сохранить заказ")
+Rel(s,q,"Сохранить событие")
+Rel(r,db,"INSERT")
+Rel(q,db,"INSERT")
+@enduml

@@ -1,0 +1,5 @@
+interval,seconds,factor_num,factor_den,input_posts_per_second
+daily,86400,1,1,
+sale,3600,12,1,
+after,82800,,,
+test,900,,,60

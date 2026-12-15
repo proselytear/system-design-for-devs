@@ -1,0 +1,51 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+skinparam componentStyle rectangle
+skinparam nodesep 38
+skinparam ranksep 46
+skinparam componentBackgroundColor #E3F3F4
+skinparam componentBorderColor #187783
+skinparam rectangleBackgroundColor #F4F8FA
+skinparam rectangleBorderColor #7A9FB6
+skinparam databaseBackgroundColor #E9EDFF
+skinparam databaseBorderColor #555690
+skinparam queueBackgroundColor #FFF2DA
+skinparam queueBorderColor #B77327
+left to right direction
+actor "Сотрудник тенанта" as User
+actor "Сотрудник провайдера" as Admin
+
+rectangle "Control plane" {
+  [Onboarding] as Onb
+  [Каталог тенантов] as Catalog
+  [Биллинг и учёт потребления] as Billing
+}
+
+rectangle "Data plane" {
+  [API Gateway] as GW
+  [Сервисы приложения] as App
+  database "Пул: shard-01" as S1
+  database "Пул: shard-02" as S2
+  database "Выделенная БД\nкрупного тенанта" as Ded
+}
+
+Admin --> Onb
+Onb --> Catalog : тариф, размещение, лимиты
+User --> GW : запрос с токеном (tenant_id)
+GW --> App : лимиты по тенанту
+App ..> Catalog : размещение тенанта (кэшируется)
+App --> S1
+App --> S2
+App --> Ded
+App ..> Billing : события потребления
+@enduml

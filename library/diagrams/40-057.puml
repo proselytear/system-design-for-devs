@@ -1,0 +1,15 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Container>
+Container_Boundary(a, "Pod Orders") {
+ Container(orders, "Orders", "Приложение")
+ Container(pa, "Envoy", "Исходящий прокси")
+}
+Container_Boundary(b, "Pod Payments") {
+ Container(pb, "Envoy", "Входящий прокси")
+ Container(pay, "Payments", "Приложение")
+}
+Rel(orders, pa, "Отправляет запрос", "HTTP")
+Rel(pa, pb, "Взаимная проверка сертификатов", "mTLS")
+Rel(pb, pay, "Передаёт разрешённый запрос", "HTTP")
+@enduml

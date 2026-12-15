@@ -1,0 +1,5 @@
+request_id,arrival_ms,company_id,room_number,user_id,from_local,to_local
+q1,0,A,42,u81,10:00,11:00
+q2,0,A,42,u82,10:30,11:30
+q3,0,A,42,u83,11:00,12:00
+q4,0,B,42,u17,10:00,11:00

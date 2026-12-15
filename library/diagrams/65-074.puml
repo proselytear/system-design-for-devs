@@ -1,0 +1,19 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Container>
+Person(dev, "Разработчик")
+Container(src, "Git", "Код приложения")
+Container(ci, "CI", "Сборка и тесты")
+Container(reg, "Registry", "Образы по digest")
+Container(man, "Git", "Манифесты окружения")
+Container(cd, "Argo CD", "Контроллер")
+Container(k8s, "Kubernetes", "Целевой кластер")
+Rel(dev, src, "1. Отправляет код")
+Rel(src, ci, "2. Запускает сборку")
+Rel(ci, reg, "3. Публикует образ")
+Rel(ci, man, "4. Предлагает новый digest")
+Rel(dev, man, "5. Проверяет изменение")
+Rel(cd, man, "6. Читает утверждённый коммит")
+Rel(cd, k8s, "7. Применяет манифест")
+Rel(k8s, reg, "8. Загружает образ")
+@enduml

@@ -1,0 +1,64 @@
+rule_files:
+  - orders.rules.yml
+evaluation_interval: 1h
+tests:
+  - name: Все шесть целей и разные знаменатели GET
+    interval: 1h
+    input_series:
+      # 1 из 2000 равен порогу POST. 3 из 2000 нарушают цель быстрого POST.
+      - series: 'orders_sli_events_total{tenant="A",objective="post",result="good"}'
+        values: '1999+1999x672'
+      - series: 'orders_sli_events_total{tenant="A",objective="post",result="bad"}'
+        values: '1+1x672'
+      - series: 'orders_sli_events_total{tenant="A",objective="post_fast",result="good"}'
+        values: '1997+1997x672'
+      - series: 'orders_sli_events_total{tenant="A",objective="post_fast",result="bad"}'
+        values: '3+3x672'
+      # Есть медленные и ошибочные GET, но среди успешных ровно 1% медленных.
+      - series: 'orders_sli_events_total{tenant="A",objective="get_fast",result="good"}'
+        values: '99+99x672'
+      - series: 'orders_sli_events_total{tenant="A",objective="get_fast",result="bad"}'
+        values: '2+2x672'
+      - series: 'orders_sli_events_total{tenant="A",objective="get_p99",result="good"}'
+        values: '99+99x672'
+      - series: 'orders_sli_events_total{tenant="A",objective="get_p99",result="bad"}'
+        values: '1+1x672'
+      - series: 'orders_sli_events_total{tenant="B",objective="payment",result="good"}'
+        values: '198+198x672'
+      - series: 'orders_sli_events_total{tenant="B",objective="payment",result="bad"}'
+        values: '2+2x672'
+      # Нулевой трафик не означает 100% успешных уведомлений.
+      - series: 'orders_sli_events_total{tenant="B",objective="notification",result="good"}'
+        values: '0+0x672'
+      - series: 'orders_sli_events_total{tenant="B",objective="notification",result="bad"}'
+        values: '0+0x672'
+    promql_expr_test:
+      - expr: 'orders:sli_28d{objective="post"}'
+        eval_time: 28d
+        exp_samples:
+          - labels: 'orders:sli_28d{objective="post"}'
+            value: 0.9995
+      - expr: 'orders:sli_28d{objective="get_p99"}'
+        eval_time: 28d
+        exp_samples:
+          - labels: 'orders:sli_28d{objective="get_p99"}'
+            value: 0.99
+      - expr: 'orders:sli_28d{objective="notification"}'
+        eval_time: 28d
+        exp_samples: []
+    alert_rule_test:
+      - eval_time: 27d
+        alertname: OrdersBudgetExceeded
+        exp_alerts: []
+      - eval_time: 28d
+        alertname: OrdersBudgetExceeded
+        exp_alerts:
+          - exp_labels: {objective: post_fast, severity: warning}
+            exp_annotations:
+              summary: 'За 28 суток превышен бюджет post_fast. Проверьте полноту данных и причины потерь.'
+          - exp_labels: {objective: get_fast, severity: warning}
+            exp_annotations:
+              summary: 'За 28 суток превышен бюджет get_fast. Проверьте полноту данных и причины потерь.'
+          - exp_labels: {objective: payment, severity: warning}
+            exp_annotations:
+              summary: 'За 28 суток превышен бюджет payment. Проверьте полноту данных и причины потерь.'

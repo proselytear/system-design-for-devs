@@ -1,0 +1,58 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+skinparam componentStyle rectangle
+skinparam nodesep 38
+skinparam ranksep 46
+skinparam componentBackgroundColor #E3F3F4
+skinparam componentBorderColor #187783
+skinparam rectangleBackgroundColor #F4F8FA
+skinparam rectangleBorderColor #7A9FB6
+skinparam databaseBackgroundColor #E9EDFF
+skinparam databaseBorderColor #555690
+skinparam queueBackgroundColor #FFF2DA
+skinparam queueBorderColor #B77327
+left to right direction
+actor "Покупатель" as Client
+actor "Платёжный\nпровайдер" as PSP
+
+rectangle "Граница: публичная зона" {
+  [API Gateway] as GW
+}
+
+rectangle "Граница: внутренняя сеть" {
+  [Orders] as Orders
+  [Inventory] as Inv
+  [Payments] as Payments
+  [Notifications] as Notif
+  queue "Брокер" as Broker
+  rectangle "Граница: данные" {
+    database "Orders DB" as ODB
+    database "Payments DB" as PDB
+  }
+}
+
+Client --> GW : HTTPS, access token\n(1, 2, 3, 4)
+GW --> Orders : mTLS, JWT
+Orders --> ODB : SQL, сервисная учётная запись (8)
+Orders --> Broker : outbox, OrderCreated (7)
+Broker --> Inv : резерв
+Inv --> Orders : результат резерва
+Orders --> Payments : mTLS, token exchange (6)
+Payments --> PDB
+Payments --> PSP : HTTPS, API-ключ
+PSP --> GW : webhook с подписью (5)
+GW --> Payments : проверка webhook и попытки
+Payments --> Orders : результат списания
+Orders --> Broker : итог заказа
+Broker --> Notif : OrderConfirmed или OrderCancelled
+@enduml

@@ -1,0 +1,50 @@
+{
+  "releases": {
+    "days_or_more": null,
+    "payments_days_or_more": null,
+    "decision": null,
+    "evidence": null
+  },
+  "trace": {
+    "payment_ms": null,
+    "notification_ms": null,
+    "order_version_at_E7": null
+  },
+  "branches": {
+    "second_buyer": {
+      "order": null,
+      "reservation": null,
+      "payment": null,
+      "next_step": null,
+      "safe_to_finish_when": null
+    },
+    "declined_before_auth": {
+      "order": null,
+      "reservation": null,
+      "payment": null,
+      "next_step": null,
+      "safe_to_finish_when": null
+    },
+    "declined_after_auth": {
+      "order": null,
+      "reservation": null,
+      "payment": null,
+      "next_step": null,
+      "safe_to_finish_when": null
+    },
+    "lost_capture": {
+      "order": null,
+      "reservation": null,
+      "payment": null,
+      "next_step": null,
+      "safe_to_finish_when": null
+    },
+    "duplicate_capture": {
+      "order": null,
+      "reservation": null,
+      "payment": null,
+      "next_step": null,
+      "safe_to_finish_when": null
+    }
+  }
+}

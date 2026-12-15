@@ -1,0 +1,27 @@
+{
+  "peak": {
+    "failed": null,
+    "budget_pct": null
+  },
+  "off_peak": {
+    "failed": null,
+    "budget_pct": null
+  },
+  "review": {
+    "A": {
+      "decision": null,
+      "why": null,
+      "minimal_change": null
+    },
+    "B": {
+      "decision": null,
+      "why": null,
+      "minimal_change": null
+    },
+    "C": {
+      "decision": null,
+      "why": null,
+      "minimal_change": null
+    }
+  }
+}

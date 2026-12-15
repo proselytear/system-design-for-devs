@@ -1,0 +1,11 @@
+PASS SUCCESS. Попыток 1, записей в топике 1
+PASS ASYNC_ERROR. Попыток 2, записей в топике 1
+PASS CRASH_AFTER_ACK. Попыток 2, записей в топике 2
+PASS Два отката и повторная доставка. В inbox и mail_jobs по одной записи
+PASS TIMEOUT. Попыток 2, записей в топике 2
+PASS REQUEST_LOST. Ключ у шлюза есть. Статус UNKNOWN, принято 0. После повтора ACCEPTED, принято 1
+PASS RESPONSE_LOST. Ключ у шлюза есть. Статус UNKNOWN, принято 1. После повтора ACCEPTED, принято 1
+PASS CRASH_AFTER_ACCEPT. Ключ у шлюза есть. Статус PENDING, принято 1. После повтора ACCEPTED, принято 1
+PASS REQUEST_LOST. Ключ у шлюза отсутствует. Статус UNKNOWN, принято 0. После повтора ACCEPTED, принято 1
+PASS RESPONSE_LOST. Ключ у шлюза отсутствует. Статус UNKNOWN, принято 1. После повтора ACCEPTED, принято 2
+PASS CRASH_AFTER_ACCEPT. Ключ у шлюза отсутствует. Статус PENDING, принято 1. После повтора ACCEPTED, принято 2

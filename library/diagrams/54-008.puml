@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+hide footbox
+skinparam sequence {
+  LifeLineBorderColor #8AA8BA
+  ParticipantBackgroundColor #E1F1F6
+  ParticipantBorderColor #256779
+  ParticipantFontStyle bold
+  DividerBackgroundColor #F0F5F7
+  GroupBorderColor #739AA6
+  GroupHeaderFontColor #10384A
+}
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 14
+skinparam NoteBackgroundColor #FFF3D7
+skinparam NoteBorderColor #CC8941
+participant Orders as O
+participant Payments as P
+participant Inventory as I
+actor Оператор as H
+P --> O : Окончательный отказ в списании
+O -> P : Снять блокировку
+P --> O : VOIDED
+O -> I : Освободить резерв R1
+I -x O : Ответ потерян
+O -> I : Проверить R1
+alt Резерв освобождён
+ I --> O : Подтверждение
+ O -> O : Закрывает компенсацию
+else Исчерпан лимит сверки
+ O -> H : Номера заказа, платежа,\nрезерва и журнал попыток
+end
+@enduml

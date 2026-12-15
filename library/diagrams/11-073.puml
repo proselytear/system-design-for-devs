@@ -1,0 +1,22 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Container>
+
+Person(user, "Пользователь")
+System_Boundary(sys, "Веб-сервис (упрощённо)") {
+  Container(lb, "Load Balancer", "L7", "Распределение запросов")
+  Container(web1, "Web/App #1", "Stateless", "Обработка запросов")
+  Container(web2, "Web/App #2", "Stateless", "Горизонтальный масштаб")
+  ContainerDb(dbp, "Primary DB", "RDBMS/NoSQL", "Записи (master)")
+  ContainerDb(dbr, "Replica DB", "R/O реплика", "Чтения, отказоустойчивость")
+  Container(cache, "Cache", "In-mem", "Снятие нагрузки с БД")
+}
+Rel(user, lb, "HTTPS")
+Rel(lb, web1, "HTTP")
+Rel(lb, web2, "HTTP")
+Rel(web1, cache, "GET/SET")
+Rel(web2, cache, "GET/SET")
+Rel(web1, dbp, "SQL/NoSQL (write)")
+Rel(web2, dbr, "SQL/NoSQL (read)")
+Rel(dbp, dbr, "Репликация")
+@enduml

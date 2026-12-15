@@ -1,0 +1,4 @@
+delivery_id,received_ms,wallet_id,purchase_id,operation,idempotency_key,amount_minor,currency
+d1,0,w7,p21,reserve,k21,7000,RUB
+d2,0,w7,p22,reserve,k22,7000,RUB
+d3,1200,w7,p21,reserve,k21,7000,RUB

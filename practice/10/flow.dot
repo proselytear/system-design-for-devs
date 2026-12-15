@@ -1,0 +1,50 @@
+digraph Orders {
+  graph [rankdir=TB, bgcolor="#ffffff", pad=0.36, nodesep=0.66, ranksep=0.55,
+         fontname="Arial", fontsize=18, fontcolor="#153A4D", labelloc=t,
+         label="Orders   /   Где проверяют продавца и владельца заказа?\n "]
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=14,
+        fontcolor="#153A4D", fillcolor="#E7F5F5", color="#1F7377", margin="0.22,0.12"]
+  edge [fontname="Arial", fontsize=12, color="#29787E", fontcolor="#194957", arrowsize=0.75]
+  subgraph cluster_outside {
+    label="Вход в приложение"
+    style="rounded,dashed"
+    color="#B98743"
+    fontsize=15
+    margin=20
+    client [label="Кабинет продавца\nили покупателя", fillcolor="#FFF4DC", color="#B98743"]
+    auth [label="Сервер авторизации", fillcolor="#FFF4DC", color="#B98743"]
+    {rank=same client auth}
+    client -> auth [dir=both, label="  Вход  "]
+  }
+  subgraph cluster_platform {
+    label="Сервисы платформы"
+    labeljust=l
+    style="rounded,dashed"
+    color="#277A81"
+    fontsize=15
+    margin=20
+    gw [label="Шлюз API"]
+    orders [label="Orders"]
+    cache [label="Кэш карточек", shape=cylinder, style=filled, fillcolor="#EDF0FF", color="#606DA5"]
+    data [label="Заказы и Outbox", shape=cylinder, style=filled, fillcolor="#EDF0FF", color="#606DA5"]
+    {rank=same cache orders data}
+    gw -> orders [label="  Контекст запроса"]
+    cache -> orders [dir=both, label="  Карточка  "]
+    orders -> data [dir=both, label="  Запись и чтение  "]
+    bus [label="Брокер", fillcolor="#FFF4DC", color="#B98743"]
+    stock [label="Inventory"]
+    pay [label="Payments"]
+    attempts [label="Попытки оплаты", shape=cylinder, style=filled, fillcolor="#EDF0FF", color="#606DA5"]
+    orders -> bus [label="  OrderCreated\n  OrderConfirmed"]
+    bus -> orders [label="  События склада и оплаты"]
+    {rank=same stock pay}
+    bus -> stock [label="  Заказ и итог списания"]
+    stock -> bus [label="  Состояние резерва"]
+    bus -> pay [label="  Резерв получен"]
+    pay -> bus [label="  PaymentCaptured"]
+    pay -> attempts [dir=both, label="  Сверка"]
+  }
+  client -> gw [label="  GET /orders/42\n  POST /orders"]
+  bank [label="Платёжный провайдер", fillcolor="#FFF4DC", color="#B98743"]
+  pay -> bank [dir=both, label="  Запрос и результат"]
+}

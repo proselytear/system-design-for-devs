@@ -1,0 +1,31 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Container>
+
+Person(user, "Сотрудник компании", "Бронирует переговорные")
+System_Ext(idp, "Провайдер идентификации", "OIDC")
+System_Ext(mail, "Почтовый провайдер")
+
+System_Boundary(sys, "Сервис бронирования") {
+  Container(cdn, "CDN", "", "Статика SPA")
+  Container(lb, "Балансировщик L7", "", "TLS, проверки здоровья")
+  Container(app, "Приложение", "Java, модульный монолит, x3", "Бронирования, помещения, отчёты")
+  Container(worker, "Фоновые обработчики", "Java", "Уведомления, серии броней, отчёты")
+  ContainerDb(cache, "Redis", "", "Сессии, кэш расписаний")
+  ContainerDb(db, "PostgreSQL", "мастер + синхронная реплика", "Брони, помещения, задачи")
+  ContainerDb(ro, "PostgreSQL", "асинхронная реплика", "Отчёты")
+  ContainerDb(s3, "Объектное хранилище", "", "Архив журнала, выгрузки")
+}
+
+Rel(user, cdn, "Загружает приложение", "HTTPS")
+Rel(user, lb, "Вызывает API", "HTTPS")
+Rel(user, idp, "Входит")
+Rel(lb, app, "Запросы API")
+Rel(app, cache, "Читает и пишет")
+Rel(app, db, "Транзакции")
+Rel(app, ro, "Отчёты")
+Rel(worker, db, "Забирает задачи", "SKIP LOCKED")
+Rel(worker, mail, "Отправляет письма")
+Rel(db, ro, "Репликация")
+Rel(db, s3, "Архив WAL")
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+hide footbox
+skinparam sequence {
+  LifeLineBorderColor #8AA8BA
+  ParticipantBackgroundColor #E1F1F6
+  ParticipantBorderColor #256779
+  ParticipantFontStyle bold
+  DividerBackgroundColor #F0F5F7
+  GroupBorderColor #739AA6
+  GroupHeaderFontColor #10384A
+}
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 14
+skinparam NoteBackgroundColor #FFF3D7
+skinparam NoteBorderColor #CC8941
+participant Orders as O
+database "Orders DB" as DB
+participant Издатель as P
+queue Kafka as K
+participant Notifications as N
+O -> DB : CONFIRMED и OrderConfirmed
+DB --> O : COMMIT
+P -> DB : Читает outbox
+P -> K : OrderConfirmed
+K --> P : Запись подтверждена
+P -> DB : Ставит отметку об отправке
+N -> K : poll
+K --> N : OrderConfirmed
+N -> N : Регистрирует задание по event_id
+@enduml

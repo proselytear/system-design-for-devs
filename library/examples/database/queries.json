@@ -1,0 +1,35 @@
+{
+  "47.46": "SELECT name, region_id \nFROM Cities \nWHERE id = 1;",
+  "55.29": [
+    "INSERT INTO users(id, email) VALUES (?, ?)",
+    "INSERT INTO outbox_messages(id, event_type, payload)\nVALUES (?, 'UserRegistered', ?)"
+  ],
+  "55.31": [
+    "SELECT id, payload FROM outbox_messages\nWHERE published_at IS NULL\nORDER BY created_at, id LIMIT 100",
+    "UPDATE outbox_messages SET published_at = now()\nWHERE id = ? AND published_at IS NULL"
+  ],
+  "55.40": [
+    "INSERT INTO inbox_messages(message_id) VALUES (?)\nON CONFLICT (message_id) DO NOTHING",
+    "INSERT INTO mail_jobs(message_id, payload) VALUES (?, ?)"
+  ],
+  "55.52": "CREATE TABLE outbox_messages (\n    id uuid PRIMARY KEY,\n    event_type text NOT NULL,\n    payload text NOT NULL,\n    created_at timestamptz NOT NULL DEFAULT now(),\n    published_at timestamptz\n);\nCREATE INDEX idx_outbox_unpublished ON outbox_messages(created_at, id)\nWHERE published_at IS NULL;",
+  "55.54": "CREATE TABLE inbox_messages (\n    message_id uuid PRIMARY KEY,\n    processed_at timestamptz NOT NULL DEFAULT now()\n);\nCREATE TABLE mail_jobs (\n    message_id uuid PRIMARY KEY REFERENCES inbox_messages(message_id),\n    payload text NOT NULL,\n    sent_at timestamptz\n);",
+  "57.32": [
+    "INSERT INTO orders(id, client_id, idem_key, body)\nVALUES (?, ?, ?, CAST(? AS jsonb))\nON CONFLICT (client_id, idem_key) DO NOTHING",
+    "SELECT id, body = CAST(? AS jsonb) AS same_request\nFROM orders WHERE client_id = ? AND idem_key = ?"
+  ],
+  "57.36": [
+    "INSERT INTO inbox(event_id) VALUES (?)\nON CONFLICT (event_id) DO NOTHING",
+    "INSERT INTO order_projection(order_id) VALUES (?)"
+  ],
+  "58.48": "BEGIN ISOLATION LEVEL READ COMMITTED;\nSELECT balance FROM accounts WHERE id = 1;\n-- Дождитесь SELECT во второй сессии.\nUPDATE accounts SET balance = 1100 WHERE id = 1;\nCOMMIT;",
+  "58.50": "BEGIN ISOLATION LEVEL READ COMMITTED;\nSELECT balance FROM accounts WHERE id = 1;\n-- Дождитесь COMMIT первой транзакции.\nUPDATE accounts SET balance = 1100 WHERE id = 1;\nCOMMIT;\nSELECT balance FROM accounts WHERE id = 1;",
+  "71.51": "ALTER TABLE orders ENABLE ROW LEVEL SECURITY;\nALTER TABLE orders FORCE ROW LEVEL SECURITY;\n\nCREATE POLICY tenant_isolation ON orders\n    USING (tenant_id = current_setting('app.tenant_id')::uuid)\n    WITH CHECK (tenant_id = current_setting('app.tenant_id')::uuid);\n\n-- В начале каждой транзакции приложение устанавливает контекст:\nSET LOCAL app.tenant_id = '7f3c2a10-5b1e-4e7a-9a59-0d2f8f1c6b11';",
+  "81.43": "CREATE EXTENSION IF NOT EXISTS btree_gist;\n\nCREATE TABLE bookings (\n    id          uuid PRIMARY KEY,\n    tenant_id   uuid NOT NULL,\n    room_id     uuid NOT NULL,\n    user_id     uuid NOT NULL,\n    period      tstzrange NOT NULL,\n    status      text NOT NULL DEFAULT 'ACTIVE',\n    created_at  timestamptz NOT NULL DEFAULT now(),\n    -- Две активные брони одной комнаты не могут пересекаться по времени\n    CONSTRAINT no_double_booking EXCLUDE USING gist (\n        room_id WITH =,\n        period  WITH &&\n    ) WHERE (status = 'ACTIVE')\n);\n\nCREATE INDEX bookings_room_period_idx ON bookings USING gist (room_id, period);\nCREATE INDEX bookings_user_idx ON bookings (tenant_id, user_id, created_at DESC);",
+  "81.51": "-- Обработчик забирает пачку задач; конкурирующие обработчики не мешают друг другу\nSELECT id, type, payload\n  FROM jobs\n WHERE status = 'PENDING' AND run_at <= now()\n ORDER BY run_at\n LIMIT 20\n   FOR UPDATE SKIP LOCKED;",
+  "84.64": "-- Фрагмент транзакции обработчика пополнения. :tx_id передаёт приложение.\nUPDATE transactions SET status = 'POSTED'\nWHERE id = :tx_id AND type = 'TOPUP' AND status = 'PENDING'\nRETURNING id;\n-- Одна строка: записать проводки, остатки и событие до COMMIT.\n-- Ноль строк: не проводить пополнение, проверить состояние операции.",
+  "84.67": [
+    "SELECT transfer(?, ?, ?, ?, ?, ?)"
+  ],
+  "84.71": "-- 1. Деньги не возникают и не исчезают: сумма всех проводок по каждой валюте равна нулю\nSELECT a.currency, sum(e.amount) AS imbalance\n  FROM entries e JOIN accounts a ON a.id = e.account_id\n GROUP BY a.currency\nHAVING sum(e.amount) <> 0;\n\n-- 2. Каждая операция сбалансирована\nSELECT transaction_id, sum(amount) AS imbalance\n  FROM entries\n GROUP BY transaction_id\nHAVING sum(amount) <> 0;\n\n-- 3. Сохранённый баланс счёта совпадает с суммой его проводок\nSELECT a.id, a.balance + a.held AS stored, coalesce(sum(e.amount), 0) AS calculated\n  FROM accounts a LEFT JOIN entries e ON e.account_id = a.id\n GROUP BY a.id, a.balance, a.held\nHAVING a.balance + a.held <> coalesce(sum(e.amount), 0);\n\n-- 4. Операции, зависшие в ожидании дольше допустимого\nSELECT id, type, created_at\n  FROM transactions\n WHERE status = 'PENDING' AND created_at < now() - interval '15 minutes';"
+}

@@ -1,0 +1,14 @@
+services:
+  orders-probe:
+    image: orders-probe:1.0
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:18080:8080"
+    stop_grace_period: 12s
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 256m
+    security_opt:
+      - no-new-privileges:true

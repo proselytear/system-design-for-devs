@@ -1,0 +1,39 @@
+Python 3.9.6
+OK deployment-apps-v1.json
+OK service-v1.json
+OK persistentvolumeclaim-v1.json
+OK poddisruptionbudget-policy-v1.json
+OK secret-v1.json
+OK networkpolicy-networking-v1.json
+OK asyncapi.json
+javac 25.0.2
+PASS Java 17 API, loopback, /live 200, /ready 503/200/503, 404, 405, отказ на новый запрос
+PASS SIGTERM после ACCEPTED, начатый ответ 200 до STOPPED, метрики сервиса приняты promtool
+kubeconform v0.7.0
+Docker Compose version v2.39.2-desktop.1
+Haskell Dockerfile Linter 2.14.0
+Summary: 11 resources found in 9 files - Valid: 11, Invalid: 0, Errors: 0, Skipped: 0
+PASS Dockerfile, Compose, Deployment/Service, 64.47 и синтаксис команд
+PASS обнаружены опечатка FRM, пустой DB_PASSWORD и строка вместо числового replicas
+promtool, version 3.5.0 (branch: HEAD, revision: 8be3a9560fbdd18a94dedec4b747c35178177202)
+Checking orders.rules.yml
+  SUCCESS: 15 rules found
+SUCCESS
+
+  SUCCESS
+Checking lecture.rules.yml
+  SUCCESS: 8 rules found
+SUCCESS
+PASS SLI и шесть целей, PromQL 08.20, 60.70, 75.33, 76.47, отказ на испорченную метрику
+PASS 70.68 YAML, 72.77 ingress, 82.87 AsyncAPI 3.0.0, data 82.32, отклонён полный конверт
+actionlint 1.7.7
+HAProxy version 3.0.9-7f0031e 2025/03/20 - https://haproxy.org/
+otelcol-contrib version 0.130.0
+postgres (PostgreSQL) 14.18 (Homebrew)
+PASS actionlint, HAProxy -c, OTel validate, traceparent, YAML Resilience4j и postgres -C
+10:05:30  окно 1  300 руб.
+10:06:00  окно 1  700 руб.
+10:10:30  окно 2  700 руб.
+Сверка с F даёт 1300 и 700 руб. Порог 1000 достигнут только в первом окне.
+PASS 7 операций, повтор, конфликт и границы 10:05:00 и 10:07:30
+PASS probe, configs, prom, supplements, watermark

@@ -1,0 +1,7 @@
+utc,event
+11:59:15,last_consistent_point
+12:00:00,failure
+12:03:00,detected
+12:08:00,former_writer_fenced
+12:21:00,traffic_switched
+12:32:00,reconciled_and_end_to_end_verified

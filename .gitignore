@@ -1,0 +1,24 @@
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+target/
+*.class
+*.sqlite
+*.sqlite3
+*.db
+.env
+.env.*
+*.pem
+*.key
+
+# Архивы и материалы преподавателя
+*.zip
+quiz.html
+quiz_reference.json
+bank*.json
+[Tt]eacher/
+[Ss]olutions/

@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "registered_users": 5000000,
+    "daily_active_users": 2000000,
+    "orders_per_user_day": 0.2,
+    "busy_fraction": 0.8,
+    "busy_hours": 4.8,
+    "request_bytes": 1000,
+    "response_bytes": 2000,
+    "mean_ms": 120,
+    "p95_ms": 350
+  },
+  "idempotency_key_ttl_seconds": 86400,
+  "slo": {
+    "window_days": 28,
+    "post_success": 0.9995,
+    "post_fast_success": 0.999,
+    "post_fast_limit_ms": 800,
+    "get_fast_success": 0.999,
+    "get_fast_limit_ms": 150,
+    "get_success_p99_limit_ms": 150,
+    "payment_outcome_within_limit": 0.995,
+    "payment_limit_seconds": 30,
+    "notification_accepted_within_limit": 0.99,
+    "notification_limit_seconds": 60
+  },
+  "recovery": {
+    "orders_payments_rto_minutes": 30,
+    "notifications_rto_minutes": 240,
+    "reports_rto_minutes": 1440,
+    "orders_payments_rpo_minutes": 1
+  },
+  "time_availability": 0.999,
+  "lines": [
+    {
+      "sku": "tea",
+      "price_kopecks": 15500,
+      "quantity": 2
+    },
+    {
+      "sku": "strainer",
+      "price_kopecks": 4900,
+      "quantity": 1
+    }
+  ]
+}

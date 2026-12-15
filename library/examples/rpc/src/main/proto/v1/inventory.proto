@@ -1,0 +1,32 @@
+syntax = "proto3";
+package orders.inventory;
+option java_package = "course.v1";
+option java_outer_classname = "Contract";
+
+service Inventory {
+  rpc Reserve(Reservation) returns (Receipt);
+  rpc GetReservation(Lookup) returns (Receipt);
+}
+
+message Reservation {
+  string reservation_id = 1;
+  string order_id = 2;
+  string sku = 3;
+  int32 quantity = 4;
+}
+
+message Lookup {
+  string reservation_id = 1;
+}
+
+message Receipt {
+  string reservation_id = 1;
+  string order_id = 2;
+  enum Status {
+    UNSPECIFIED = 0;
+    RESERVED = 1;
+    REJECTED = 2;
+  }
+  Status status = 3;
+  reserved 4;
+}

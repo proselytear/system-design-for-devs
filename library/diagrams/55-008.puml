@@ -1,0 +1,43 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+hide footbox
+skinparam sequence {
+  LifeLineBorderColor #8AA8BA
+  ParticipantBackgroundColor #E1F1F6
+  ParticipantBorderColor #256779
+  ParticipantFontStyle bold
+  DividerBackgroundColor #F0F5F7
+  GroupBorderColor #739AA6
+  GroupHeaderFontColor #10384A
+}
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 14
+skinparam NoteBackgroundColor #FFF3D7
+skinparam NoteBorderColor #CC8941
+database Outbox as D
+participant Издатель as P
+queue Kafka as K
+participant Inventory as I
+P -> D : Читает событие E1
+P -> K : E1
+K --> P : ACK
+K -> I : E1
+I -> I : В одной транзакции\nInbox(E1) и резерв
+... сбой до отметки об отправке ...
+P -> D : Повторно читает E1
+P -> K : E1
+K --> P : ACK
+P -> D : Отмечает отправку
+K -> I : E1
+I -> I : Inbox уже содержит E1.\nПовторного резерва нет
+@enduml

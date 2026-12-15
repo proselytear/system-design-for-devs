@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "registered_users": 5000000,
+    "daily_active_users": 2000000,
+    "orders_per_user_day": 0.2,
+    "busy_fraction": 0.8,
+    "busy_hours": 4.8,
+    "request_bytes": 1000,
+    "response_bytes": 2000,
+    "mean_ms": 120,
+    "p95_ms": 350
+  },
+  "idempotency_key_ttl_seconds": 86400,
+  "growth": {
+    "daily_factors": [3, 10],
+    "s3_fixed_ms": 40,
+    "s3_provider_ms": 80,
+    "s3_slow_provider_ms": 400,
+    "degraded_mean_ms": 440,
+    "max_utilization": 0.7
+  },
+  "sale": {
+    "daily_mean_factor": 12,
+    "hours": 1,
+    "reads_per_write": 30,
+    "initial_queue": 0,
+    "service_posts_per_second": 50
+  },
+  "load_test": {
+    "posts_per_second": 60,
+    "minutes": 15
+  },
+  "storage": {
+    "order_bytes": 600,
+    "items_per_order": 4,
+    "item_bytes": 150,
+    "hot_days": 90,
+    "retention_years": 5,
+    "days_per_year": 365
+  },
+  "migration": {
+    "rows_at_start": 200000000,
+    "rows_per_batch": 10000
+  },
+  "slo": {
+    "window_days": 28,
+    "post_success": 0.9995,
+    "post_fast_success": 0.999,
+    "post_fast_limit_ms": 800,
+    "get_fast_success": 0.999,
+    "get_fast_limit_ms": 150,
+    "get_success_p99_limit_ms": 150,
+    "payment_outcome_within_limit": 0.995,
+    "payment_limit_seconds": 30,
+    "notification_accepted_within_limit": 0.99,
+    "notification_limit_seconds": 60
+  },
+  "recovery": {
+    "orders_payments_rto_minutes": 30,
+    "notifications_rto_minutes": 240,
+    "reports_rto_minutes": 1440,
+    "orders_payments_rpo_minutes": 1
+  },
+  "outage_example": {
+    "get_requests_in_window": 10000000,
+    "outage_minutes": 5,
+    "get_rates_per_second": [10, 100],
+    "time_availability": 0.999
+  },
+  "availability": {
+    "gateway": 0.9999,
+    "database": 0.9995,
+    "api_instances": 3,
+    "each_api": 0.99,
+    "required_services": 4,
+    "each_service": 0.999
+  }
+}

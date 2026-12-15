@@ -1,0 +1,11 @@
+step,at_ms,actor,action,order_id,version,order_status,reservation_status,payment_status
+E1,0,Client,Submit,100,0,,,
+E2,120,Orders,Created201,100,1,PENDING,,
+E3,160,Publisher,OrderCreated,100,1,PENDING,PENDING,
+E4,260,Inventory,StockReserved,100,2,RESERVED,RESERVED,
+E5,280,Orders,PaymentRequested,100,3,PAYMENT_PENDING,RESERVED,PENDING
+E6,410,Payments,Authorized,100,3,PAYMENT_PENDING,RESERVED,AUTHORIZED
+E7,530,Payments,PaymentCaptured,100,3,PAYMENT_PENDING,RESERVED,CAPTURED
+E8,590,Inventory,StockCommitted,100,3,PAYMENT_PENDING,COMMITTED,CAPTURED
+E9,610,Orders,OrderConfirmed,100,4,CONFIRMED,COMMITTED,CAPTURED
+E10,725,Notifications,Accepted,100,4,CONFIRMED,COMMITTED,CAPTURED

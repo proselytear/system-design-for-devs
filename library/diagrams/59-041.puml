@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+hide footbox
+skinparam sequence {
+  LifeLineBorderColor #8AA8BA
+  ParticipantBackgroundColor #E1F1F6
+  ParticipantBorderColor #256779
+  ParticipantFontStyle bold
+  DividerBackgroundColor #F0F5F7
+  GroupBorderColor #739AA6
+  GroupHeaderFontColor #10384A
+}
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 14
+skinparam NoteBackgroundColor #FFF3D7
+skinparam NoteBorderColor #CC8941
+participant Продюсер as P
+queue Брокер as B
+participant Потребитель as C
+P -> B : Y
+B -> B : Запись 10
+B -x P : ACK потерян
+P -> B : Повтор Y
+B -> B : Запись 11
+B --> P : ACK
+C -> B : Чтение с позиции 10
+B --> C : 10 (Y), 11 (Y)
+@enduml

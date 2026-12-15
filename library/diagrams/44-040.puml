@@ -1,0 +1,15 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Container>
+Person(user, "Пользователь")
+System_Boundary(kafka, "Kafka Cluster") {
+  Container(kafkaBroker, "Kafka Broker", "Apache Kafka", "Обработка и хранение сообщений")
+}
+Container(orderService, "Orders", "Spring Boot", "Продюсер: публикует события заказа")
+Container(invService, "Inventory", "Spring Boot", "Резервирует товар")
+Container(notifService, "Notifications", "Spring Boot", "Готовит уведомление, ждёт итог заказа")
+Rel(user, orderService, "Создает новый заказ")
+Rel(orderService, kafkaBroker, "OrderCreated -> топик orders.events (publish)")
+Rel(kafkaBroker, invService, "OrderCreated -> потребление (group=inventory)")
+Rel(kafkaBroker, notifService, "OrderCreated -> потребление (group=notification)")
+@enduml

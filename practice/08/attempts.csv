@@ -1,0 +1,4 @@
+event_id,order_id,customer_id,checkout_id,sku,quantity,unit_price
+e-1,100,7,c100,tea,1,15500
+e-2,101,8,c101,tea,1,15500
+e-1,100,7,c100,tea,1,15500

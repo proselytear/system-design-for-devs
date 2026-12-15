@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Самопроверка проекта | Системный дизайн глазами разработчика</title>
+<style>
+:root {color-scheme:light;--text:#102848;--sub:#435d76;--blue:#184fc6;--teal:#007569;--line:#d3dfea;--panel:#fff;--bg:#f1f6fc}
+* {box-sizing:border-box}
+body {font:16px/1.53 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);margin:0}
+main {max-width:1160px;margin:0 auto;padding:40px 30px 64px}
+header {max-width:760px;margin-bottom:26px}
+.eyebrow {color:var(--teal);font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(2rem,4vw,2.85rem);line-height:1.13;letter-spacing:-.04em;margin:10px 0 14px}
+h2 {font-size:1.27rem;letter-spacing:-.02em;line-height:1.27}
+h3 {font-size:1.02rem}
+p {color:var(--sub)}
+.layout {display:grid;grid-template-columns:minmax(0,1fr) 315px;gap:22px;align-items:start}
+.panel {background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0;box-shadow:0 3px 8px #2b436604}
+.panel+.panel {margin-top:20px}
+.panel>p,.details {font-size:.91rem;margin-top:8px}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+label.field {display:block;margin-top:16px;font-size:.88rem;font-weight:650}
+input[type=text],textarea {display:block;border:1px solid #aebfd2;color:var(--text);font:400 1rem/1.4 system-ui;width:100%;margin-top:5px;border-radius:8px;background:#fcfdff;padding:10px 12px}
+textarea {resize:vertical;min-height:78px}
+::placeholder {color:#5d7186;opacity:1}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible {outline:3px solid #1485d3;outline-offset:3px}
+.entry {margin-top:20px;border-top:1px solid var(--line);padding-top:19px}
+.entry>p {font-size:.93rem;margin:5px 0 12px}
+.entry h3 {display:flex;align-items:baseline;gap:10px}
+.index {color:var(--teal);font-variant-numeric:tabular-nums;font-size:.85em}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+.sr {clip-path:inset(50%);height:1px;width:1px;overflow:hidden;position:absolute;white-space:nowrap}
+.choices {display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.choices label {cursor:pointer;position:relative;display:flex}
+.choices span {font-weight:620;font-size:.88rem;border:1px solid #b5c8da;display:block;padding:9px 13px;border-radius:9px;min-width:56px;text-align:center}
+.choices label:hover span {background:#f0f7ff}
+.choices input:checked+span {background:var(--blue);color:white;border-color:var(--blue)}
+.choices input[value=bad]:checked+span {background:#9e301b;border-color:#9e301b}
+.choices input[value=safe]:checked+span {background:var(--teal);border-color:var(--teal)}
+.choices input:focus-visible+span {outline:3px solid #1485d3;outline-offset:3px}
+.choices input:disabled+span {opacity:.55}
+aside {position:sticky;top:15px}
+aside.panel {border-top:4px solid var(--blue);padding:21px}
+.total {font-size:2.55rem;font-weight:760;letter-spacing:-.045em;line-height:1.24;font-variant-numeric:tabular-nums}
+.total small {font-size:1rem;font-weight:550;letter-spacing:0;color:var(--sub)}
+.track {margin:11px 0 6px;position:relative}
+.track::after {content:"";position:absolute;left:70%;height:16px;top:-3px;border-left:2px solid #163b64}
+progress {accent-color:var(--teal);border:0;background:#dce7f1;border-radius:6px;display:block;width:100%;height:10px;overflow:hidden}
+progress::-webkit-progress-bar {background:#dce7f1}
+progress::-webkit-progress-value {background:var(--teal)}
+progress::-moz-progress-bar {background:var(--teal)}
+#state {border-radius:9px;background:#eaf1ff;padding:11px 13px;font-weight:690;font-size:.96rem;margin:16px 0 9px;color:#164393}
+#state[data-tone=bad] {background:#fcece6;color:#852d1c}
+#state[data-tone=good] {background:#e2f6f1;color:#006458}
+#checks {list-style:none;padding:0;font-size:.88rem;margin:12px 0 18px}
+#checks li {margin-bottom:7px}
+a {color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+button {border:1px solid var(--blue);background:#fff;font:650 .92rem/1.35 system-ui;color:var(--blue);border-radius:8px;padding:11px 13px;margin:5px 0;cursor:pointer}
+aside button {width:100%}
+button.primary {background:var(--blue);color:white}
+button:hover {filter:brightness(.93)}
+summary {cursor:pointer;font-size:.9rem;font-weight:620;color:var(--blue);padding:9px 0}
+#report {font: .85rem/1.5 ui-monospace,monospace}
+#response {font-size:.86rem;color:var(--teal);font-weight:620}
+aside p.note {font-size:.82rem}
+#print {display:none}
+@media(max-width:850px){
+ main {max-width:720px;padding:24px 16px 42px}
+ .layout {display:flex;flex-direction:column}
+ aside {position:static;width:100%}
+ .panel {padding:19px}
+}
+@media(max-width:520px){
+ .grid {grid-template-columns:minmax(0,1fr)}
+ .panel {padding:16px}
+ .choices span {padding:9px}
+}
+@media print {
+ @page {margin:16mm}
+ body {background:white;color:#111;font:11pt/1.45 system-ui}
+ main {display:none}
+ #print {display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Системный дизайн глазами разработчика · М12</div>
+<h1>Самопроверка проекта</h1>
+<p>Откройте обе версии проекта. Для каждой оценки укажите, где виден результат проверки. Проект и защиту можно пропустить. Баллы не влияют на завершение курса.</p>
+</header>
+<noscript>Для подсчёта баллов включите JavaScript или используйте шкалу в условии проекта.</noscript>
+<div class="layout">
+<div>
+<section class="panel" id="versions">
+<h2>Две версии и новое условие</h2>
+<p>В первой версии найдите прогноз, во второй его проверку. После фиксации обеих версий измените одно условие в выбранном сценарии.</p>
+<div class="grid">
+<label class="field">Хеш первой версии<input type="text" id="first" autocomplete="off" spellcheck="false" placeholder="Коммит с прогнозом"></label>
+<label class="field">Хеш второй версии<input type="text" id="second" autocomplete="off" spellcheck="false" placeholder="Коммит с результатом"></label>
+</div>
+<label class="field">Какое условие вы изменили?<textarea id="change" autocomplete="off" rows="2" placeholder="Укажите сценарий, прежнее условие и новое значение"></textarea></label>
+</section>
+<section class="panel" id="grades">
+<h2>Семь критериев</h2>
+<p>Выберите ноль, если решение отсутствует или опровергнуто. Половина баллов полагается за обоснованный подход без достаточной проверки. Полный балл требует доказательства. При нуле укажите, чего не хватило.</p>
+<div id="items"></div>
+</section>
+<section class="panel" id="risks">
+<h2>Критические ошибки</h2>
+<p>Даже при 100 баллах воспроизводимая ошибка требует исправления. После правки повторите тот же опыт и проверьте связанные гарантии. Если риска в вашей задаче нет, поясните почему.</p>
+<div id="riskItems"></div>
+<label class="field">Как вы проверили гарантии?<textarea id="record" autocomplete="off" rows="3" placeholder="Контрпример, исправление, результат повторной проверки или границы задачи"></textarea></label>
+</section>
+<section class="panel" id="output">
+<h2>Запись для проекта</h2>
+<p>Скопируйте результат в свой файл Markdown. Незавершённые проверки останутся в записи.</p>
+<details id="preview">
+<summary>Показать текст для копирования</summary>
+<textarea id="report" aria-label="Результат в Markdown" spellcheck="false" readonly rows="16"></textarea>
+</details>
+</section>
+</div>
+<aside class="panel">
+<h2 class="eyebrow">Ориентир 70 из 100</h2>
+<div aria-live="polite" aria-atomic="true">
+<div class="total"><span id="sum">0</span> <small>из 100</small></div>
+<div class="track"><progress id="bar" max="100" value="0" aria-label="Сумма баллов"></progress></div>
+<div class="details" id="count"></div>
+<div id="state"></div>
+</div>
+<ul id="checks"></ul>
+<button type="button" class="primary" id="copy">Скопировать Markdown</button>
+<button type="button" id="printButton">Распечатать</button>
+<p id="response" role="status"></p>
+<p class="note">Страница работает без сети. Записи остаются только в открытой вкладке. Скопируйте или распечатайте их до перезагрузки.</p>
+</aside>
+</div>
+</main>
+<div id="print"></div>
+<script id="model">
+const criteria = [
+  ["Требования и расчёты",20,"Сверьте формулы, единицы и окна нагрузки. После пересчёта покажите, что изменилось в решении или сколько осталось запаса.","Расчёт в docs/capacity.md, раздел и формула"],
+  ["Архитектура",15,"Сопоставьте стоимость двух осуществимых вариантов. Чем объясняются границы компонентов и ответственность за запись?","Решение ADR, оценка стоимости, схема контейнеров"],
+  ["Данные и инварианты",20,"Воспроизведите конфликт или повтор на одних входных данных. По каким записям видно, что запрещённое состояние исключено?","Начальное состояние, команды и итоговые строки"],
+  ["Отказы и путь пользователя",15,"Для каждого сбоя проследите последнее устойчивое состояние, ответ пользователю и путь к подтверждённому результату.","Сценарий отказа и ветвь на диаграмме"],
+  ["Безопасность",10,"Покажите запрещённую операцию. Сверьте ответ, отсутствие чужих данных и состояние объекта после запроса.","Отрицательный тест, ответ и снимок данных"],
+  ["Эксплуатация",10,"Свяжите симптом, сигнал дежурному, действие и измеримый признак восстановления. Когда можно считать путь клиента восстановленным?","Журнал учения и значение показателя после восстановления"],
+  ["Защита при новом условии",10,"Сравните оба варианта на одном запросе или расчёте. Покажите правку схемы или контракта и объясните, какие гарантии сохранились.","Раздел docs/defense.md и ссылка на изменение"]
+]
+const risks = ["Двойное списание","Доступ к чужим данным","Потеря подтверждённой операции в пределах заявленной гарантии"]
+const outcomes = {safe:"Проверено, сбой не возник",bad:"Сбой воспроизводится",na:"Вне задачи"}
+const numberRu = n => String(n).replace(".",",")
+const points = max => [0,max/2,max]
+function evaluate(data) {
+  const values = criteria.map((c,i) => points(c[1]).includes(data.scores[i]) ? data.scores[i] : null)
+  const sum = values.reduce((a,b) => a+(b===null ? 0 : b),0)
+  const count = values.filter(x=>x!==null).length
+  const proofs = values.filter((x,i)=>x!==null && data.proofs[i].trim()).length
+  const versions = [data.first.trim(),data.second.trim()]
+  const both = versions.every(Boolean)
+  const same = both && versions[0].toLowerCase()===versions[1].toLowerCase()
+  const changed = Boolean(data.change.trim())
+  const riskCount = risks.filter((_,i)=>Object.prototype.hasOwnProperty.call(outcomes,data.results[i])).length
+  const broken = risks.filter((_,i)=>data.results[i]==="bad")
+  const complete = count===criteria.length && proofs===criteria.length && both && !same && changed && riskCount===risks.length
+  const headline = broken.length ? "Исправьте критическую ошибку и повторите проверку" :
+    !complete ? "Самопроверка не завершена" :
+    sum>=70 ? "Ориентир достигнут" : "До ориентира не хватает "+numberRu(70-sum)+" балл"+(Number.isInteger(70-sum)?"ов":"а")
+  const rows = [
+    ["versions",same ? "Оба хеша совпадают. Сверьте версии" : both ? "Указаны две версии" : "Укажите хеши двух версий"],
+    ["versions",changed ? "Новое условие записано" : "Опишите новое условие"],
+    ["grades","Обосновано оценок "+proofs+" из "+criteria.length],
+    ["risks","Отмечено рисков "+riskCount+" из "+risks.length],
+    ...broken.map(name=>["risks",name])
+  ]
+  return {values,sum,count,proofs,complete,broken,headline,rows,tone:broken.length ? "bad" : complete && sum>=70 ? "good" : "wait"}
+}
+function reportText(data,view,md=true) {
+  const title = s => md ? "## "+s : s
+  const entry = text => {
+    const clean = text.trim().replace(/\s+/g," ")
+    if (!clean) return "Не указано"
+    return md ? clean.replace(/[\\`*_{}\[\]<>|~]/g,"\\$&") : clean
+  }
+  const lines = [(md?"# ":"")+"Самопроверка проекта. М12","",view.headline,
+    "Баллы "+numberRu(view.sum)+" из 100. Ориентир 70. Оценено "+view.count+" из 7.",
+    ...view.rows.map(row=>"- "+row[1]),"",title("Две версии и новое условие"),"",
+    "- Первая версия. "+entry(data.first),"- Вторая версия. "+entry(data.second),
+    "- Изменённое условие. "+entry(data.change),"",title("Оценки и обоснования"),""]
+  criteria.forEach(([name,max],i)=>{
+    const score = view.values[i]
+    lines.push("- "+name+". "+(score===null ? "Без оценки" : numberRu(score)+" из "+max)+". "+entry(data.proofs[i]))
+  })
+  lines.push("",title("Критические ошибки"),"")
+  risks.forEach((name,i)=>lines.push("- "+name+". "+(outcomes[data.results[i]] || "Не проверено")))
+  lines.push("","Результат проверки гарантий. "+entry(data.record),"")
+  return lines.join("\n")
+}
+</script>
+<script>
+const byId = id=>document.getElementById(id)
+function make(tag,parent,cls="",text=""){
+  const el=document.createElement(tag)
+  el.className=cls
+  el.textContent=text
+  parent.appendChild(el)
+  return el
+}
+function choices(parent,name,caption,options){
+  const fieldset=make("fieldset",parent)
+  make("legend",fieldset,"sr",caption)
+  const row=make("div",fieldset,"choices")
+  options.forEach(([value,label])=>{
+    const item=make("label",row)
+    const input=make("input",item,"sr")
+    input.type="radio"
+    input.name=name
+    input.value=String(value)
+    input.autocomplete="off"
+    make("span",item,"",label)
+  })
+}
+criteria.forEach(([label,max,hint,example],i)=>{
+  const area=make("div",byId("items"),"entry")
+  const heading=make("h3",area)
+  make("span",heading,"index","0"+(i+1))
+  make("span",heading,"",label)
+  make("p",area,"",hint)
+  choices(area,"grade"+i,"Баллы за раздел "+label,points(max).map(x=>[x,numberRu(x)]))
+  const proof=make("label",area,"field","Где проверить оценку")
+  const input=make("input",proof)
+  input.id="proof"+i
+  input.type="text"
+  input.autocomplete="off"
+  input.placeholder=example
+  input.setAttribute("aria-label",label+". Где проверить оценку")
+})
+risks.forEach((label,i)=>{
+  const area=make("div",byId("riskItems"),"entry")
+  make("h3",area,"",label)
+  choices(area,"risk"+i,label,Object.entries(outcomes))
+})
+function getState(){
+  const choice=name=>document.querySelector('input[name="'+name+'"]:checked')?.value ?? null
+  return {
+    first:byId("first").value,second:byId("second").value,change:byId("change").value,
+    scores:criteria.map((_,i)=>{const s=choice("grade"+i);return s===null ? null : Number(s)}),
+    proofs:criteria.map((_,i)=>byId("proof"+i).value),
+    results:risks.map((_,i)=>choice("risk"+i)),
+    record:byId("record").value
+  }
+}
+function refresh(){
+  const data=getState()
+  const view=evaluate(data)
+  byId("sum").textContent=numberRu(view.sum)
+  byId("bar").value=view.sum
+  byId("count").textContent="Оценено "+view.count+" из 7"
+  byId("state").textContent=view.headline
+  byId("state").dataset.tone=view.tone
+  byId("checks").replaceChildren()
+  view.rows.forEach(([target,text])=>{make("a",make("li",byId("checks")),"",text).href="#"+target})
+  byId("report").value=reportText(data,view)
+  byId("print").textContent=reportText(data,view,false)
+  byId("response").textContent=""
+}
+document.addEventListener("input",refresh)
+window.addEventListener("pageshow",refresh)
+window.addEventListener("beforeprint",refresh)
+byId("copy").addEventListener("click",async()=>{
+  refresh()
+  const box=byId("report")
+  try {
+    await navigator.clipboard.writeText(box.value)
+    byId("response").textContent="Текст скопирован"
+  } catch {
+    byId("preview").open=true
+    box.focus()
+    box.select()
+    byId("response").textContent="Текст выделен. Нажмите Ctrl+C или ⌘C."
+  }
+})
+byId("printButton").addEventListener("click",()=>window.print())
+refresh()
+</script>
+</body>
+</html>

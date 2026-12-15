@@ -1,0 +1,7 @@
+{
+  "orders_per_day": 400000,
+  "busy_fraction": 0.8,
+  "busy_hours": 4.8,
+  "outage_minutes": 5,
+  "acceptance_budget": 5600
+}

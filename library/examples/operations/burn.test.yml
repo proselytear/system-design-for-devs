@@ -1,0 +1,69 @@
+rule_files:
+  - orders.rules.yml
+evaluation_interval: 1m
+tests:
+  - name: У B десять процентов опозданий, у A два на тысячу
+    interval: 1m
+    input_series:
+      - series: 'orders_sli_events_total{tenant="A",objective="payment",result="good"}'
+        values: '499+499x60'
+      - series: 'orders_sli_events_total{tenant="A",objective="payment",result="bad"}'
+        values: '1+1x60'
+      - series: 'orders_sli_events_total{tenant="B",objective="payment",result="good"}'
+        values: '144+144x60'
+      - series: 'orders_sli_events_total{tenant="B",objective="payment",result="bad"}'
+        values: '16+16x60'
+    promql_expr_test:
+      - expr: 'orders:burn_5m{tenant="B"}'
+        eval_time: 1h
+        exp_samples:
+          - labels: 'orders:burn_5m{tenant="B",objective="payment"}'
+            value: 20
+    alert_rule_test:
+      - eval_time: 55m
+        alertname: OrdersFastBurn
+        exp_alerts: []
+      - eval_time: 1h
+        alertname: OrdersFastBurn
+        exp_alerts:
+          - exp_labels: {tenant: B, objective: payment, severity: page}
+            exp_annotations:
+              summary: 'Проверьте payment у B и журнал последних изменений.'
+  - name: У B остался только часовой сигнал, у A недостаточно трафика
+    interval: 1m
+    input_series:
+      - series: 'orders_sli_events_total{tenant="B",objective="payment",result="good"}'
+        values: '144+144x55 8224+160x4'
+      - series: 'orders_sli_events_total{tenant="B",objective="payment",result="bad"}'
+        values: '16+16x55 896+0x4'
+      - series: 'orders_sli_events_total{tenant="A",objective="payment",result="good"}'
+        values: '0+0x60'
+      - series: 'orders_sli_events_total{tenant="A",objective="payment",result="bad"}'
+        values: '1+1x60'
+    alert_rule_test:
+      - eval_time: 1h
+        alertname: OrdersFastBurn
+        exp_alerts: []
+  - name: Пропала одна цель, остальные датчики публикуют нулевые значения
+    interval: 1m
+    input_series:
+      - series: 'orders_sli_events_total{objective="post"}'
+        values: '0+0x10'
+      - series: 'orders_sli_events_total{objective="post_fast"}'
+        values: '0+0x10'
+      - series: 'orders_sli_events_total{objective="get_fast"}'
+        values: '0+0x10'
+      - series: 'orders_sli_events_total{objective="get_p99"}'
+        values: '0+0x10'
+      - series: 'orders_sli_events_total{objective="notification"}'
+        values: '0+0x10'
+    alert_rule_test:
+      - eval_time: 4m
+        alertname: OrdersMissingSignals
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: OrdersMissingSignals
+        exp_alerts:
+          - exp_labels: {objective: payment, severity: warning}
+            exp_annotations:
+              summary: 'Нет данных по payment. Проверьте сбор до оценки качества.'

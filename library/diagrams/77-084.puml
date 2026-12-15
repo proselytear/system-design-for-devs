@@ -1,0 +1,56 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+skinparam componentStyle rectangle
+skinparam nodesep 38
+skinparam ranksep 46
+skinparam componentBackgroundColor #E3F3F4
+skinparam componentBorderColor #187783
+skinparam rectangleBackgroundColor #F4F8FA
+skinparam rectangleBorderColor #7A9FB6
+skinparam databaseBackgroundColor #E9EDFF
+skinparam databaseBorderColor #555690
+skinparam queueBackgroundColor #FFF2DA
+skinparam queueBorderColor #B77327
+left to right direction
+actor Клиенты
+[Глобальный балансировщик] as LB
+
+rectangle "Зона A" {
+  [Orders x1] as OA
+  database "PostgreSQL\n(мастер)" as DBA
+  queue "Kafka broker 1" as KA
+  [etcd 1] as EA
+}
+rectangle "Зона B" {
+  [Orders x1] as OB
+  database "PostgreSQL\n(синхронная реплика)" as DBB
+  queue "Kafka broker 2" as KB
+  [etcd 2] as EB
+}
+rectangle "Зона C" {
+  [Orders x1] as OC
+  database "PostgreSQL\n(асинхронная реплика)" as DBC
+  queue "Kafka broker 3" as KC
+  [etcd 3] as EC
+}
+
+Клиенты --> LB
+LB --> OA
+LB --> OB
+LB --> OC
+OA --> DBA
+OB --> DBA
+OC --> DBA
+DBA --> DBB : синхронно
+DBA --> DBC : асинхронно
+@enduml

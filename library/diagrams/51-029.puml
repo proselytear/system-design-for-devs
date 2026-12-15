@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+hide footbox
+skinparam sequence {
+  LifeLineBorderColor #8AA8BA
+  ParticipantBackgroundColor #E1F1F6
+  ParticipantBorderColor #256779
+  ParticipantFontStyle bold
+  DividerBackgroundColor #F0F5F7
+  GroupBorderColor #739AA6
+  GroupHeaderFontColor #10384A
+}
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 14
+skinparam NoteBackgroundColor #FFF3D7
+skinparam NoteBorderColor #CC8941
+actor Браузер as C
+participant "Узел CDN" as E
+participant "Исходный сервер" as S
+C -> E : GET /app.a12.js
+E -> S : MISS, GET /app.a12.js
+S --> E : 200 OK, public, max-age=3600
+E -> E : Сохраняет файл
+E --> C : 200 OK
+... другой клиент того же узла ...
+actor "Браузер 2" as B
+B -> E : GET /app.a12.js
+E --> B : HIT, 200 OK
+@enduml

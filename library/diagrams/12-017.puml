@@ -1,0 +1,16 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Context>
+
+title Orders System - Context
+
+Person(customer, "Customer", "Пользователь оформляет заказы")
+System(orderSystem, "Orders System", "Оформление и обработка заказов")
+
+System_Ext(paymentProvider, "Payment Provider", "Внешний провайдер платежей")
+System_Ext(emailService, "Email Service", "Отправка email")
+
+Rel(customer, orderSystem, "Создает заказы, смотрит статус", "HTTPS")
+Rel(orderSystem, paymentProvider, "Создает платеж", "HTTPS")
+Rel(orderSystem, emailService, "Шлет уведомления", "SMTP/HTTP")
+@enduml

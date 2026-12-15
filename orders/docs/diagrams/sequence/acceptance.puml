@@ -1,0 +1,26 @@
+@startuml
+title Повтор после потери ответа
+hide footbox
+actor "Покупатель" as C
+participant "Шлюз" as G
+participant "Orders" as O
+database "База Orders" as DB
+C -> G : POST /orders, ключ K71
+G -> O : Покупатель, K71, тело заказа
+O -> DB : Заказ 71, результат K71 и задание
+DB --> O : COMMIT
+O --> G : 201, Location /orders/71
+G ->x C : Ответ потерян после отправки
+C -> G : POST /orders, тот же K71 и тело
+G -> O : Повтор в пределах 24 часов
+O -> DB : Найти результат K71 и проверить тело
+DB --> O : Исходный ответ
+O --> G : 201, Location /orders/71
+G --> C : 201, Location /orders/71
+C -> G : GET /orders/71
+G -> O : Проверенный контекст покупателя
+O -> DB : Прочитать текущую версию
+DB --> O : Заказ 71
+O --> G : 200, текущее состояние
+G --> C : 200, текущее состояние
+@enduml

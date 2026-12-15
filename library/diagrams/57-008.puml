@@ -1,0 +1,39 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+hide footbox
+skinparam sequence {
+  LifeLineBorderColor #8AA8BA
+  ParticipantBackgroundColor #E1F1F6
+  ParticipantBorderColor #256779
+  ParticipantFontStyle bold
+  DividerBackgroundColor #F0F5F7
+  GroupBorderColor #739AA6
+  GroupHeaderFontColor #10384A
+}
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 14
+skinparam NoteBackgroundColor #FFF3D7
+skinparam NoteBorderColor #CC8941
+actor Покупатель as C
+participant Orders as O
+database PostgreSQL as DB
+C -> O : Ключ K1, оформление X
+O -> DB : Сохраняет заказ 42 и X
+O -x C : Ответ потерян
+... срок хранения ключа истёк ...
+C -> O : Новый ключ K2, оформление X
+O -> DB : Проверяет продавца, покупателя и X
+DB --> O : Уже есть заказ 42
+O -> O : Сверяет состав запроса
+O --> C : Существующий заказ при совпадении\nили конфликт при изменении
+@enduml

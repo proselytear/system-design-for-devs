@@ -1,0 +1,4 @@
+case,source,target,access
+A,orders.application,payments.api.PaymentsApi,call
+B,orders.application,payments.infra.PaymentRepository,import
+C,orders.application,payments.attempts,UPDATE

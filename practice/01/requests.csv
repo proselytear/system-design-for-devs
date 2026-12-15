@@ -1,0 +1,5 @@
+case,after_commit_s,seller,buyer,checkout_id,key,address_code,gateway_status,gateway_ms,client_received
+first,0,A,b7,c71,k71,a1,201,180,no
+retry,1,A,b7,c71,k71,a1,201,90,yes
+changed_address,60,A,b7,c71,k71,a2,,,
+at_expiry,86400,A,b7,c71,k71,a1,,,

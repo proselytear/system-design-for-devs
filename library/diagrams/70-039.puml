@@ -1,0 +1,47 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+hide footbox
+skinparam sequence {
+  LifeLineBorderColor #8AA8BA
+  ParticipantBackgroundColor #E1F1F6
+  ParticipantBorderColor #256779
+  ParticipantFontStyle bold
+  DividerBackgroundColor #F0F5F7
+  GroupBorderColor #739AA6
+  GroupHeaderFontColor #10384A
+}
+skinparam maxMessageSize 260
+skinparam ParticipantPadding 14
+skinparam NoteBackgroundColor #FFF3D7
+skinparam NoteBorderColor #CC8941
+actor Пользователь as U
+participant "Клиент\n(shop-web)" as C
+participant "Сервер\nавторизации" as AS
+participant "Orders API" as API
+
+U -> C: Нажимает "Войти"
+C -> C: Генерирует code_verifier,\ncode_challenge, state
+C -> U: Redirect на /authorize
+U -> AS: GET /authorize (code_challenge, S256, state)
+AS -> U: Форма входа, второй фактор, согласие
+U -> AS: Учётные данные
+AS -> U: Redirect на redirect_uri?code=...&state=...
+U -> C: GET /callback?code=...&state=...
+C -> C: Проверяет state
+C -> AS: POST /token (code, code_verifier)
+AS -> AS: Сверяет code_verifier\nс code_challenge
+AS --> C: access_token, в OIDC также id_token
+C -> API: GET /orders\nAuthorization: Bearer access_token
+API -> API: Проверяет подпись JWT, iss, aud, exp, scope
+API --> C: 200 OK
+@enduml

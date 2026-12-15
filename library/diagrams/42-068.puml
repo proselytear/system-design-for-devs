@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 15
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #166C78
+skinparam ArrowFontColor #10384A
+skinparam ArrowFontSize 14
+skinparam roundcorner 12
+skinparam padding 5
+skinparam dpi 145
+skinparam componentStyle rectangle
+skinparam nodesep 38
+skinparam ranksep 46
+skinparam componentBackgroundColor #E3F3F4
+skinparam componentBorderColor #187783
+skinparam rectangleBackgroundColor #F4F8FA
+skinparam rectangleBorderColor #7A9FB6
+skinparam databaseBackgroundColor #E9EDFF
+skinparam databaseBorderColor #555690
+skinparam queueBackgroundColor #FFF2DA
+skinparam queueBorderColor #B77327
+actor Покупатель as U
+[Orders] as O
+[Inventory] as I
+database "Orders DB\nзаказ + outbox" as DB
+[Издатель] as P
+queue "orders.events" as K
+[Notifications] as N
+U --> O : 1. Проверяет наличие
+O -> I : 2. Запрашивает остаток
+I ..> O : Количество на момент чтения
+O --> DB : 3. После резерва и оплаты\nфиксирует CONFIRMED
+DB --> P : 4. Читает outbox
+P --> K : 5. OrderConfirmed
+K --> N : 6. Письмо покупателю
+@enduml

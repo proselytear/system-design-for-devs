@@ -1,0 +1,56 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< course.orders:inventory-rpc >---------------------
+[INFO] Building inventory-rpc 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.4.1:clean (default-clean) @ inventory-rpc ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ inventory-rpc ---
+[INFO] skip non existing resourceDirectory rpc/src/main/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ inventory-rpc ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 18 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ inventory-rpc ---
+[INFO] skip non existing resourceDirectory rpc/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ inventory-rpc ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ inventory-rpc ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running course.InventoryTest
+PASS Ноль штук даёт INVALID_ARGUMENT, изменённый повтор ALREADY_EXISTS
+Reserve R-100. DEADLINE_EXCEEDED через лимит 250 мс
+GetReservation R-100. RESERVED
+Повтор R-100. Получен исходный результат с тем же временем
+PASS Две JVM. В H2 один резерв, на складе 0
+PASS Клиент v1 читает ответ v2. Поле 5 неизвестно, статус RESERVED
+PASS Второй ID того же заказа отклонён. Изменение остатка откатилось
+PASS Клиент v2 читает ответ v1. Время отсутствует, статус RESERVED
+PASS Запрошено две упаковки, на складе одна. REJECTED и остаток 1
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.580 s -- in course.InventoryTest
+[INFO] Running calc.LectureTest
+PASS Calculator. Received sum = 12
+PASS Calculator. Переполнение int32 отклонено с OUT_OF_RANGE
+PASS Greeter. Привет, Лена
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in calc.LectureTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  5.068 s
+[INFO] Finished at: 2026-12-13T10:14:30+03:00
+[INFO] ------------------------------------------------------------------------

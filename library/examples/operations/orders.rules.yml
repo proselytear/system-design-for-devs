@@ -1,0 +1,74 @@
+groups:
+  - name: orders
+    rules:
+      # Одно значение на цель. Для p99 используем долю GET 200 строго дольше 150 мс.
+      - record: orders:bad_limit
+        labels: {objective: post}
+        expr: vector(0.0005)
+      - record: orders:bad_limit
+        labels: {objective: post_fast}
+        expr: vector(0.001)
+      - record: orders:bad_limit
+        labels: {objective: get_fast}
+        expr: vector(0.001)
+      - record: orders:bad_limit
+        labels: {objective: get_p99}
+        expr: vector(0.01)
+      - record: orders:bad_limit
+        labels: {objective: payment}
+        expr: vector(0.005)
+      - record: orders:bad_limit
+        labels: {objective: notification}
+        expr: vector(0.01)
+
+      # Для 28 суток сначала складываем события всех продавцов.
+      - record: orders:events_28d
+        expr: sum by (objective) (increase(orders_sli_events_total[28d]))
+      - record: orders:bad_ratio_28d
+        expr: |
+          sum by (objective) (increase(orders_sli_events_total{result="bad"}[28d]))
+          / (orders:events_28d > 0)
+      - record: orders:sli_28d
+        expr: 1 - orders:bad_ratio_28d
+      - alert: OrdersBudgetExceeded
+        expr: |
+          (orders:bad_ratio_28d > orders:bad_limit)
+          and on (objective) present_over_time(orders_sli_events_total[5m] offset 28d)
+          and on (objective) present_over_time(orders_sli_events_total[5m])
+        labels: {severity: warning}
+        annotations:
+          summary: 'За 28 суток превышен бюджет {{ $labels.objective }}. Проверьте полноту данных и причины потерь.'
+
+      # Короткие окна отдельно по продавцам. В учебной задаче только A и B.
+      - record: orders:events_5m
+        expr: sum by (tenant, objective) (increase(orders_sli_events_total[5m]))
+      - record: orders:burn_5m
+        expr: |
+          (
+            sum by (tenant, objective) (increase(orders_sli_events_total{result="bad"}[5m]))
+            / (orders:events_5m > 0)
+          ) / on (objective) group_left orders:bad_limit
+      - record: orders:burn_1h
+        expr: |
+          (
+            sum by (tenant, objective) (increase(orders_sli_events_total{result="bad"}[1h]))
+            / (sum by (tenant, objective) (increase(orders_sli_events_total[1h])) > 0)
+          ) / on (objective) group_left orders:bad_limit
+      - alert: OrdersFastBurn
+        expr: |
+          (
+            ((orders:burn_5m{objective!="payment"} > 14.4) and (orders:burn_1h > 14.4))
+            or
+            ((orders:burn_5m{objective="payment"} > 10) and (orders:burn_1h > 2))
+          )
+          and (orders:events_5m >= 200)
+          and on (tenant, objective) present_over_time(orders_sli_events_total[5m] offset 1h)
+        labels: {severity: page}
+        annotations:
+          summary: 'Проверьте {{ $labels.objective }} у {{ $labels.tenant }} и журнал последних изменений.'
+      - alert: OrdersMissingSignals
+        expr: orders:bad_limit unless on (objective) present_over_time(orders_sli_events_total[5m])
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: 'Нет данных по {{ $labels.objective }}. Проверьте сбор до оценки качества.'

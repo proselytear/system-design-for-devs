@@ -1,0 +1,3 @@
+window,version,eligible_post,failed_post,traffic_percent
+canary,v1,19000,38,95
+canary,v2,1000,15,5

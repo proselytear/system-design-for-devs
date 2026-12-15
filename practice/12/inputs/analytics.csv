@@ -1,0 +1,5 @@
+delivery_id,event_id,action_id,user_id,event_utc,received_utc,result
+d1,e91,a21,u12,12:00:10,12:00:11,failed
+d2,e92,a22,u12,12:04:20,12:04:22,failed
+d3,e93,a23,u12,12:09:58,12:09:59,failed
+d4,e92,a22,u12,12:04:20,12:10:08,failed

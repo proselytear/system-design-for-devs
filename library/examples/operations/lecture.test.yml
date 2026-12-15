@@ -1,0 +1,64 @@
+# Файл lecture.rules.yml формируется в изолированном каталоге из проверяемых блоков.
+rule_files:
+  - lecture.rules.yml
+fuzzy_compare: true
+evaluation_interval: 1m
+tests:
+  - name: Половина событий проекции уложилась в две секунды, обработчик остановился
+    interval: 1m
+    input_series:
+      - series: 'projection_lag_seconds_bucket{projection="customer_orders_view",le="2.0"}'
+        values: '5+5x5'
+      - series: 'projection_lag_seconds_count{projection="customer_orders_view"}'
+        values: '10+10x5'
+      - series: 'kafka_consumergroup_lag{group="order-summary-projector"}'
+        values: '7+0x5'
+      - series: 'projection_events_applied_total{projection="customer_orders_view"}'
+        values: '23+0x5'
+      - series: 'http_server_requests_seconds_count{service="orders",status="200"}'
+        values: '10+10x5'
+      - series: 'http_server_requests_seconds_bucket{service="orders",le="1"}'
+        values: '10+10x5'
+      - series: 'http_server_requests_seconds_bucket{service="orders",le="+Inf"}'
+        values: '10+10x5'
+    promql_expr_test:
+      - expr: 'lecture:lag_fraction'
+        eval_time: 5m
+        exp_samples: [{labels: 'lecture:lag_fraction{}', value: 0.5}]
+      - expr: 'lecture:projector_stuck'
+        eval_time: 5m
+        exp_samples: [{labels: 'lecture:projector_stuck{}', value: 7}]
+      - expr: 'lecture:http_5xx'
+        eval_time: 5m
+        exp_samples: [{labels: 'lecture:http_5xx{}', value: 0}]
+      - expr: 'lecture:p95'
+        eval_time: 5m
+        exp_samples: [{labels: 'lecture:p95{}', value: 0.95}]
+      - expr: 'lecture:p99'
+        eval_time: 5m
+        exp_samples: [{labels: 'lecture:p99{}', value: 0.99}]
+  - name: Доля медленных и неуспешных POST за час и пять минут выше 1,44 процента
+    interval: 1m
+    input_series:
+      - series: 'checkout_requests_total{result="good"}'
+        values: '98+98x60'
+      - series: 'checkout_requests_total{result="bad"}'
+        values: '2+2x60'
+    alert_rule_test:
+      - eval_time: 1h
+        alertname: CheckoutErrorBudgetFastBurn
+        exp_alerts:
+          - exp_labels: {severity: page}
+            exp_annotations:
+              summary: "Доля неуспешных или медленных оформлений превысила 1,44% в обоих окнах"
+  - name: Только короткое окно превышено
+    interval: 1m
+    input_series:
+      - series: 'checkout_requests_total{result="good"}'
+        values: '100+100x55 5698+98x4'
+      - series: 'checkout_requests_total{result="bad"}'
+        values: '0+0x55 2+2x4'
+    alert_rule_test:
+      - eval_time: 1h
+        alertname: CheckoutErrorBudgetFastBurn
+        exp_alerts: []

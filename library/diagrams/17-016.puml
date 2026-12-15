@@ -1,0 +1,91 @@
+@startuml
+skinparam dpi 112
+!include <C4/C4_Component>
+
+title Modular Monolith - C4 Component (Modules + Public Facades + Boundary Enforcement)
+
+Person(customer, "Пользователь", "Работает через UI/API")
+System_Ext(paymentProvider, "Payment Provider", "Внешний платёжный провайдер (HTTP)")
+System_Ext(notificationGateway, "Notification Gateway", "Email/SMS/Push провайдер (HTTP/SMTP)")
+
+Container(web, "Web UI", "React SPA", "Клиент в браузере")
+
+Container_Boundary(app, "Modular Monolith App (Spring Boot, one deploy)") {
+
+  ' ========= Orders module =========
+  Boundary(orders, "Orders Module") {
+    Component(ordersController, "OrderController", "orders.api", "HTTP endpoints: create/get/update order")
+    Component(ordersService, "OrderService", "orders.application", "Use-cases: createOrder, getOrder, cancel")
+    Component(ordersDomain, "Order Domain Model", "orders.domain", "Entities + business rules")
+    Component(ordersRepo, "OrderRepository", "orders.infra", "Persistence adapter for orders.*")
+  }
+
+  ' ========= Users module =========
+  Boundary(users, "Users Module") {
+    Component(usersFacade, "UsersFacade", "users.public", "Public API for other modules (read user/profile)")
+    Component(usersService, "UserService", "users.application", "Use-cases: getUser, validateUser")
+    Component(usersDomain, "User Domain Model", "users.domain", "Entities + rules")
+    Component(usersRepo, "UserRepository", "users.infra", "Persistence adapter for users.*")
+  }
+
+  ' ========= Payments module =========
+  Boundary(payments, "Payments Module") {
+    Component(paymentsFacade, "PaymentsFacade", "payments.public", "Public API: authorize/capture/refund")
+    Component(paymentsService, "PaymentService", "payments.application", "Use-cases: authorizePayment, capture")
+    Component(paymentsClient, "PaymentClient", "payments.infra", "HTTP client to Payment Provider")
+    Component(paymentsDomain, "Payment Domain Model", "payments.domain", "Entities + rules")
+    Component(paymentsRepo, "PaymentRepository", "payments.infra", "Persistence adapter for payments.*")
+  }
+
+  ' ========= Notifications module =========
+  Boundary(notifs, "Notifications Module") {
+    Component(notifFacade, "NotificationsFacade", "notifications.public", "Public API: send notifications")
+    Component(notifService, "NotificationService", "notifications.application", "Use-cases: sendOrderConfirmation")
+    Component(notifClient, "NotificationClient", "notifications.infra", "HTTP/SMTP client to Gateway")
+    Component(notifDomain, "Notification Domain Model", "notifications.domain", "Templates + rules")
+    Component(notifRepo, "NotificationRepository", "notifications.infra", "Persistence adapter for notifications.*")
+  }
+
+  ' ========= Cross-cutting =========
+  Component(boundaryRules, "Boundary Enforcement", "ArchUnit + Lint Rules", "Prevents cross-module access to internals; allows only ..public.. / ..api..; forbids cycles")
+}
+
+ContainerDb(db, "PostgreSQL", "DB", "Schemas: orders.*, users.*, payments.*, notifications.*")
+
+Rel(customer, web, "Uses", "HTTPS")
+Rel(web, ordersController, "Calls", "HTTPS/REST")
+
+Rel(ordersController, ordersService, "calls")
+Rel(ordersService, ordersDomain, "uses")
+Rel(ordersService, ordersRepo, "persists")
+
+Rel(ordersService, usersFacade, "reads user via public API")
+Rel(ordersService, paymentsFacade, "authorizes payment via public API")
+Rel(ordersService, notifFacade, "sends notification via public API")
+
+Rel(usersFacade, usersService, "calls")
+Rel(usersService, usersDomain, "uses")
+Rel(usersService, usersRepo, "persists")
+
+Rel(paymentsFacade, paymentsService, "calls")
+Rel(paymentsService, paymentsDomain, "uses")
+Rel(paymentsService, paymentsRepo, "persists")
+Rel(paymentsService, paymentsClient, "calls")
+Rel(paymentsClient, paymentProvider, "HTTPS")
+
+Rel(notifFacade, notifService, "calls")
+Rel(notifService, notifDomain, "uses")
+Rel(notifService, notifRepo, "persists")
+Rel(notifService, notifClient, "calls")
+Rel(notifClient, notificationGateway, "HTTP/SMTP")
+
+Rel(ordersRepo, db, "JDBC")
+Rel(usersRepo, db, "JDBC")
+Rel(paymentsRepo, db, "JDBC")
+Rel(notifRepo, db, "JDBC")
+
+Rel(boundaryRules, orders, "enforces boundaries")
+Rel(boundaryRules, users, "enforces boundaries")
+Rel(boundaryRules, payments, "enforces boundaries")
+Rel(boundaryRules, notifs, "enforces boundaries")
+@enduml

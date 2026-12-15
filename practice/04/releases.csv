@@ -1,0 +1,5 @@
+week,delay_hours,reason
+1,0,none
+2,30,payments
+3,0,none
+4,6,shared_migration

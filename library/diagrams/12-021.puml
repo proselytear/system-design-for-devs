@@ -1,0 +1,21 @@
+@startuml
+skinparam dpi 140
+!include <C4/C4_Container>
+Person(buyer, "Покупатель")
+System_Ext(bank, "Банк", "Списание и сверка")
+System_Ext(mail, "Почтовый сервис")
+System_Boundary(sys, "Orders") {
+ Container(web, "Web UI", "SPA")
+ Container(api, "Core API", "Java", "Приём и чтение заказа")
+ ContainerDb(db, "PostgreSQL", "SQL", "Заказы, ключи, Outbox")
+ Container(worker, "Async Worker", "Java", "Обработка задания после COMMIT")
+ ContainerQueue(kafka, "События", "Kafka")
+}
+Rel(buyer,web,"Оформляет заказ")
+Rel(web,api,"POST и GET","HTTPS")
+Rel(api,db,"Пишет атомарно","JDBC")
+Rel(worker,db,"Читает задания и меняет статус","JDBC")
+Rel(worker,kafka,"Публикует результат")
+Rel(worker,bank,"Проводит и сверяет платёж","HTTPS")
+Rel(worker,mail,"Передаёт уведомление","HTTPS")
+@enduml
