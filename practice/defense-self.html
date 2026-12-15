@@ -99,9 +99,10 @@ aside p.note {font-size:.82rem}
 <section class="panel" id="versions">
 <h2>Две версии и новое условие</h2>
 <p>В первой версии найдите прогноз, во второй его проверку. После фиксации обеих версий измените одно условие в выбранном сценарии.</p>
+<p id="hashHelp">Команда <code>git log</code> покажет полные хеши коммитов. Подойдут и сокращения из <code>git log --oneline</code>, если в них хотя бы четыре символа и каждое указывает на один коммит. Форма сравнивает введённые строки. Историю Git и разницу между версиями проверьте в репозитории.</p>
 <div class="grid">
-<label class="field">Хеш первой версии<input type="text" id="first" autocomplete="off" spellcheck="false" placeholder="Коммит с прогнозом"></label>
-<label class="field">Хеш второй версии<input type="text" id="second" autocomplete="off" spellcheck="false" placeholder="Коммит с результатом"></label>
+<label class="field">Хеш первой версии<input type="text" id="first" autocomplete="off" spellcheck="false" aria-describedby="hashHelp" placeholder="Коммит с прогнозом"></label>
+<label class="field">Хеш второй версии<input type="text" id="second" autocomplete="off" spellcheck="false" aria-describedby="hashHelp" placeholder="Коммит с результатом"></label>
 </div>
 <label class="field">Какое условие вы изменили?<textarea id="change" autocomplete="off" rows="2" placeholder="Укажите сценарий, прежнее условие и новое значение"></textarea></label>
 </section>
@@ -112,7 +113,7 @@ aside p.note {font-size:.82rem}
 </section>
 <section class="panel" id="risks">
 <h2>Критические ошибки</h2>
-<p>Даже при 100 баллах воспроизводимая ошибка требует исправления. После правки повторите тот же опыт и проверьте связанные гарантии. Если риска в вашей задаче нет, поясните почему.</p>
+<p>Даже при 100 баллах воспроизводимая ошибка требует исправления. После правки повторите тот же опыт и проверьте связанные гарантии. В поле под списком запишите результат проверки. Если риск исключён условиями задачи, поясните почему.</p>
 <div id="riskItems"></div>
 <label class="field">Как вы проверили гарантии?<textarea id="record" autocomplete="off" rows="3" placeholder="Контрпример, исправление, результат повторной проверки или границы задачи"></textarea></label>
 </section>
@@ -156,26 +157,36 @@ const risks = ["Двойное списание","Доступ к чужим д�
 const outcomes = {safe:"Проверено, сбой не возник",bad:"Сбой воспроизводится",na:"Вне задачи"}
 const numberRu = n => String(n).replace(".",",")
 const points = max => [0,max/2,max]
+function versionIssue(first,second) {
+  const hashes = [first,second].map(s=>s.trim().toLowerCase())
+  if (!hashes.every(Boolean)) return "Укажите хеши двух версий"
+  const invalid = hashes.findIndex(s=>!/^[0-9a-f]{4,64}$/.test(s))
+  if (invalid!==-1) return "Проверьте хеш "+(invalid===0?"первой":"второй")+" версии. Введите от 4 до 64 символов. Допустимы цифры и латинские буквы от a до f"
+  const [a,b] = hashes
+  if (a===b) return "Хеши совпадают. Выберите два разных коммита"
+  if (a.startsWith(b) || b.startsWith(a)) return "Один хеш совпадает с началом другого. Вставьте полные хеши из git log"
+  return ""
+}
 function evaluate(data) {
   const values = criteria.map((c,i) => points(c[1]).includes(data.scores[i]) ? data.scores[i] : null)
   const sum = values.reduce((a,b) => a+(b===null ? 0 : b),0)
   const count = values.filter(x=>x!==null).length
   const proofs = values.filter((x,i)=>x!==null && data.proofs[i].trim()).length
-  const versions = [data.first.trim(),data.second.trim()]
-  const both = versions.every(Boolean)
-  const same = both && versions[0].toLowerCase()===versions[1].toLowerCase()
+  const issue = versionIssue(data.first,data.second)
   const changed = Boolean(data.change.trim())
   const riskCount = risks.filter((_,i)=>Object.prototype.hasOwnProperty.call(outcomes,data.results[i])).length
   const broken = risks.filter((_,i)=>data.results[i]==="bad")
-  const complete = count===criteria.length && proofs===criteria.length && both && !same && changed && riskCount===risks.length
+  const recorded = Boolean(data.record.trim())
+  const complete = count===criteria.length && proofs===criteria.length && !issue && changed && riskCount===risks.length && recorded
   const headline = broken.length ? "Исправьте критическую ошибку и повторите проверку" :
     !complete ? "Самопроверка не завершена" :
     sum>=70 ? "Ориентир достигнут" : "До ориентира не хватает "+numberRu(70-sum)+" балл"+(Number.isInteger(70-sum)?"ов":"а")
   const rows = [
-    ["versions",same ? "Оба хеша совпадают. Сверьте версии" : both ? "Указаны две версии" : "Укажите хеши двух версий"],
+    ["versions",issue || "Введены два разных хеша"],
     ["versions",changed ? "Новое условие записано" : "Опишите новое условие"],
     ["grades","Обосновано оценок "+proofs+" из "+criteria.length],
     ["risks","Отмечено рисков "+riskCount+" из "+risks.length],
+    ["record",recorded ? "Обоснование записано" : data.results.includes("na") ? "Поясните, какие риски выходят за границы задачи и почему" : "Запишите результат проверки гарантий"],
     ...broken.map(name=>["risks",name])
   ]
   return {values,sum,count,proofs,complete,broken,headline,rows,tone:broken.length ? "bad" : complete && sum>=70 ? "good" : "wait"}

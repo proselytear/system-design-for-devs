@@ -26,9 +26,11 @@ class Isolation(unittest.TestCase):
         for first, second in ((a, b), (b, a)):
             self.s.cache.clear()
             start = self.s.reads
-            for actor, shop, total in (first, first, second, first):
+            requests = (first, first, second, first)
+            for (actor, shop, total), expected in zip(requests, (1, 1, 2, 2)):
                 self.assertEqual(self.s.get(actor, shop, 42), (200, (shop, 42, total)))
-            self.assertEqual(self.s.reads - start, 2, "Нужны два чтения и два попадания")
+                self.assertEqual(self.s.reads - start, expected,
+                                 f"Проверьте число чтений из БД после запроса {shop}/42")
             status, data = self.s.get(OTHER, "A", 42)
             self.assertIn(status, (403, 404))
             self.assertIsNone(data)

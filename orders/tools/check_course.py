@@ -18,16 +18,26 @@ def require(condition, message):
 
 def check_registry():
     registry = (DOCS / "adr/README.md").read_text(encoding="utf-8")
+    per_module = [1, 1, 3, 3, 4, 0, 4, 3, 4, 4, 4]
+    expected = [m for m, count in enumerate(per_module, start=1) for _ in range(count)]
     rows = []
+    seen = set()
     for line in registry.splitlines():
         cells = [s.strip() for s in line.strip().strip("|").split("|", 2)]
         if len(cells) < 3 or not re.fullmatch(r"М\d+", cells[0]):
             continue
-        number = re.fullmatch(r"(\d{3})|\[(\d{3})\]\([^)]+\)", cells[1])
-        require(number is not None, f"Номер ADR в строке {cells[0]}")
-        rows.append((int(cells[0][1:]), int(number.group(1) or number.group(2))))
-    per_module = [1, 1, 3, 3, 4, 0, 4, 3, 4, 4, 4]
-    expected = [m for m, count in enumerate(per_module, start=1) for _ in range(count)]
+        module = int(cells[0][1:])
+        require(1 <= module <= len(per_module), f"Неизвестный модуль Orders {cells[0]}")
+        link = re.fullmatch(r"\[([0-9]+)\]\([^)]+\)", cells[1])
+        label = link.group(1) if link else cells[1]
+        require(re.fullmatch(r"[0-9]{3}|[1-9][0-9]{3,}", label), f"Номер ADR в строке {cells[0]}")
+        number = int(label)
+        require(number not in seen, f"Номер ADR-{label} встречается дважды")
+        seen.add(number)
+        if number >= 100:
+            continue
+        require(1 <= number <= len(expected), f"Для дополнительного решения вместо ADR-{label} возьмите номер от 100")
+        rows.append((module, number))
     require(rows == [(m, i) for i, m in enumerate(expected, start=1)], "Нумерация решений Orders")
     print("PASS 31 тема ADR. В М6 проверяем 008, в М8 возвращаемся к 007.", flush=True)
 

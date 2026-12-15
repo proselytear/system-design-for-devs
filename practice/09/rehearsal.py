@@ -9,14 +9,15 @@ def check(ok, message):
 
 
 def setup(db, update_status=False):
+    # В опыте один продавец и один покупатель, поэтому достаточно уникальности checkout_id.
     db.execute("""CREATE TABLE orders(id INTEGER PRIMARY KEY,
-               total INTEGER NOT NULL, state TEXT NOT NULL)""")
+               checkout_id TEXT NOT NULL UNIQUE, total INTEGER NOT NULL, state TEXT NOT NULL)""")
     db.execute("CREATE TABLE outbox(id INTEGER PRIMARY KEY, kind TEXT)")
     db.execute("CREATE TABLE requests(key TEXT PRIMARY KEY, body TEXT, id INTEGER)")
     with db:
         state = "PENDING" if update_status else "CONFIRMED"
-        db.executemany("INSERT INTO orders VALUES(?,?,?)",
-                       [(70, 15500, "CONFIRMED"), (71, 35900, state)])
+        db.executemany("INSERT INTO orders(id,checkout_id,total,state) VALUES(?,?,?,?)",
+                       [(70, "c70", 15500, "CONFIRMED"), (71, "c71", 35900, state)])
 
 
 def expand(db):
@@ -73,12 +74,16 @@ def post(db, version, key, body):
                 return 409, None
             return 201, f"/orders/{seen[0]}"
         if version == "v1":
-            command = "INSERT INTO orders(total,state) VALUES(?,'PENDING')"
+            command = "INSERT INTO orders(checkout_id,total,state) VALUES(?,?,'PENDING')"
         elif version == "v2":
-            command = "INSERT INTO orders(total,state,currency) VALUES(?,'PENDING','RUB')"
+            command = "INSERT INTO orders(checkout_id,total,state,currency) VALUES(?,?,'PENDING','RUB')"
         else:
             raise ValueError(version)
-        oid = db.execute(command, (amount,)).lastrowid
+        inserted = db.execute(command + " ON CONFLICT(checkout_id) DO NOTHING", (checkout, amount))
+        if inserted.rowcount == 0:
+            existing = db.execute("SELECT id FROM orders WHERE checkout_id=?", (checkout,)).fetchone()
+            return 409, f"/orders/{existing[0]}"
+        oid = inserted.lastrowid
         db.execute("INSERT INTO requests VALUES(?,?,?)", (key, repr(body), oid))
         db.execute("INSERT INTO outbox VALUES(?,'OrderCreated')", (oid,))
         return 201, f"/orders/{oid}"
@@ -136,6 +141,8 @@ def run(db, update_status=False):
     with db:
         db.execute("UPDATE orders SET state='PAYMENT_PENDING' WHERE id=73 AND state='RESERVED'")
     check(post(db, "v1", "k73", body) == result, "Повтор после отката")
+    check(post(db, "v1", "new-key", body) == (409, "/orders/73"),
+          "При смене ключа оформление c73 должно по-прежнему указывать на заказ 73")
     check(db.execute("SELECT state FROM orders WHERE id=73").fetchone() == ("PAYMENT_PENDING",),
           "Повтор после отката изменил статус заказа 73")
     describe(db, "После возврата v1")

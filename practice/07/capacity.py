@@ -5,6 +5,16 @@ from fractions import Fraction
 from pathlib import Path
 
 
+def hit_ratio(value):
+    try:
+        ratio = Fraction(value)
+    except (ValueError, ZeroDivisionError):
+        raise argparse.ArgumentTypeError("Укажите долю от 0 до 1, например 0.9 или 9/10.") from None
+    if not 0 <= ratio <= 1:
+        raise argparse.ArgumentTypeError("Доля попаданий должна быть от 0 до 1.")
+    return ratio
+
+
 def report(key, rate, duration):
     print(key, "заказов", rate * duration,
           "POST/с", round(float(rate), 5), "чтений/с", round(float(30 * rate), 5))
@@ -43,8 +53,8 @@ def run(service, hit):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--service", type=int, default=50, help="обработано за секунду")
-    parser.add_argument("--hit", type=Fraction, default=Fraction(9, 10), help="доля попаданий от 0 до 1")
+    parser.add_argument("--hit", type=hit_ratio, default=Fraction(9, 10), help="доля попаданий от 0 до 1")
     args = parser.parse_args()
-    if args.service <= 0 or not 0 <= args.hit <= 1:
-        parser.error("Нужны положительная мощность и доля от 0 до 1")
+    if args.service <= 0:
+        parser.error("Мощность должна быть положительной.")
     run(args.service, args.hit)

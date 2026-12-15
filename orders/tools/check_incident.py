@@ -51,7 +51,7 @@ def main():
     canonical = "\n".join(",".join((slot, seller, *map(str, counts)))
                           for (slot, seller), counts in sorted(rows.items()))
     check(sha256(canonical.encode("ascii")).hexdigest() == EXPECTED,
-          "Изменились значения в incident.csv. Сверьте файл с исходной выборкой М11 из архива.")
+          "Изменились значения в incident.csv. Сверьте файл с practice/11/incident.csv в учебном репозитории.")
     print(f"PASS Исходные данные М11. Проверено {len(rows)} строк по двум продавцам.")
     print("Для самопроверки сопоставьте выводы отчёта с обеими трассами и счётчиками.")
 
