@@ -7,6 +7,9 @@
 *{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#132c48;font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1060px;margin:auto;padding:35px 24px}header{padding-bottom:22px}header p{max-width:720px;margin:6px 0;color:#465c71}
 h1,h2{line-height:1.13;letter-spacing:-.03em;margin:10px 0}h1{font-size:clamp(28px,4.7vw,46px)}h2{font-size:clamp(23px,3.8vw,33px)}
 small{color:#17665f;font-size:13px;font-weight:700;letter-spacing:.04em}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+.top a{color:#153e81;font-size:15px;text-underline-offset:3px}
+.top a:focus-visible{outline:3px solid #759bff;outline-offset:3px}
 .layout{display:grid;grid-template-columns:239px 1fr;gap:26px;align-items:start}
 nav{display:grid;gap:4px}button,input{font:inherit;border:1px solid #b8c5d3;border-radius:9px;padding:10px 15px;background:white;color:#163451}
 button{cursor:pointer;font-weight:600}button:hover{background:#e5edf9}button:focus-visible,input:focus-visible{outline:3px solid #759bff;outline-offset:3px}
@@ -23,7 +26,7 @@ input[aria-invalid=true]{border:2px solid #c67420}input[aria-invalid=false]{bord
 [hidden]{display:none!important}
 @media(max-width:740px){main{padding:18px 14px}.layout{grid-template-columns:1fr;gap:15px}nav{grid-template-columns:1fr 1fr}nav button{padding:6px;font-size:14px;gap:6px}nav b{font-size:11px}}
 </style></head>
-<body><main><header><small>СИСТЕМНЫЙ ДИЗАЙН ГЛАЗАМИ РАЗРАБОТЧИКА</small>
+<body><main><header><div class="top"><small>СИСТЕМНЫЙ ДИЗАЙН ГЛАЗАМИ РАЗРАБОТЧИКА</small><a href="../index.html">К списку материалов</a></div>
 <h1>Проверка расчётов</h1>
 <p>Выберите опыт и впишите свои числа. После попытки можно открыть расчёт по шагам. Для каждого опыта достаточно данных на этой странице.</p></header>
 <noscript>Для проверки в браузере включите JavaScript. В каждой папке практикума есть и текстовый разбор self-check.md.</noscript>
@@ -137,12 +140,21 @@ function render(i,focus){
  feedback()
  if(focus)by("title").focus()
 }
+const labHash=i=>"#m"+String(i+1).padStart(2,"0")
+function fromHash(focus){
+ const i=labs.findIndex((_,j)=>labHash(j)===location.hash)
+ render(i<0?0:i,focus)
+}
 labs.forEach(([name],i)=>{
  const btn=node("button",nav);node("b",btn,String(i+1).padStart(2,"0"))
  btn.append(document.createTextNode(name));node("span",btn)
- btn.onclick=()=>render(i,true)
+ btn.onclick=()=>{
+  if(location.hash===labHash(i))by("title").focus()
+  else location.hash=labHash(i)
+ }
 })
 by("clear").onclick=()=>{cache[idx].raw.fill("");cache[idx].checked=false;render(idx,false);by("f0").focus()}
 document.querySelector("form").onsubmit=e=>{e.preventDefault();cache[idx].checked=true;feedback()}
-render(0,false)
+window.addEventListener("hashchange",()=>fromHash(true))
+fromHash(Boolean(location.hash))
 </script></body></html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Материалы курса | Системный дизайн глазами разработчика</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e45;--text:#385069;--quiet:#53687d;--rule:#d3dfe7;--blue:#174981;--sea:#06665d}
+body{margin:0;background:#f7f9fa;color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+main{width:min(1112px,92%);margin:0 auto}
+a{color:var(--blue);text-underline-offset:.2em}
+a:focus-visible,summary:focus-visible{outline:3px solid #d27500;outline-offset:4px}
+header,header nav,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+header{margin:24px 0}
+.brand{font-size:.875rem;letter-spacing:.13em;font-weight:800;display:flex;align-items:center;gap:10px}
+header nav,footer{font-size:.92rem}
+header a{font-weight:550}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.16;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,4vw,3.35rem);max-width:18ch;text-wrap:balance}
+h2{font-size:clamp(1.35rem,3vw,1.9rem)}
+h3{font-size:1.18rem;line-height:1.3}
+.hero{background:#102e4c;color:white;border-radius:20px;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:20px;padding:clamp(24px,4vw,46px)}
+.hero p{margin:17px 0 23px;color:#dce7f1;max-width:47ch}
+.hero a{display:inline-block;background:#a6edda;color:#103d39;font-weight:700;text-decoration:none;padding:12px 17px;border-radius:8px}
+.hero a:hover{background:#c9f8ec}
+.hero svg{display:block;width:100%;margin:auto;max-width:420px}
+.bar{margin:34px 0 16px}
+.bar p,.hint,details,footer{color:var(--quiet);font-size:.92rem}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.tools a{border:1px solid var(--rule);border-radius:13px;background:white;padding:18px 22px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:15px;text-decoration:none;color:var(--ink)}
+.tools b{color:var(--blue);display:block;font-size:1.08rem;margin-bottom:3px}
+.tools svg{color:var(--sea)}
+.tools span{font-size:.92rem;color:var(--text)}
+ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;padding:0;list-style:none;margin:0}
+li{border-top:1px solid var(--rule)}
+li a{display:flex;min-height:84px;gap:14px;align-items:center;text-decoration:none;line-height:1.35;padding:12px 4px;color:var(--ink);font-weight:650}
+li a:after{content:"";border-top:2px solid #638099;border-right:2px solid #638099;width:7px;height:7px;transform:rotate(45deg);margin:0 6px 0 auto;flex-shrink:0}
+li small{font-size:.86rem;color:var(--quiet);font-weight:450;display:block;margin-top:3px}
+li b{align-self:flex-start;font-size:.81rem;padding:5px 0;min-width:2.4em;font-variant-numeric:tabular-nums;color:var(--sea);letter-spacing:.02em}
+li a:hover,.tools a:hover{background:#e8f4f3;color:var(--sea)}
+details{border-block:1px solid var(--rule);padding:16px 0;margin-top:14px}
+details p{max-width:80ch;margin:12px 0}
+summary{cursor:pointer;color:var(--blue);font-size:1rem;font-weight:650}
+code{font-size:.93em;overflow-wrap:anywhere}
+footer{padding:20px 0 30px}
+@media(max-width:890px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr 1fr}.tools a{padding:15px}.tools svg{display:none}.tools a{display:block}}
+@media(max-width:660px){header{margin:18px 0}header nav{gap:12px 16px;font-size:.85rem}.hero,.tools,ol{grid-template-columns:1fr}.hero svg{display:none}.hero{padding:23px 20px}li a{min-height:72px}li b{align-self:center}.bar{margin-top:24px;gap:7px}.tools{gap:10px}.hero p{margin:14px 0 19px}.hero a{font-size:.93rem}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path stroke="#166f69" stroke-width="2.5" fill="none" d="M5 22V5H21V16H5"/><g fill="#173f6e"><circle cx="5" cy="5" r="4"/><circle cx="21" cy="5" r="4"/><circle cx="21" cy="16" r="4"/></g><circle cx="5" cy="22" r="4" fill="#148276"/></svg>
+PROSELYTE
+</div>
+<nav aria-label="Ссылки на курс в сети">
+<a href="https://education.proselyte.net/student/course/89805">Кабинет ученика</a>
+<a href="https://github.com/proselytear/system-design-for-devs/blob/main/course.md">Карта курса</a>
+<a href="https://github.com/proselytear/system-design-for-devs/blob/main/start.md">Инструкция</a>
+</nav>
+</header>
+<section class="hero" aria-labelledby="course">
+<div>
+<h1 id="course">Системный дизайн глазами разработчика</h1>
+<p>Магазин принял заказ, но покупатель не дождался ответа и нажал кнопку ещё раз. Как измерить скорость обработки этой покупки?</p>
+<a href="practice/practice.html#m01">Начать с первого опыта</a>
+</div>
+<svg viewBox="0 0 390 218" role="img" aria-label="Покупатель отправляет POST. Первый ответ магазина теряется, покупатель повторяет запрос.">
+<defs>
+<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#86b3ce" opacity=".23"/></pattern>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path fill="#94e9d2" d="M0 0L6 3L0 6Z"/></marker>
+</defs>
+<rect width="390" height="218" fill="url(#grid)" rx="12"/>
+<g fill="#193f60" stroke="#7195b4"><rect x="7" y="13" width="128" height="35" rx="8"/><rect x="256" y="13" width="128" height="35" rx="8"/></g>
+<g text-anchor="middle" fill="#f3f8fd" font-size="15" font-weight="600"><text x="71" y="36">Покупатель</text><text x="320" y="36">Orders</text></g>
+<path stroke="#82a8c3" d="M71 48V210M320 48V210" stroke-dasharray="3 5"/>
+<path stroke="#94e9d2" stroke-width="2" fill="none" marker-end="url(#tip)" d="M71 91H319M71 194H319"/>
+<path stroke="#ffb38f" stroke-width="2" d="M320 142H130" stroke-dasharray="6 4"/>
+<path stroke="#ffb38f" stroke-width="3" stroke-linecap="round" d="M107 136L119 148M107 148L119 136"/>
+<g text-anchor="middle" fill="#bff6e9" font-size="14" font-weight="550"><text x="195" y="81">POST /orders</text><text x="215" y="131" fill="#ffd1b6">Ответ потерян</text><text x="195" y="183">Повтор запроса</text></g>
+</svg>
+</section>
+<nav class="tools" aria-label="Схемы и проект">
+<a href="library/atlas.html">
+<svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="13" y="3" width="14" height="9" rx="2"/><path d="M20 12v8M9 27v-7h22v7"/><rect x="2" y="27" width="14" height="9" rx="2"/><rect x="24" y="27" width="14" height="9" rx="2"/></svg>
+<span><b>Атлас схем</b>71 схема с поиском и исходниками PlantUML</span></a>
+<a href="practice/defense-self.html">
+<svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="28" height="32" rx="4"/><path d="M11 14l3 3 5-6m-8 14 3 3 5-6m3-8h7m-7 11h7"/></svg>
+<span><b>Лист защиты проекта</b>Две версии решения, семь критериев и отчёт</span></a>
+</nav>
+<section aria-labelledby="labs">
+<div class="bar"><h2 id="labs">Короткие опыты</h2><p>Выберите любой модуль. Все опыты работают без сети.</p></div>
+<ol>
+<li><a href="practice/practice.html#m01"><b>М1</b><span>Ответ 201<small>Повтор запроса и время ответа</small></span></a></li>
+<li><a href="practice/practice.html#m02"><b>М2</b><span>Общий выпуск<small>Пять минут простоя</small></span></a></li>
+<li><a href="practice/practice.html#m03"><b>М3</b><span>Предел нагрузки<small>Запросы на границе замера</small></span></a></li>
+<li><a href="practice/practice.html#m04"><b>М4</b><span>Путь заказа<small>Время оплаты и уведомления</small></span></a></li>
+<li><a href="practice/practice.html#m05"><b>М5</b><span>Переполнение очереди<small>Задержка при всплеске нагрузки</small></span></a></li>
+<li><a href="practice/practice.html#m06"><b>М6</b><span>Квитанции<small>Две попытки отправить письмо</small></span></a></li>
+<li><a href="practice/practice.html#m07"><b>М7</b><span>Хранилище<small>Мощность в час распродажи</small></span></a></li>
+<li><a href="practice/practice.html#m08"><b>М8</b><span>Резерв товара<small>Повтор после очистки Inbox</small></span></a></li>
+<li><a href="practice/practice.html#m09"><b>М9</b><span>Откат выпуска<small>Ошибки в двух версиях</small></span></a></li>
+<li><a href="practice/practice.html#m10"><b>М10</b><span>Два магазина<small>Одинаковый номер заказа</small></span></a></li>
+<li><a href="practice/practice.html#m11"><b>М11</b><span>Инцидент с платежами<small>Проверка срока ответа</small></span></a></li>
+<li><a href="practice/practice.html#m12"><b>М12</b><span>Бронирование<small>Границы соседних интервалов</small></span></a></li>
+</ol>
+</section>
+<details>
+<summary>Где найти полные задания и как сохранить работу?</summary>
+<p>В папке <code>practice</code> выберите номер модуля. В <code>task.md</code> лежит задание, в <code>README.md</code> инструкция к нему, в <code>self-check.md</code> подсказки для сверки. Откройте их в текстовом редакторе. У короткого опыта и полного задания могут отличаться исходные числа.</p>
+<p>Опыты сохраняют ответы только в открытой вкладке до перезагрузки. Перед выходом запишите результаты. Если вы ведёте проект, откройте <code>start.md</code> в корне учебной папки. Для тех, кто начал курс до обновления, есть памятка <code>continue.md</code>.</p>
+</details>
+<footer><span>Кабинет ученика и страницы на GitHub открываются через интернет.</span><a href="https://github.com/proselytear/system-design-for-devs">Репозиторий курса</a></footer>
+</main>
+</body>
+</html>
