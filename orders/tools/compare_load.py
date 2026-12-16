@@ -68,22 +68,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT,
                         help="Сколько POST от одного клиента допускается одновременно")
-    limit = parser.parse_args().limit
+    parser.add_argument("--check-only", action="store_true", help="Проверить модель без печати таблицы")
+    args = parser.parse_args()
+    limit = args.limit
     if limit <= 0:
         parser.error("Укажите положительный предел одновременных запросов")
     inputs = json.loads((DOCS / "requirements" / "inputs.json").read_text(encoding="utf-8"))
     load, growth = inputs["load_test"], inputs["growth"]
     rate, seconds = load["posts_per_second"], load["minutes"] * 60
     fast_ms = inputs["slo"]["post_fast_limit_ms"]
-    print(f"S3. {rate} POST/с за {seconds} с, всего {rate * seconds}, предел {limit}.")
-    print("| Банк, мс | POST, мс | Максимум в работе | 201 к концу | В работе на границе |"
-          f" Всего 201 | Всего 429 | Доля 429 | Доля 201 ≤ {fast_ms} мс |")
+    if not args.check_only:
+        print(f"S3. {rate} POST/с за {seconds} с, всего {rate * seconds}, предел {limit}.")
+        print("| Банк, мс | POST, мс | Максимум в работе | 201 к концу | В работе на границе |"
+              f" Всего 201 | Всего 429 | Доля 429 | Доля 201 ≤ {fast_ms} мс |")
     for field in ("s3_provider_ms", "s3_slow_provider_ms"):
         provider = growth[field]
         duration = growth["s3_fixed_ms"] + provider
         result = simulate(rate, seconds, duration, fast_ms, limit)
         row = table_row(provider, duration, result)
-        print(row)
+        if not args.check_only:
+            print(row)
         if limit == DEFAULT_LIMIT:
             lines = (DOCS / "m3" / "replay.md").read_text(encoding="utf-8").splitlines()
             if lines.count(row) != 1:

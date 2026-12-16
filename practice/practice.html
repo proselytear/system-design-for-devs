@@ -117,16 +117,16 @@ function feedback(){
  })
  detail.hidden=!item.checked||!all
  if(detail.hidden)detail.open=false
+ by("method").textContent=detail.hidden?"":labs[idx][4]
  by("state").textContent=item.checked?("Совпало "+hits+" из "+questions.length+". "+(!all?"Чтобы открыть расчёт, заполните все поля числами.":hits===questions.length?"Теперь объясните результат и проверьте его на другом входе.":"Сверьте подсказки у полей или откройте расчёт.")):"Вводите числа без единиц. Дробную часть можно отделить запятой или точкой."
  menu()
 }
 function render(i,focus){
  idx=i
- const [name,title,story,questions,method]=labs[i],item=cache[i]
+ const [name,title,story,questions]=labs[i],item=cache[i]
  by("module").textContent="М"+(i+1)+"  /  "+name
  by("title").textContent=title
  by("case").textContent=story
- by("method").textContent=method
  detail.open=false
  by("fields").replaceChildren()
  questions.forEach((q,j)=>{
