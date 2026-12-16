@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+<title id="name">М2. Сбой после ответа 201</title>
+<desc id="description">В базе остались заказ и задание. До банка приложение не дошло. Покупатель может повторить запрос или закрыть вкладку.</desc>
+<rect x="0" y="0" width="740" height="548" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="740" height="72" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<rect x="22" y="16" width="148" height="40" rx="9" fill="#d3e6fb" stroke="none" stroke-width="2"/>
+<text x="96" y="44" font-size="20" fill="#122f49" font-weight="700" text-anchor="middle">М2  ·  ДО</text>
+<text x="192" y="45" font-size="27" fill="white" font-weight="700" text-anchor="start">Сбой после ответа 201</text>
+<rect x="0" y="486" width="740" height="62" rx="0" fill="#e1edf6" stroke="none" stroke-width="2"/>
+<text x="370" y="525" font-size="23" fill="#122f49" font-weight="700" text-anchor="middle">Как продолжить оплату без нового запроса клиента?</text>
+<g>
+<rect x="30" y="93" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="178" y="131" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Покупатель</text>
+<text x="178" y="160" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Получил 201</text>
+</g>
+<g>
+<rect x="414" y="93" width="296" height="86" rx="13" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="562" y="131" font-size="25" fill="white" font-weight="700" text-anchor="middle">Приложение</text>
+<text x="562" y="160" font-size="22" fill="#d5ebff" font-weight="400" text-anchor="middle">Выдало номер 71</text>
+</g>
+<polyline points="413,136 336,136" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M327 136 l14 -8 l0 16Z" fill="#345b79"/>
+<text x="370" y="124" font-size="19" fill="#345b79" font-weight="700" text-anchor="middle">201</text>
+<g>
+<rect x="414" y="235" width="296" height="86" rx="13" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="562" y="273" font-size="25" fill="#164f83" font-weight="700" text-anchor="middle">PostgreSQL</text>
+<text x="562" y="302" font-size="22" fill="#164f83" font-weight="400" text-anchor="middle">Заказ и задание</text>
+</g>
+<polyline points="562,233 562,189" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M562 180 l8 14 l-16 0Z" fill="#345b79"/>
+<text x="574" y="214" font-size="20" fill="#345b79" font-weight="700" text-anchor="start">фиксация</text>
+<g>
+<rect x="30" y="235" width="296" height="86" rx="13" fill="#fff0d9" stroke="#d98643" stroke-width="2"/>
+<text x="178" y="273" font-size="25" fill="#964013" font-weight="700" text-anchor="middle">Процесс упал</text>
+<text x="178" y="302" font-size="22" fill="#964013" font-weight="400" text-anchor="middle">Память потеряна</text>
+</g>
+<polyline points="178,322 178,366" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M178 375 l-8 -14 l16 0Z" fill="#345b79"/>
+<text x="190" y="356" font-size="20" fill="#345b79" font-weight="700" text-anchor="start">запуск</text>
+<g>
+<rect x="30" y="377" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="178" y="415" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Новый процесс</text>
+<text x="178" y="444" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Где найти работу?</text>
+</g>
+<g>
+<rect x="414" y="377" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="562" y="415" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Банк</text>
+<text x="562" y="444" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Вызова ещё не было</text>
+</g>
+<polyline points="327,420 404,420" fill="none" stroke="#964013" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M413 420 l-14 8 l0 -16Z" fill="#964013"/>
+<text x="370" y="408" font-size="19" fill="#964013" font-weight="700" text-anchor="middle">?</text>
+</svg>

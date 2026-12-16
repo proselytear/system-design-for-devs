@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+<title id="name">М3. Два экземпляра Orders</title>
+<desc id="description">Шлюз направляет запросы в один из экземпляров монолита. У них общие ключи и задания в PostgreSQL. Для работы с банком выделен отдельный пул.</desc>
+<rect x="0" y="0" width="740" height="548" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="740" height="72" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<rect x="22" y="16" width="148" height="40" rx="9" fill="#a5eada" stroke="none" stroke-width="2"/>
+<text x="96" y="44" font-size="20" fill="#122f49" font-weight="700" text-anchor="middle">М3  ·  ПОСЛЕ</text>
+<text x="192" y="45" font-size="27" fill="white" font-weight="700" text-anchor="start">Два экземпляра Orders</text>
+<rect x="0" y="486" width="740" height="62" rx="0" fill="#d8efe9" stroke="none" stroke-width="2"/>
+<text x="370" y="525" font-size="23" fill="#122f49" font-weight="700" text-anchor="middle">Кто защитит остаток, если две покупки пройдут вместе?</text>
+<g>
+<rect x="108" y="93" width="524" height="86" rx="13" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="370" y="131" font-size="25" fill="white" font-weight="700" text-anchor="middle">Шлюз</text>
+<text x="370" y="160" font-size="22" fill="#d5ebff" font-weight="400" text-anchor="middle">Лимит и выбор экземпляра</text>
+</g>
+<polyline points="370,180 370,207 178,207 178,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M178 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<polyline points="370,180 370,207 562,207 562,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M562 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<g>
+<rect x="30" y="235" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="178" y="273" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Экземпляр 1</text>
+<text x="178" y="302" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Исходный POST</text>
+</g>
+<g>
+<rect x="414" y="235" width="296" height="86" rx="13" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="562" y="273" font-size="25" fill="#075749" font-weight="700" text-anchor="middle">Экземпляр 2</text>
+<text x="562" y="302" font-size="22" fill="#075749" font-weight="400" text-anchor="middle">Повтор с тем же ключом</text>
+</g>
+<polyline points="178,322 178,349 370,349 370,366" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M370 375 l-8 -14 l16 0Z" fill="#345b79"/>
+<polyline points="562,322 562,349 370,349 370,366" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M370 375 l-8 -14 l16 0Z" fill="#345b79"/>
+<g>
+<rect x="90" y="377" width="560" height="86" rx="13" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="370" y="415" font-size="25" fill="#164f83" font-weight="700" text-anchor="middle">Общая база Orders</text>
+<text x="370" y="444" font-size="22" fill="#164f83" font-weight="400" text-anchor="middle">Ключи и задания для фонового пула</text>
+</g>
+</svg>

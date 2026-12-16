@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+<title id="name">М4. Общая схема для М5</title>
+<desc id="description">В учебном варианте Orders управляет шагами через брокер. Inventory владеет резервом, Payments работает с банком. После списания и расхода резерва Orders ставит итоговое событие для Notifications.</desc>
+<rect x="0" y="0" width="740" height="548" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="740" height="72" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<rect x="22" y="16" width="148" height="40" rx="9" fill="#a5eada" stroke="none" stroke-width="2"/>
+<text x="96" y="44" font-size="20" fill="#122f49" font-weight="700" text-anchor="middle">М4  ·  ПОСЛЕ</text>
+<text x="192" y="45" font-size="27" fill="white" font-weight="700" text-anchor="start">Общая схема для М5</text>
+<rect x="0" y="486" width="740" height="62" rx="0" fill="#d8efe9" stroke="none" stroke-width="2"/>
+<text x="370" y="525" font-size="23" fill="#122f49" font-weight="700" text-anchor="middle">Что увидит покупатель, если ответ банка задержится?</text>
+<g>
+<rect x="30" y="93" width="296" height="86" rx="13" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="178" y="131" font-size="25" fill="white" font-weight="700" text-anchor="middle">Orders</text>
+<text x="178" y="160" font-size="22" fill="#d5ebff" font-weight="400" text-anchor="middle">Заказ и Outbox</text>
+</g>
+<g>
+<rect x="414" y="93" width="296" height="86" rx="13" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="562" y="131" font-size="25" fill="#075749" font-weight="700" text-anchor="middle">Inventory</text>
+<text x="562" y="160" font-size="22" fill="#075749" font-weight="400" text-anchor="middle">Резерв и расход</text>
+</g>
+<g>
+<rect x="72" y="235" width="596" height="86" rx="13" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="370" y="273" font-size="25" fill="#164f83" font-weight="700" text-anchor="middle">Брокер</text>
+<text x="370" y="302" font-size="22" fill="#164f83" font-weight="400" text-anchor="middle">Доставка с повторами</text>
+</g>
+<polyline points="155,180 155,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M155 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<polyline points="201,233 201,189" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M201 180 l8 14 l-16 0Z" fill="#345b79"/>
+<polyline points="539,180 539,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M539 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<polyline points="585,233 585,189" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M585 180 l8 14 l-16 0Z" fill="#345b79"/>
+<g>
+<rect x="30" y="377" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="178" y="415" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Notifications</text>
+<text x="178" y="444" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Итоговое письмо</text>
+</g>
+<g>
+<rect x="414" y="377" width="296" height="86" rx="13" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="562" y="415" font-size="25" fill="#075749" font-weight="700" text-anchor="middle">Payments</text>
+<text x="562" y="444" font-size="22" fill="#075749" font-weight="400" text-anchor="middle">Попытка и вызов банка</text>
+</g>
+<polyline points="178,322 178,366" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M178 375 l-8 -14 l16 0Z" fill="#345b79"/>
+<text x="190" y="356" font-size="20" fill="#345b79" font-weight="700" text-anchor="start">итог</text>
+<polyline points="539,322 539,366" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M539 375 l-8 -14 l16 0Z" fill="#345b79"/>
+<polyline points="585,375 585,331" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M585 322 l8 14 l-16 0Z" fill="#345b79"/>
+</svg>

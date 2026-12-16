@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+<title id="name">М2. Модульный монолит</title>
+<desc id="description">После запуска обработчик Orders читает задание из общей базы. Он вызывает интерфейс Payments. Попыткой оплаты управляет Payments.</desc>
+<rect x="0" y="0" width="740" height="548" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="740" height="72" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<rect x="22" y="16" width="148" height="40" rx="9" fill="#a5eada" stroke="none" stroke-width="2"/>
+<text x="96" y="44" font-size="20" fill="#122f49" font-weight="700" text-anchor="middle">М2  ·  ПОСЛЕ</text>
+<text x="192" y="45" font-size="27" fill="white" font-weight="700" text-anchor="start">Модульный монолит</text>
+<rect x="0" y="486" width="740" height="62" rx="0" fill="#d8efe9" stroke="none" stroke-width="2"/>
+<text x="370" y="525" font-size="23" fill="#122f49" font-weight="700" text-anchor="middle">Где накопятся задания при замедлении банка?</text>
+<rect x="12" y="85" width="716" height="260" rx="16" fill="#e5f1f8" stroke="#aac3d7" stroke-width="2"/>
+<g>
+<rect x="30" y="93" width="296" height="86" rx="13" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="178" y="131" font-size="25" fill="white" font-weight="700" text-anchor="middle">Orders</text>
+<text x="178" y="160" font-size="22" fill="#d5ebff" font-weight="400" text-anchor="middle">Фоновый обработчик</text>
+</g>
+<g>
+<rect x="414" y="93" width="296" height="86" rx="13" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="562" y="131" font-size="25" fill="#075749" font-weight="700" text-anchor="middle">Payments</text>
+<text x="562" y="160" font-size="22" fill="#075749" font-weight="400" text-anchor="middle">Вызов через API</text>
+</g>
+<polyline points="327,136 404,136" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M413 136 l-14 8 l0 -16Z" fill="#345b79"/>
+<text x="370" y="124" font-size="19" fill="#345b79" font-weight="700" text-anchor="middle">оплата</text>
+<g>
+<rect x="30" y="235" width="296" height="86" rx="13" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="178" y="273" font-size="25" fill="#164f83" font-weight="700" text-anchor="middle">Данные Orders</text>
+<text x="178" y="302" font-size="22" fill="#164f83" font-weight="400" text-anchor="middle">Заказы и задания</text>
+</g>
+<g>
+<rect x="414" y="235" width="296" height="86" rx="13" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="562" y="273" font-size="25" fill="#164f83" font-weight="700" text-anchor="middle">Данные Payments</text>
+<text x="562" y="302" font-size="22" fill="#164f83" font-weight="400" text-anchor="middle">Попытки оплаты</text>
+</g>
+<polyline points="178,233 178,189" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M178 180 l8 14 l-16 0Z" fill="#345b79"/>
+<text x="190" y="214" font-size="20" fill="#345b79" font-weight="700" text-anchor="start">задание</text>
+<polyline points="562,180 562,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M562 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<text x="574" y="214" font-size="20" fill="#345b79" font-weight="700" text-anchor="start">запись</text>
+<text x="370" y="339" font-size="19" fill="#345b79" font-weight="700" text-anchor="middle">Одна база PostgreSQL</text>
+<g>
+<rect x="136" y="377" width="468" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="370" y="415" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Банк</text>
+<text x="370" y="444" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Запрос отправляет Payments</text>
+</g>
+<polyline points="711,136 728,136 728,420 614,420" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M605 420 l14 -8 l0 16Z" fill="#345b79"/>
+</svg>

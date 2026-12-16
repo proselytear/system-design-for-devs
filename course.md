@@ -34,7 +34,7 @@
 - [НФТ. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027729)
 - [Практикум. Что гарантирует ответ 201 в Orders](https://education.proselyte.net/student/course/89805/3003023)
 
-[Условие на GitHub](practice/01/task.md) · [Инструкция и данные](practice/01/README.md)
+[Условие на GitHub](practice/01/task.md) · [Инструкция и данные](practice/01/README.md) · [Схемы М1 до и после](orders/docs/evolution/01.md)
 
 ## М2. Монолитная архитектура
 
@@ -45,7 +45,7 @@
 - [Монолитная архитектура. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027822)
 - [Практикум. Обработка заказа после перезапуска](https://education.proselyte.net/student/course/89805/3023439)
 
-[Условие на GitHub](practice/02/task.md) · [Инструкция и данные](practice/02/README.md)
+[Условие на GitHub](practice/02/task.md) · [Инструкция и данные](practice/02/README.md) · [Схемы М2 до и после](orders/docs/evolution/02.md)
 
 ## М3. Масштабирование систем
 
@@ -58,7 +58,7 @@
 - [Масштабирование систем. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027882)
 - [Практикум. Расчёт мощности на час распродажи](https://education.proselyte.net/student/course/89805/3027883)
 
-[Условие на GitHub](practice/03/task.md) · [Инструкция и данные](practice/03/README.md)
+[Условие на GitHub](practice/03/task.md) · [Инструкция и данные](practice/03/README.md) · [Схемы М3 до и после](orders/docs/evolution/03.md)
 
 ## М4. Микросервисная архитектура
 
@@ -68,7 +68,7 @@
 - [Микросервисная архитектура. Мини-квиз](https://education.proselyte.net/student/course/89805/2342260)
 - [Практикум. Границы сервисов и последний товар на складе](https://education.proselyte.net/student/course/89805/2330667)
 
-[Условие на GitHub](practice/04/task.md) · [Инструкция и данные](practice/04/README.md)
+[Условие на GitHub](practice/04/task.md) · [Инструкция и данные](practice/04/README.md) · [Схемы М4 до и после](orders/docs/evolution/04.md)
 
 ## М5. Фундамент распределённых систем
 
@@ -82,7 +82,7 @@
 - [Фундамент распределенных систем. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027885)
 - [Практикум. Заказ оплачен, подтверждение задержалось](https://education.proselyte.net/student/course/89805/2343042)
 
-[Условие на GitHub](practice/05/task.md) · [Инструкция и данные](practice/05/README.md)
+[Условие на GitHub](practice/05/task.md) · [Инструкция и данные](practice/05/README.md) · [Схемы М5 до и после](orders/docs/evolution/05.md)
 
 ## М6. Межсервисное взаимодействие
 
@@ -100,7 +100,7 @@
 - [Межсервисное взаимодействие. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027887)
 - [Практикум. Два письма об одном заказе](https://education.proselyte.net/student/course/89805/2348133)
 
-[Условие на GitHub](practice/06/task.md) · [Инструкция и данные](practice/06/README.md)
+[Условие на GitHub](practice/06/task.md) · [Инструкция и данные](practice/06/README.md) · [Схемы М6 до и после](orders/docs/evolution/06.md)
 
 ## М7. Хранение данных
 
@@ -114,7 +114,7 @@
 - [Хранение данных. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027886)
 - [Практикум. Объём данных и нагрузка на хранилище Orders](https://education.proselyte.net/student/course/89805/2366043)
 
-[Условие на GitHub](practice/07/task.md) · [Инструкция и данные](practice/07/README.md)
+[Условие на GitHub](practice/07/task.md) · [Инструкция и данные](practice/07/README.md) · [Схемы М7 до и после](orders/docs/evolution/07.md)
 
 ## М8. Паттерны надёжности и согласованности
 
@@ -130,7 +130,7 @@
 - [Паттерны надежности и согласованности. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027888)
 - [Практикум. Повтор запроса и конкуренция за резерв](https://education.proselyte.net/student/course/89805/3027889)
 
-[Условие на GitHub](practice/08/task.md) · [Инструкция и данные](practice/08/README.md)
+[Условие на GitHub](practice/08/task.md) · [Инструкция и данные](practice/08/README.md) · [Схемы М8 до и после](orders/docs/evolution/08.md)
 
 ## М9. Инфраструктура и поставка изменений
 
@@ -144,7 +144,7 @@
 - [Инфраструктура и поставка изменений. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027897)
 - [Практикум. Откат Orders после изменения схемы данных](https://education.proselyte.net/student/course/89805/3027909)
 
-[Условие на GitHub](practice/09/task.md) · [Инструкция и данные](practice/09/README.md)
+[Условие на GitHub](practice/09/task.md) · [Инструкция и данные](practice/09/README.md) · [Схемы М9 до и после](orders/docs/evolution/09.md)
 
 ## М10. Безопасность систем
 
@@ -156,7 +156,7 @@
 - [Безопасность систем. Мини-квиз.](https://education.proselyte.net/student/course/89805/3027904)
 - [Практикум. Изоляция заказов двух магазинов](https://education.proselyte.net/student/course/89805/3027908)
 
-[Условие на GitHub](practice/10/task.md) · [Инструкция и данные](practice/10/README.md)
+[Условие на GitHub](practice/10/task.md) · [Инструкция и данные](practice/10/README.md) · [Схемы М10 до и после](orders/docs/evolution/10.md)
 
 ## М11. Наблюдаемость и отказоустойчивость систем
 
@@ -169,7 +169,7 @@
 - [Наблюдаемость и отказоустойчивость систем. Мини-квиз](https://education.proselyte.net/student/course/89805/3027911)
 - [Практикум. Расследование задержки оплаты и восстановление](https://education.proselyte.net/student/course/89805/3027912)
 
-[Условие на GitHub](practice/11/task.md) · [Инструкция и данные](practice/11/README.md)
+[Условие на GitHub](practice/11/task.md) · [Инструкция и данные](practice/11/README.md) · [Схемы М11 до и после](orders/docs/evolution/11.md)
 
 ## М12. Системы в жизни
 
@@ -182,7 +182,7 @@
 - [Системы в жизни. Мини-квиз](https://education.proselyte.net/student/course/89805/3027913)
 - [Итоговый проект. Две версии решения и защита архитектуры](https://education.proselyte.net/student/course/89805/3027062)
 
-[Условие на GitHub](practice/12/task.md) · [Инструкция и данные](practice/12/README.md)
+[Условие на GitHub](practice/12/task.md) · [Инструкция и данные](practice/12/README.md) · [Схемы М12 до и после](orders/docs/evolution/12.md)
 
 ## Завершение курса
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+<title id="name">М6. Два разных подтверждения</title>
+<desc id="description">Из Outbox Orders событие e-9 приходит через брокер. Notifications фиксирует Inbox и задание в одной транзакции. Подтверждение брокеру и квитанция почтового шлюза относятся к разным действиям.</desc>
+<rect x="0" y="0" width="740" height="548" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="740" height="72" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<rect x="22" y="16" width="148" height="40" rx="9" fill="#a5eada" stroke="none" stroke-width="2"/>
+<text x="96" y="44" font-size="20" fill="#122f49" font-weight="700" text-anchor="middle">М6  ·  ПОСЛЕ</text>
+<text x="192" y="45" font-size="27" fill="white" font-weight="700" text-anchor="start">Два разных подтверждения</text>
+<rect x="0" y="486" width="740" height="62" rx="0" fill="#d8efe9" stroke="none" stroke-width="2"/>
+<text x="370" y="525" font-size="23" fill="#122f49" font-weight="700" text-anchor="middle">Какие записи придётся читать при повторе e-9?</text>
+<g>
+<rect x="30" y="93" width="296" height="86" rx="13" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="178" y="131" font-size="25" fill="#164f83" font-weight="700" text-anchor="middle">Outbox Orders</text>
+<text x="178" y="160" font-size="22" fill="#164f83" font-weight="400" text-anchor="middle">OrderConfirmed</text>
+</g>
+<g>
+<rect x="414" y="93" width="296" height="86" rx="13" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="562" y="131" font-size="25" fill="white" font-weight="700" text-anchor="middle">Брокер</text>
+<text x="562" y="160" font-size="22" fill="#d5ebff" font-weight="400" text-anchor="middle">Позиция 41</text>
+</g>
+<polyline points="327,136 404,136" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M413 136 l-14 8 l0 -16Z" fill="#345b79"/>
+<text x="370" y="124" font-size="19" fill="#345b79" font-weight="700" text-anchor="middle">e-9</text>
+<g>
+<rect x="41" y="235" width="658" height="86" rx="13" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="370" y="273" font-size="25" fill="#075749" font-weight="700" text-anchor="middle">Notifications</text>
+<text x="370" y="302" font-size="22" fill="#075749" font-weight="400" text-anchor="middle">Одна транзакция для Inbox и задания mail-100</text>
+</g>
+<polyline points="477,180 477,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M477 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<text x="489" y="214" font-size="20" fill="#345b79" font-weight="700" text-anchor="start">e-9</text>
+<polyline points="580,233 580,189" fill="none" stroke="#10665a" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M580 180 l8 14 l-16 0Z" fill="#10665a"/>
+<text x="592" y="214" font-size="20" fill="#10665a" font-weight="700" text-anchor="start">ACK</text>
+<g>
+<rect x="41" y="377" width="658" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="370" y="415" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Почтовый шлюз</text>
+<text x="370" y="444" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Принял запрос на отправку</text>
+</g>
+<polyline points="162,322 162,366" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M162 375 l-8 -14 l16 0Z" fill="#345b79"/>
+<text x="174" y="356" font-size="20" fill="#345b79" font-weight="700" text-anchor="start">mail-100</text>
+<polyline points="435,375 435,331" fill="none" stroke="#10665a" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M435 322 l8 14 l-16 0Z" fill="#10665a"/>
+<text x="447" y="356" font-size="20" fill="#10665a" font-weight="700" text-anchor="start">квитанция</text>
+</svg>

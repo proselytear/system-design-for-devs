@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+<title id="name">М4. Последняя упаковка чая</title>
+<desc id="description">Два покупателя получили номера заказов. В прежней схеме магазин передавал заказы на оплату, полагаясь на гарантию поставщика. Теперь осталась одна упаковка.</desc>
+<rect x="0" y="0" width="740" height="548" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="740" height="72" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<rect x="22" y="16" width="148" height="40" rx="9" fill="#d3e6fb" stroke="none" stroke-width="2"/>
+<text x="96" y="44" font-size="20" fill="#122f49" font-weight="700" text-anchor="middle">М4  ·  ДО</text>
+<text x="192" y="45" font-size="27" fill="white" font-weight="700" text-anchor="start">Последняя упаковка чая</text>
+<rect x="0" y="486" width="740" height="62" rx="0" fill="#e1edf6" stroke="none" stroke-width="2"/>
+<text x="370" y="525" font-size="23" fill="#122f49" font-weight="700" text-anchor="middle">Где принять одно решение о последней упаковке?</text>
+<g>
+<rect x="30" y="93" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="178" y="131" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Покупатель 1</text>
+<text x="178" y="160" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Свой ключ запроса</text>
+</g>
+<g>
+<rect x="414" y="93" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="562" y="131" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Покупатель 2</text>
+<text x="562" y="160" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Другой ключ</text>
+</g>
+<polyline points="178,180 178,207 370,207 370,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M370 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<polyline points="562,180 562,207 370,207 370,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M370 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<g>
+<rect x="96" y="235" width="548" height="86" rx="13" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="370" y="273" font-size="25" fill="white" font-weight="700" text-anchor="middle">Общее приложение</text>
+<text x="370" y="302" font-size="22" fill="#d5ebff" font-weight="400" text-anchor="middle">Оба заказа приняты в обработку</text>
+</g>
+<polyline points="265,322 265,349 178,349 178,367" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M178 376 l-8 -14 l16 0Z" fill="#345b79"/>
+<polyline points="474,322 474,349 562,349 562,367" fill="none" stroke="#964013" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M562 376 l-8 -14 l16 0Z" fill="#964013"/>
+<text x="512" y="341" font-size="20" fill="#964013" font-weight="700" text-anchor="middle">?</text>
+<g>
+<rect x="30" y="377" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="178" y="415" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Оплата</text>
+<text x="178" y="444" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Прежний порядок</text>
+</g>
+<g>
+<rect x="414" y="377" width="296" height="86" rx="13" fill="#fff0d9" stroke="#d98643" stroke-width="2"/>
+<text x="562" y="415" font-size="25" fill="#964013" font-weight="700" text-anchor="middle">Склад</text>
+<text x="562" y="444" font-size="22" fill="#964013" font-weight="400" text-anchor="middle">Осталась 1 упаковка</text>
+</g>
+</svg>

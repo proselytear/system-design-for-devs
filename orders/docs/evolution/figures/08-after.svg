@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+<title id="name">М8. Проверка исхода покупки</title>
+<desc id="description">Inventory хранит решение о резерве, Payments сверяет попытку с банком. Сообщения о результатах идут через брокер к Orders. Итоговое событие для Notifications появляется после фиксации исхода заказа.</desc>
+<rect x="0" y="0" width="740" height="548" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="740" height="72" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<rect x="22" y="16" width="148" height="40" rx="9" fill="#a5eada" stroke="none" stroke-width="2"/>
+<text x="96" y="44" font-size="20" fill="#122f49" font-weight="700" text-anchor="middle">М8  ·  ПОСЛЕ</text>
+<text x="192" y="45" font-size="27" fill="white" font-weight="700" text-anchor="start">Проверка исхода покупки</text>
+<rect x="0" y="486" width="740" height="62" rx="0" fill="#d8efe9" stroke="none" stroke-width="2"/>
+<text x="370" y="525" font-size="23" fill="#122f49" font-weight="700" text-anchor="middle">Как найти попытку платежа после отката версии?</text>
+<g>
+<rect x="30" y="93" width="296" height="86" rx="13" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="178" y="131" font-size="25" fill="#075749" font-weight="700" text-anchor="middle">Inventory</text>
+<text x="178" y="160" font-size="22" fill="#075749" font-weight="400" text-anchor="middle">Решение и резерв</text>
+</g>
+<g>
+<rect x="414" y="93" width="296" height="86" rx="13" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="562" y="131" font-size="25" fill="#075749" font-weight="700" text-anchor="middle">Payments</text>
+<text x="562" y="160" font-size="22" fill="#075749" font-weight="400" text-anchor="middle">Сверка p-1 с банком</text>
+</g>
+<polyline points="178,180 178,207 370,207 370,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M370 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<polyline points="562,180 562,207 370,207 370,224" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M370 233 l-8 -14 l16 0Z" fill="#345b79"/>
+<g>
+<rect x="90" y="235" width="560" height="86" rx="13" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="370" y="273" font-size="25" fill="#164f83" font-weight="700" text-anchor="middle">Брокер</text>
+<text x="370" y="302" font-size="22" fill="#164f83" font-weight="400" text-anchor="middle">События склада и оплаты</text>
+</g>
+<polyline points="203,322 203,367" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M203 376 l-8 -14 l16 0Z" fill="#345b79"/>
+<g>
+<rect x="30" y="377" width="296" height="86" rx="13" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="178" y="415" font-size="25" fill="white" font-weight="700" text-anchor="middle">Orders</text>
+<text x="178" y="444" font-size="22" fill="#d5ebff" font-weight="400" text-anchor="middle">Итог и Outbox</text>
+</g>
+<g>
+<rect x="414" y="377" width="296" height="86" rx="13" fill="#ffffff" stroke="#92abbf" stroke-width="2"/>
+<text x="562" y="415" font-size="25" fill="#122f49" font-weight="700" text-anchor="middle">Notifications</text>
+<text x="562" y="444" font-size="22" fill="#122f49" font-weight="400" text-anchor="middle">Задание на письмо</text>
+</g>
+<polyline points="327,420 404,420" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M413 420 l-14 8 l0 -16Z" fill="#345b79"/>
+<text x="370" y="408" font-size="18" fill="#345b79" font-weight="700" text-anchor="middle">через</text>
+<text x="370" y="444" font-size="18" fill="#345b79" font-weight="700" text-anchor="middle">брокер</text>
+</svg>
