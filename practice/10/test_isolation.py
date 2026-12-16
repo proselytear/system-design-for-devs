@@ -14,9 +14,11 @@ class Isolation(unittest.TestCase):
         for actor, shop, total in ((SA, "A", 15500), (SB, "B", 4900),
                                    (CA, "A", 15500), (CB, "B", 4900)):
             self.assertEqual(self.s.get(actor, shop, 42), (200, (shop, 42, total)))
-        for actor, shop in ((SA, "B"), (SB, "A"), (OTHER, "A"), (None, "A")):
+        self.s.cache.clear()
+        for actor, shop, expected in ((OTHER, "A", (404,)), (None, "A", (401,)),
+                                      (SA, "B", (403, 404)), (SB, "A", (403, 404))):
             status, data = self.s.get(actor, shop, 42)
-            self.assertIn(status, (401,) if actor is None else (403, 404))
+            self.assertIn(status, expected)
             self.assertIsNone(data)
         self.assertEqual(before, {shop: self.s.snapshot(shop) for shop in "AB"})
 
@@ -32,7 +34,7 @@ class Isolation(unittest.TestCase):
                 self.assertEqual(self.s.reads - start, expected,
                                  f"Проверьте число чтений из БД после запроса {shop}/42")
             status, data = self.s.get(OTHER, "A", 42)
-            self.assertIn(status, (403, 404))
+            self.assertEqual(status, 404)
             self.assertIsNone(data)
         self.assertEqual(before, {shop: self.s.snapshot(shop) for shop in "AB"})
 
