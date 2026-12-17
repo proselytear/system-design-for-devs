@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="510" viewBox="0 0 680 510" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Вертикальное масштабирование</title>
+<desc id="description">Клиент обращается по HTTPS к единственному экземпляру API. Приложение выполняет SQL в PostgreSQL. В примере ресурсы узла API увеличили с двух до четырёх vCPU и с 4 до 8 ГиБ памяти.</desc>
+<rect x="0" y="0" width="680" height="510" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M4 4H20V20H4Z M8 8H16V16H8Z M8 1V4M16 1V4M8 20V23M16 20V23M1 8H4M1 16H4M20 8H23M20 16H23" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Вертикальное масштабирование</text>
+<rect x="27.0" y="100.0" width="292" height="76" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(44.0,123.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="197.0" y="146.5" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Веб-клиент</text>
+<path d="M173 246l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="173,177 173,237.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="192" y="219" font-size="22" font-weight="700" text-anchor="start" fill="#096454">HTTPS</text>
+<rect x="27.0" y="247.0" width="292" height="82" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<path d="M4 2H20Q22 2 22 4V8Q22 10 20 10H4Q2 10 2 8V4Q2 2 4 2M4 14H20Q22 14 22 16V20Q22 22 20 22H4Q2 22 2 20V16Q2 14 4 14M6 6H6.5M6 18H6.5M12 6H18M12 18H18" transform="translate(44.0,273.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#096454" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="197.0" y="283" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">Приложение</text>
+<text x="197.0" y="311" font-size="22" font-weight="400" text-anchor="middle" fill="#096454">1 экземпляр API</text>
+<path d="M173 401l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="173,330 173,392.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="192" y="374" font-size="22" font-weight="700" text-anchor="start" fill="#096454">SQL</text>
+<rect x="27.0" y="402.0" width="292" height="74" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<path d="M3 5C3 0 21 0 21 5S3 10 3 5V19C3 24 21 24 21 19V5M3 12C3 17 21 17 21 12" transform="translate(44.0,424.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="197.0" y="447.5" font-size="25" font-weight="700" text-anchor="middle" fill="#164f83">PostgreSQL</text>
+<rect x="351" y="100" width="302" height="376" rx="14" fill="#ffffff" stroke="#bfd0dd" stroke-width="2"/>
+<text x="502" y="143" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Ресурсы узла API</text>
+<text x="379" y="190" font-size="24" font-weight="700" text-anchor="start" fill="#345b79">Было</text>
+<text x="379" y="224" font-size="22" font-weight="400" text-anchor="start" fill="#122f49">2 vCPU</text>
+<rect x="379" y="234" width="244" height="10" rx="5" fill="#e1ebf3" stroke="none" stroke-width="2"/>
+<rect x="379" y="234" width="122" height="10" rx="5" fill="#6286a4" stroke="none" stroke-width="2"/>
+<text x="379" y="280" font-size="22" font-weight="400" text-anchor="start" fill="#122f49">4 ГиБ ОЗУ</text>
+<rect x="379" y="290" width="244" height="10" rx="5" fill="#e1ebf3" stroke="none" stroke-width="2"/>
+<rect x="379" y="290" width="122" height="10" rx="5" fill="#6286a4" stroke="none" stroke-width="2"/>
+<text x="379" y="345" font-size="24" font-weight="700" text-anchor="start" fill="#096454">Стало</text>
+<text x="379" y="379" font-size="22" font-weight="400" text-anchor="start" fill="#122f49">4 vCPU</text>
+<rect x="379" y="389" width="244" height="10" rx="5" fill="#e1ebf3" stroke="none" stroke-width="2"/>
+<rect x="379" y="389" width="244" height="10" rx="5" fill="#14846f" stroke="none" stroke-width="2"/>
+<text x="379" y="435" font-size="22" font-weight="400" text-anchor="start" fill="#122f49">8 ГиБ ОЗУ</text>
+<rect x="379" y="445" width="244" height="10" rx="5" fill="#e1ebf3" stroke="none" stroke-width="2"/>
+<rect x="379" y="445" width="244" height="10" rx="5" fill="#14846f" stroke="none" stroke-width="2"/>
+</svg>

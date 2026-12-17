@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="922" viewBox="0 0 680 922" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Когда шлюз отклоняет запрос</title>
+<desc id="description">Шлюз узнаёт адрес jwks_uri из конфигурации доверенного сервера, загружает по нему набор ключей JWKS и кэширует ключи. Для запроса POST /orders он проверяет токен, права и квоту. Шлюз возвращает 401 для недействительного токена, 403 при недостатке прав и 429 при исчерпанной квоте. Если все условия выполнены, запрос идёт в Order API.</desc>
+<rect x="0" y="0" width="680" height="922" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M13 11A6 6 0 1 0 11 13L20 22L23 19L21 17H19V15H17V13Z M7 7H7.2" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Когда шлюз отклоняет запрос</text>
+<rect x="25" y="99" width="630" height="167" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="340" y="138" font-size="26" font-weight="700" text-anchor="middle" fill="#164f83">Как шлюз заполняет кэш ключей</text>
+<rect x="46.0" y="163.0" width="32" height="32" rx="16.0" fill="#164f83" stroke="none" stroke-width="2"/>
+<text x="62" y="186" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="92.0" y="187" font-size="22" font-weight="700" text-anchor="start" fill="#164f83">Получает jwks_uri через OIDC Discovery</text>
+<rect x="46.0" y="211.0" width="32" height="32" rx="16.0" fill="#164f83" stroke="none" stroke-width="2"/>
+<text x="62" y="234" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="92.0" y="235" font-size="22" font-weight="700" text-anchor="start" fill="#164f83">Загружает JWKS по этому адресу в кэш</text>
+<rect x="25.0" y="292.0" width="396" height="74" rx="14" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(42.0,314.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="247.0" y="337.5" font-size="25" font-weight="700" text-anchor="middle" fill="#ffffff">POST /orders с JWT</text>
+<text x="555" y="341" font-size="24" font-weight="700" text-anchor="middle" fill="#983e10">Ответ клиенту</text>
+<path d="M223 413l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="223,367 223,404.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="25.0" y="414.0" width="396" height="88" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="223.0" y="453" font-size="24" font-weight="700" text-anchor="middle" fill="#122f49">Токен действителен?</text>
+<text x="223.0" y="481" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Подпись, iss, aud, exp, nbf</text>
+<path d="M484 458l-14.0 8.0l0 -16.0Z" fill="#983e10"/>
+<polyline points="422,458 475.0,458" fill="none" stroke="#983e10" stroke-width="3.5" stroke-linejoin="round" />
+<text x="452" y="446" font-size="21" font-weight="700" text-anchor="middle" fill="#983e10">Нет</text>
+<rect x="486.0" y="414.0" width="168" height="88" rx="14" fill="#fff0d9" stroke="#d98643" stroke-width="2"/>
+<text x="570.0" y="453" font-size="28" font-weight="700" text-anchor="middle" fill="#983e10">401</text>
+<text x="570.0" y="481" font-size="20" font-weight="400" text-anchor="middle" fill="#983e10">Ошибка токена</text>
+<path d="M223 558l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="223,512 223,549.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="240" y="543" font-size="22" font-weight="700" text-anchor="start" fill="#096454">Да</text>
+<rect x="25.0" y="559.0" width="396" height="88" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="223.0" y="598" font-size="24" font-weight="700" text-anchor="middle" fill="#122f49">Есть право на операцию?</text>
+<text x="223.0" y="626" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Роли и разрешения</text>
+<path d="M484 603l-14.0 8.0l0 -16.0Z" fill="#983e10"/>
+<polyline points="422,603 475.0,603" fill="none" stroke="#983e10" stroke-width="3.5" stroke-linejoin="round" />
+<text x="452" y="591" font-size="21" font-weight="700" text-anchor="middle" fill="#983e10">Нет</text>
+<rect x="486.0" y="559.0" width="168" height="88" rx="14" fill="#fff0d9" stroke="#d98643" stroke-width="2"/>
+<text x="570.0" y="598" font-size="28" font-weight="700" text-anchor="middle" fill="#983e10">403</text>
+<text x="570.0" y="626" font-size="20" font-weight="400" text-anchor="middle" fill="#983e10">Нет доступа</text>
+<path d="M223 703l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="223,657 223,694.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="240" y="688" font-size="22" font-weight="700" text-anchor="start" fill="#096454">Да</text>
+<rect x="25.0" y="704.0" width="396" height="88" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="223.0" y="743" font-size="24" font-weight="700" text-anchor="middle" fill="#122f49">Хватает квоты?</text>
+<text x="223.0" y="771" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Проверка и списание</text>
+<path d="M484 748l-14.0 8.0l0 -16.0Z" fill="#983e10"/>
+<polyline points="422,748 475.0,748" fill="none" stroke="#983e10" stroke-width="3.5" stroke-linejoin="round" />
+<text x="452" y="736" font-size="21" font-weight="700" text-anchor="middle" fill="#983e10">Нет</text>
+<rect x="486.0" y="704.0" width="168" height="88" rx="14" fill="#fff0d9" stroke="#d98643" stroke-width="2"/>
+<text x="570.0" y="743" font-size="28" font-weight="700" text-anchor="middle" fill="#983e10">429</text>
+<text x="570.0" y="771" font-size="20" font-weight="400" text-anchor="middle" fill="#983e10">Лимит исчерпан</text>
+<path d="M223 838l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="223,793 223,829.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="240" y="824" font-size="21" font-weight="700" text-anchor="start" fill="#096454">Да</text>
+<rect x="25.0" y="839.0" width="396" height="60" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="223.0" y="876.82" font-size="23" font-weight="700" text-anchor="middle" fill="#096454">Передать в Order API</text>
+<text x="555" y="856" font-size="22" font-weight="700" text-anchor="middle" fill="#983e10">Retry-After: 30</text>
+<text x="555" y="886" font-size="22" font-weight="700" text-anchor="middle" fill="#983e10">Повтор через 30 с</text>
+</svg>

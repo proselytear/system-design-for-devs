@@ -2,32 +2,40 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-rectangle "Шаг 0     v1   v1   v1   v1" as A
-rectangle "Шаг 1     v2   v1   v1   v1" as B
-rectangle "Шаг 2     v2   v2   v1   v1" as C
-rectangle "Шаг 3     v2   v2   v2   v1" as D
-rectangle "Шаг 4     v2   v2   v2   v2" as E #D9F6DB
-A --> B : Проверка готовности
-B --> C
-C --> D
-D --> E
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
+
+rectangle "**Новый запрос**\nВыбор одного готового экземпляра" as G
+component "**v1**\nШаг 0 · 4 экземпляра\nШаг 1 · 3 экземпляра\nШаг 2 · 2 экземпляра\nШаг 3 · 1 экземпляр\nШаг 4 · 0 экземпляров" as A #D9E7FF
+component "**v2**\nШаг 0 · 0 экземпляров\nШаг 1 · 1 экземпляр\nШаг 2 · 2 экземпляра\nШаг 3 · 3 экземпляра\nШаг 4 · 4 экземпляра" as B #D9F6DB
+G --> A : старый код
+G --> B : новый код
+legend bottom
+ При переходе между шагами заменяют один экземпляр.
+ Перед следующей заменой проверяют готовность нового.
+endlegend
 @enduml

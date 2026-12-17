@@ -2,41 +2,49 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
+ LifeLineBorderColor #7892A2
+ LifeLineBorderThickness 1.4
+ ParticipantBackgroundColor #DDF3EF
+ ParticipantBorderColor #19786E
+ ParticipantFontStyle bold
+ ParticipantFontSize 17
+ ParticipantBorderThickness 1.5
+ DividerBackgroundColor #EAF1FC
+ DividerFontColor #1B4972
+ DividerFontSize 17
+ DividerBorderColor #6381A6
+ GroupBorderColor #65869C
+ GroupHeaderFontColor #10384A
+ GroupBodyBackgroundColor #F5FAFC
+ MessageAlign center
 }
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
-participant "Service A (Producer)" as A
-participant "TasksQueue (Broker)" as Queue
-participant "Service B (Consumer)" as B
-participant "ResultsQueue (Broker)" as QueueResp
+skinparam ParticipantPadding 7
+skinparam BoxPadding 6
+skinparam maxMessageSize 168
 
-A -> Queue: Поместить сообщение-запрос (Task, corrId=abc-123)
-activate A
-Queue --> B: Доставить сообщение (Task, corrId=abc-123)
-activate B
-B -> B: Обработать задачу (бизнес-логика)
-B -> QueueResp: Отправить сообщение-ответ (Result, corrId=abc-123)
-deactivate B
-QueueResp --> A: Доставить сообщение-ответ (Result, corrId=abc-123)
-A -> A: Продолжить выполнение с результатом
-deactivate A
+participant "Сервис A" as A
+queue "Задания" as Q
+participant "Сервис B" as B
+queue "Ответы" as R
+A -> Q : Task\nabc-123
+Q --> B : Task\nabc-123
+note over B,R: Обработка задания
+B -> R : Result\nabc-123
+R --> A : Результат с corrId = abc-123
+note over A,Q: A находит исходный\nзапрос по corrId
 @enduml

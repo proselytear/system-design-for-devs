@@ -2,32 +2,40 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-[Запрос] as Q
-[Приложение] as A
-[Конфигурация] as C
-[Прежняя логика] as O
-[Новая логика] as N
-Q --> A
-A -> C : FeatureX и группа
-A --> O : Выключено
-A --> N : Включено
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
+
+rectangle "**Новый запрос**\nГруппа пользователя" as Q
+rectangle "**Конфигурация**\nПравила FeatureX" as C
+component "**Приложение**\nОдна версия" as G
+component "Прежняя логика" as A #D9E7FF
+component "Новая логика" as B #D9F6DB
+Q --> G
+C --> G
+G --> A : флаг выключен
+G --> B : флаг включён
 @enduml

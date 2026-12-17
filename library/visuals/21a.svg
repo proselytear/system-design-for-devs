@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="562" viewBox="0 0 680 562" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Проверка квоты через сервис</title>
+<desc id="description">Шлюз запрашивает решение у сервиса лимитов. Тот заранее получает правила и атомарно проверяет и списывает квоту в Redis. При допуске запрос идёт в API, при отказе шлюз возвращает клиенту 429.</desc>
+<rect x="0" y="0" width="680" height="562" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Проверка квоты через сервис</text>
+<rect x="26.0" y="101.0" width="252" height="84" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M17 7A5 5 0 1 0 7 7A5 5 0 1 0 17 7M3 22Q3 15 12 15Q21 15 21 22Z" transform="translate(43.0,128.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="176.0" y="151.5" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Клиент</text>
+<rect x="368.0" y="101.0" width="284" height="84" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<path d="M3 5C3 0 21 0 21 5S3 10 3 5V19C3 24 21 24 21 19V5M3 12C3 17 21 17 21 12" transform="translate(385.0,128.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="534.0" y="138" font-size="25" font-weight="700" text-anchor="middle" fill="#164f83">Правила</text>
+<text x="534.0" y="166" font-size="22" font-weight="400" text-anchor="middle" fill="#164f83">PostgreSQL</text>
+<rect x="26.0" y="258.0" width="252" height="108" rx="14" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="152.0" y="307" font-size="25" font-weight="700" text-anchor="middle" fill="#ffffff">API Gateway</text>
+<text x="152.0" y="335" font-size="22" font-weight="400" text-anchor="middle" fill="#def2ff">Шлюз</text>
+<rect x="368.0" y="258.0" width="284" height="108" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="510.0" y="307" font-size="24" font-weight="700" text-anchor="middle" fill="#122f49">Сервис лимитов</text>
+<text x="510.0" y="335" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Проверяет квоту</text>
+<path d="M50 257l-8.0 -14.0l16.0 0Z" fill="#345b79"/>
+<polyline points="50,186 50,248.0" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" />
+<text x="64" y="228" font-size="21" font-weight="700" text-anchor="start" fill="#345b79">Запрос</text>
+<path d="M184 186l8.0 14.0l-16.0 0Z" fill="#983e10"/>
+<polyline points="184,257 184,195.0" fill="none" stroke="#983e10" stroke-width="3.5" stroke-linejoin="round" />
+<text x="201" y="218" font-size="22" font-weight="700" text-anchor="start" fill="#983e10">Отказ</text>
+<text x="201" y="243" font-size="22" font-weight="700" text-anchor="start" fill="#983e10">429</text>
+<path d="M510 257l-8.0 -14.0l16.0 0Z" fill="#345b79"/>
+<polyline points="510,186 510,248.0" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<text x="492" y="215" font-size="22" font-weight="700" text-anchor="end" fill="#345b79">Загружает</text>
+<text x="492" y="242" font-size="22" font-weight="700" text-anchor="end" fill="#345b79">заранее</text>
+<path d="M367 283l-14.0 8.0l0 -16.0Z" fill="#345b79"/>
+<polyline points="279,283 358.0,283" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" />
+<text x="323" y="271" font-size="21" font-weight="700" text-anchor="middle" fill="#345b79">Ключ</text>
+<path d="M279 334l14.0 -8.0l0 16.0Z" fill="#345b79"/>
+<polyline points="367,334 288.0,334" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" />
+<text x="323" y="362" font-size="21" font-weight="700" text-anchor="middle" fill="#345b79">Ответ</text>
+<path d="M152 455l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="152,367 152,446.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="169" y="418" font-size="22" font-weight="700" text-anchor="start" fill="#096454">Допуск</text>
+<path d="M510 455l-8.0 -14.0l16.0 0Z" fill="#164f83"/>
+<polyline points="510,367 510,446.0" fill="none" stroke="#164f83" stroke-width="3.5" stroke-linejoin="round" />
+<text x="493" y="405" font-size="21" font-weight="700" text-anchor="end" fill="#164f83">Проверка</text>
+<text x="493" y="433" font-size="21" font-weight="700" text-anchor="end" fill="#164f83">и списание</text>
+<rect x="26.0" y="456.0" width="252" height="80" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="152.0" y="491" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">API</text>
+<text x="152.0" y="519" font-size="22" font-weight="400" text-anchor="middle" fill="#096454">Получает запрос</text>
+<rect x="368.0" y="456.0" width="284" height="80" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="510.0" y="491" font-size="25" font-weight="700" text-anchor="middle" fill="#164f83">Redis</text>
+<text x="510.0" y="519" font-size="22" font-weight="400" text-anchor="middle" fill="#164f83">Атомарная операция</text>
+</svg>

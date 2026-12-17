@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="1056" viewBox="0 0 680 1056" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Кто хранит данные о покупке</title>
+<desc id="description">Веб-клиент обращается через шлюз к шести сервисам магазина. У каждого своё хранилище. Сервис заказов сохраняет подтверждённый состав покупки и адрес. После резерва товара и подтверждения списания сервис оплаты публикует событие. Сервис заказов обновляет статус заказа. Склад подтверждает расход резерва, затем начинается доставка.</desc>
+<rect x="0" y="0" width="680" height="1056" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M1 3H5L8 16H19L22 7H7 M11 20A1.4 1.4 0 1 1 8.2 20A1.4 1.4 0 1 1 11 20M20 20A1.4 1.4 0 1 1 17.2 20A1.4 1.4 0 1 1 20 20" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Кто хранит данные о покупке</text>
+<rect x="25.0" y="97.0" width="244" height="68" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(42.0,116.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="171.0" y="139.5" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Веб-клиент</text>
+<path d="M409 131l-14.0 8.0l0 -16.0Z" fill="#345b79"/>
+<polyline points="270,131 400.0,131" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" />
+<text x="340" y="118" font-size="22" font-weight="700" text-anchor="middle" fill="#345b79">HTTPS</text>
+<rect x="410.0" y="97.0" width="244" height="68" rx="14" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<path d="M3 12H7Q11 12 11 8Q11 5 15 5H21M17 1L21 5L17 9M7 12Q11 12 11 16Q11 19 15 19H21M17 15L21 19L17 23" transform="translate(427.0,116.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="556.0" y="139.5" font-size="25" font-weight="700" text-anchor="middle" fill="#ffffff">API Gateway</text>
+<text x="340" y="212" font-size="24" font-weight="700" text-anchor="middle" fill="#122f49">За шлюзом шесть сервисов со своими базами</text>
+<rect x="25.0" y="234.0" width="304" height="86" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M17 7A5 5 0 1 0 7 7A5 5 0 1 0 17 7M3 22Q3 15 12 15Q21 15 21 22Z" transform="translate(42.0,262.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="201.0" y="272" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Аккаунты</text>
+<text x="201.0" y="300" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Профиль и адреса</text>
+<rect x="351.0" y="234.0" width="304" height="86" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M1 3H5L8 16H19L22 7H7 M11 20A1.4 1.4 0 1 1 8.2 20A1.4 1.4 0 1 1 11 20M20 20A1.4 1.4 0 1 1 17.2 20A1.4 1.4 0 1 1 20 20" transform="translate(368.0,262.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="527.0" y="272" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Корзина</text>
+<text x="527.0" y="300" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Выбор товаров</text>
+<rect x="25.0" y="338.0" width="304" height="86" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<path d="M4 2H20V22L16 19L12 22L8 19L4 22Z M8 7H16M8 12H16" transform="translate(42.0,366.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#096454" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="201.0" y="376" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">Заказы</text>
+<text x="201.0" y="404" font-size="22" font-weight="400" text-anchor="middle" fill="#096454">Снимок заказа</text>
+<rect x="351.0" y="338.0" width="304" height="86" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M2 6L12 1L22 6V18L12 23L2 18Z M2 6L12 11L22 6M12 11V23M7 4L17 9V13" transform="translate(368.0,366.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="527.0" y="376" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Склад</text>
+<text x="527.0" y="404" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Остатки и резервы</text>
+<rect x="25.0" y="442.0" width="304" height="86" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<path d="M2 6Q2 4 4 4H20Q22 4 22 6V18Q22 20 20 20H4Q2 20 2 18Z M2 9H22M6 15H11" transform="translate(42.0,470.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="201.0" y="480" font-size="25" font-weight="700" text-anchor="middle" fill="#164f83">Оплата</text>
+<text x="201.0" y="508" font-size="22" font-weight="400" text-anchor="middle" fill="#164f83">Попытки оплаты</text>
+<rect x="351.0" y="442.0" width="304" height="86" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M1 5H14V17H8M4 17H1ZM14 9H19L23 13V17H21M17 17H14M8 18A2 2 0 1 0 4 18A2 2 0 1 0 8 18M21 18A2 2 0 1 0 17 18A2 2 0 1 0 21 18" transform="translate(368.0,470.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="527.0" y="480" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Доставка</text>
+<text x="527.0" y="508" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Отправления</text>
+<rect x="25" y="556" width="630" height="476" rx="14" fill="#ffffff" stroke="#bfd0dd" stroke-width="2"/>
+<text x="340" y="601" font-size="27" font-weight="700" text-anchor="middle" fill="#122f49">Оформление заказа</text>
+<rect x="48.0" y="630.0" width="32" height="32" rx="16.0" fill="#096454" stroke="none" stroke-width="2"/>
+<text x="64" y="653" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="94.0" y="654" font-size="24" font-weight="700" text-anchor="start" fill="#096454">Сервис заказов сохраняет снимок</text>
+<text x="94" y="684" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">В нём товары, цены, количество и адрес.</text>
+<rect x="48.0" y="708.0" width="32" height="32" rx="16.0" fill="#122f49" stroke="none" stroke-width="2"/>
+<text x="64" y="731" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="94.0" y="732" font-size="24" font-weight="700" text-anchor="start" fill="#122f49">Склад резервирует товар</text>
+<text x="94" y="762" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">После резерва начинается оплата.</text>
+<rect x="48.0" y="786.0" width="32" height="32" rx="16.0" fill="#164f83" stroke="none" stroke-width="2"/>
+<text x="64" y="809" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="94.0" y="810" font-size="24" font-weight="700" text-anchor="start" fill="#164f83">Сервис оплаты сообщает о списании</text>
+<text x="94" y="840" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Событие публикуют после подтверждения банка.</text>
+<rect x="48.0" y="864.0" width="32" height="32" rx="16.0" fill="#096454" stroke="none" stroke-width="2"/>
+<text x="64" y="887" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+<text x="94.0" y="888" font-size="24" font-weight="700" text-anchor="start" fill="#096454">Сервис заказов обновляет статус</text>
+<text x="94" y="918" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Склад списывает товар из резерва.</text>
+<rect x="48.0" y="942.0" width="32" height="32" rx="16.0" fill="#122f49" stroke="none" stroke-width="2"/>
+<text x="64" y="965" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+<text x="94.0" y="966" font-size="24" font-weight="700" text-anchor="start" fill="#122f49">Доставка получает состав и адрес</text>
+<text x="94" y="996" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Сервис заказов берёт их из снимка.</text>
+</svg>

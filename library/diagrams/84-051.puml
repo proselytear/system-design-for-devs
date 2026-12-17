@@ -2,49 +2,58 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
+ LifeLineBorderColor #7892A2
+ LifeLineBorderThickness 1.4
+ ParticipantBackgroundColor #DDF3EF
+ ParticipantBorderColor #19786E
+ ParticipantFontStyle bold
+ ParticipantFontSize 17
+ ParticipantBorderThickness 1.5
+ DividerBackgroundColor #EAF1FC
+ DividerFontColor #1B4972
+ DividerFontSize 17
+ DividerBorderColor #6381A6
+ GroupBorderColor #65869C
+ GroupHeaderFontColor #10384A
+ GroupBodyBackgroundColor #F5FAFC
+ MessageAlign center
 }
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
-actor Клиент
+skinparam ParticipantPadding 7
+skinparam BoxPadding 6
+participant Клиент as C
 participant "Wallet API" as W
-participant "Ledger" as L
-participant "Провайдер" as P
-
-Клиент -> W: POST /topups (Idempotency-Key)
-W -> W: Создаёт операцию TOPUP, статус PENDING
-W -> P: POST /charges (ключ = id операции)
-P -x W: таймаут
-note right of W: Исход неизвестен.\nОперация остаётся PENDING
-W --> Клиент: 202 Accepted, статус PENDING
-
-... фоновый процесс, через 30 секунд ...
-W -> P: GET /charges?reference=id операции
-P --> W: SUCCEEDED
-W -> L: Провести: списание со счёта расчётов,\nзачисление пользователю (id операции)
-L --> W: POSTED
-W -> W: Статус операции POSTED
-
-... позже, с опозданием ...
-P -> W: webhook SUCCEEDED (подпись)
-W -> W: Операция уже POSTED: дубликат, игнорируется
-W --> P: 200 OK
+participant Ledger as L
+participant Провайдер as P
+== Пополнение ==
+C -> W : POST /topups
+note over C,W: Idempotency-Key связан\nс операцией T1
+W -> P : POST /charges с\nключом T1
+P -x W : Ответ потерян
+W --> C : 202 Accepted\nPENDING
+== Сверка через 30 секунд ==
+W -> P : GET\n/charges?reference=T1
+P --> W : SUCCEEDED
+W -> L : Провести T1
+note over W,L: Списание со счёта расчётов\nи зачисление пользователю
+L --> W : POSTED
+note over W,L #D8F4EA: Операция T1 проведена
+== Запоздалое уведомление ==
+P -> W : webhook SUCCEEDED
+note over W,P: Подпись верна. T1 уже проведена.
+W --> P : 200 OK
 @enduml

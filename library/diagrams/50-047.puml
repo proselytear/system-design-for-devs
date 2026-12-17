@@ -2,31 +2,42 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-[Балансировщик] as G
-[Orders A\nЗаписи в кэше нет] as A
-[Orders B\nЛокальная версия 41] as B
-database "PostgreSQL\nВерсия 42" as DB
-G --> A : Запрос 1
-G --> B : Запрос 2
-A --> DB : Читает 42
-B ..> G : Возвращает 41
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
+
+rectangle "**Балансировщик**" as G
+component "**Orders A**\nКлюч удалён" as A
+component "**Orders B**\nВ кэше версия 41" as B
+database "**PostgreSQL**\nВерсия 42" as DB
+rectangle "**Ответ 1**\nВерсия 42" as X #D8F4EA
+rectangle "**Ответ 2**\nВерсия 41" as Y #FFF1D6
+G --> A : запрос 1
+G --> B : запрос 2
+A --> DB : чтение
+DB --> X : через A
+B ---> Y : из памяти B
 @enduml

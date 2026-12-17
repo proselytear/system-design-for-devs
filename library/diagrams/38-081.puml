@@ -2,40 +2,56 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
+ LifeLineBorderColor #7892A2
+ LifeLineBorderThickness 1.4
+ ParticipantBackgroundColor #DDF3EF
+ ParticipantBorderColor #19786E
+ ParticipantFontStyle bold
+ ParticipantFontSize 17
+ ParticipantBorderThickness 1.5
+ DividerBackgroundColor #EAF1FC
+ DividerFontColor #1B4972
+ DividerFontSize 17
+ DividerBorderColor #6381A6
+ GroupBorderColor #65869C
+ GroupHeaderFontColor #10384A
+ GroupBodyBackgroundColor #F5FAFC
+ MessageAlign center
 }
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
-actor Client
-participant Gateway
-participant Orders
-database "Orders DB" as DB
-Client -> Gateway: POST /orders + Idempotency-Key
-Gateway -> Orders: POST /orders + ключ и проверенный контекст
-Orders -> DB: заказ PENDING, ключ и OrderCreated в outbox
-DB --> Orders: COMMIT
-Orders --> Gateway: 201 Created, Location /orders/42
-Gateway --> Client: 201 Created, Location /orders/42
-Client -> Gateway: GET /orders/42
-Gateway -> Orders: GET /orders/42
-Orders --> Gateway: 200 OK, PENDING, version 1
-Gateway --> Client: 200 OK, PENDING, version 1
+skinparam ParticipantPadding 7
+skinparam BoxPadding 6
+skinparam maxMessageSize 168
+
+participant Клиент as C
+participant Шлюз as G
+participant Orders as O
+database БД as D
+== Создание заказа ==
+C -> G : POST /orders\nКлюч K
+G -> O : Ключ K\nи контекст
+O -> D : Заказ №42,\nключ K,\nOrderCreated
+D --> O : COMMIT
+O --> G : 201 Created
+G --> C : 201 Created
+note over C,G: Location: /orders/42
+== Чтение статуса ==
+C -> G : GET\n/orders/42
+G -> O : GET\n/orders/42
+O --> G : PENDING\nверсия 1
+G --> C : 200 OK\nPENDING, v1
 @enduml

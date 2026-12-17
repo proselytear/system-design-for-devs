@@ -2,58 +2,55 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-top to bottom direction
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
 
-[Orders] as O
-[Payments] as P
-[Оркестратор доставки] as Orch
-[Assembly] as A
-[Dispatch (курьеры)] as D
-[Notifications] as N
-[Loyalty] as L
-[Tracking (проекция)] as T
-[Analytics] as An
-
-queue "orders.events" as TO
-queue "payments.events" as TP
-queue "delivery.commands" as TC
-queue "delivery.events" as TD
-
-O --> TO : OrderPaid, OrderCancelled
-P --> TP : PaymentConfirmed, PaymentFailed
+component "**Orders**" as O
+component "**Payments**" as P
+queue "**orders.events**\nOrderPaid\nOrderCancelled" as TO
+queue "**payments.events**\nPaymentConfirmed\nPaymentFailed" as TP
+rectangle "**Оркестратор доставки**\nПроверяет состояние заказа" as Orch
+queue "**delivery.commands**" as TC
+component "**Assembly**\nСборка" as A
+component "**Dispatch**\nКурьеры" as D
+queue "**delivery.events**\nOrderAssembled, CourierAssigned,\nOrderDelivered" as TD
+rectangle "**Реакции на события**\nУведомления, отслеживание, аналитика" as N
+O --> TO
+P --> TP
 TO --> Orch
 TP --> Orch
-Orch --> TC : StartAssembly, AssignCourier
-TC --> A
-TC --> D
-A --> TD : OrderAssembled
-D --> TD : CourierAssigned, OrderDelivered
-TD --> Orch
-
-TO --> T
-TP --> T
-TD --> T
+Orch --> TC
+TC --> A : StartAssembly
+TC --> D : AssignCourier
+A --> TD
+D --> TD
 TD --> N
-TP --> L
-TO --> An
-TD --> An
+legend bottom
+ Оркестратор читает результаты из delivery.events.
+ Баллы начисляются по событиям оплаты.
+endlegend
 @enduml

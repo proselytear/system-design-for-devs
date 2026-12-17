@@ -2,51 +2,49 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-left to right direction
-actor Клиенты
-[Глобальный балансировщик] as GLB
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
 
-rectangle "Регион 1 (основной)" {
-  [Сервисы: полная мощность] as S1
-  database "PostgreSQL\nмастер + синхронная реплика" as DB1
-  queue "Kafka" as K1
-}
-
-rectangle "Регион 2 (резервный, Warm Standby)" {
-  [Сервисы: 20% мощности] as S2
-  database "PostgreSQL\nасинхронная реплика" as DB2
-  queue "Kafka\n(зеркало топиков)" as K2
-}
-
-cloud "Отдельная учётная запись" {
-  storage "Объектное хранилище:\nбазовые копии + архив WAL,\nнеизменяемое хранение" as BK
-}
-
-Клиенты --> GLB
-GLB --> S1 : 100% трафика
-GLB ..> S2 : при переключении
-S1 --> DB1
-DB1 --> DB2 : асинхронная репликация\n(алерт: отставание > 30 с)
-K1 --> K2 : зеркалирование
-DB1 --> BK : копии и архив журнала
-S2 --> DB2
+rectangle "**Глобальный балансировщик**" as glb
+component "**Регион 1**\nПолная мощность" as r1
+component "**Регион 2**\nДо переключения\n20% мощности" as r2
+database "**PostgreSQL**\nОсновной узел\nи синхронная копия" as db
+database "**PostgreSQL**\nАсинхронная\nреплика" as rep
+queue "**Kafka**\nИсходные топики" as k1
+queue "**Kafka**\nЗеркало" as k2
+rectangle "**В отдельной учётной записи**\nБазовые копии и архив WAL\nЗащита от перезаписи" as archive #FFF1D6
+glb --> r1 : 100% трафика
+glb ..> r2 : после проверки
+r1 --> db
+r2 --> rep
+db -right-> rep : лаг свыше\n30 с: сигнал
+db --> archive
+db -[hidden]down-> k1
+rep -[hidden]down-> k2
+k1 -right-> k2 : копия
+k1 -[hidden]down-> archive
 @enduml

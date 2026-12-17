@@ -2,36 +2,42 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
-hide footbox
-skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
-}
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
-participant "Argo CD" as C
-participant "Argo Rollouts" as R
-participant Маршрутизатор as G
-participant Prometheus as P
-C -> R : Применён ресурс Rollout
-R -> G : Доля v2 равна 5%
-R -> P : Число запросов и ошибок v2
-P --> R : 1000 запросов, 15 ошибок
-R -> R : 15 / 1000 = 1,5%
-R -> G : Остановить продвижение,\nвернуть 100% на v1
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
+skinparam componentStyle rectangle
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
+skinparam databaseBorderColor #555690
+skinparam queueBackgroundColor #FFF2DA
+skinparam queueBorderColor #B77327
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
+
+rectangle "**Argo CD**\nПрименяет Rollout" as CD
+rectangle "**Prometheus**\n1 000 запросов к v2\n15 ошибок" as P
+component "**Argo Rollouts**\nДоля ошибок v2 равна 1,5%\nПорог 1% превышен" as R #FFF1D6
+rectangle "**Маршрутизатор**\nНовый запрос после отката" as G
+component "**v1**\nБыло 95%" as A #D9E7FF
+component "**v2**\nБыло 5%" as B #D9F6DB
+CD --> R : план выпуска
+P --> R : метрики v2
+R --> G : вернуть трафик
+G --> A : стало 100%
+G ..> B : стало 0%
 @enduml

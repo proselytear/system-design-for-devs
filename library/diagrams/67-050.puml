@@ -2,34 +2,41 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-database "Исходная таблица" as A
-[Копирование снимка] as S
-[Изменения после снимка] as D
-database "Теневая таблица" as B
-[Проверка ключей и значений] as V
-A --> S : 1. Снимок
-A --> D : 2. Журнал
-S --> B : 3. Загрузка
-D --> B : 4. Догон
-A ..> V : 5. Сверка
-B ..> V
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
+
+database "**Исходная таблица**\nПозиция снимка P" as A
+component "Копирование\nснимка" as S
+component "Журнал изменений\nпосле P" as D
+database "**Теневая таблица**" as B
+rectangle "**Сверка обеих таблиц**\nКлючи и значения на одной позиции" as V #FFF1D6
+A --> S : снимок
+A --> D : журнал
+S --> B : 1. Загрузка
+D --> B : 2. Применение
+B --> V
 @enduml

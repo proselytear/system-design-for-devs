@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="749" viewBox="0 0 680 749" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Две версии проекта</title>
+<desc id="description">Для выбранной операции укажите обещание клиенту, покажите на схеме точку записи и смоделируйте отказ. Сохраните прогноз и хеш первой версии. Сравните с журналом. При ошибке исправьте решение и повторите проверку, при совпадении зафиксируйте подтверждение. Сохраните хеш второй версии и сравнение.</desc>
+<rect x="0" y="0" width="680" height="749" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5Z M8 11L11 14L16 9" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Две версии проекта</text>
+<rect x="24" y="99" width="632" height="284" rx="14" fill="#ffffff" stroke="#bdcfdd" stroke-width="2"/>
+<rect x="24" y="99" width="632" height="66" rx="14" fill="#e9f1fb" stroke="none" stroke-width="2"/>
+<rect x="24" y="145" width="632" height="20" rx="0" fill="#e9f1fb" stroke="none" stroke-width="2"/>
+<path d="M4 2H20V22L16 19L12 22L8 19L4 22Z M8 7H16M8 12H16" transform="translate(45.5,116.5) scale(1.2916666666666667)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94" y="141" font-size="26" font-weight="700" text-anchor="start" fill="#164f83">Версия 1. До проверки</text>
+<rect x="46.0" y="186.0" width="32" height="32" rx="16.0" fill="#164f83" stroke="none" stroke-width="2"/>
+<text x="62" y="209" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+<text x="92.0" y="210" font-size="23" font-weight="700" text-anchor="start" fill="#164f83">Что вы обещаете клиенту при успехе?</text>
+<rect x="46.0" y="243.0" width="32" height="32" rx="16.0" fill="#164f83" stroke="none" stroke-width="2"/>
+<text x="62" y="266" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+<text x="92.0" y="267" font-size="23" font-weight="700" text-anchor="start" fill="#164f83">Где на схеме фиксируется результат?</text>
+<rect x="46.0" y="300.0" width="32" height="32" rx="16.0" fill="#164f83" stroke="none" stroke-width="2"/>
+<text x="62" y="323" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+<text x="92.0" y="324" font-size="23" font-weight="700" text-anchor="start" fill="#164f83">Что будет, если после записи пропадёт ответ?</text>
+<text x="92" y="360" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Запишите прогноз и хеш первой версии.</text>
+<path d="M340 434l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="340,384 340,425.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="24" y="435" width="632" height="284" rx="14" fill="#ffffff" stroke="#bdcfdd" stroke-width="2"/>
+<rect x="24" y="435" width="632" height="66" rx="14" fill="#d7f5ea" stroke="none" stroke-width="2"/>
+<rect x="24" y="481" width="632" height="20" rx="0" fill="#d7f5ea" stroke="none" stroke-width="2"/>
+<path d="M3 12L9 18L21 5" transform="translate(45.5,452.5) scale(1.2916666666666667)" stroke-width="1.85" fill="none" stroke="#096454" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="94" y="477" font-size="26" font-weight="700" text-anchor="start" fill="#096454">Версия 2. После проверки</text>
+<text x="49" y="543" font-size="24" font-weight="700" text-anchor="start" fill="#122f49">Сверьте прогноз с записями в журнале.</text>
+<text x="49" y="592" font-size="23" font-weight="700" text-anchor="start" fill="#983e10">Есть ошибка?</text>
+<text x="225" y="592" font-size="22" font-weight="400" text-anchor="start" fill="#122f49">Исправьте и повторите проверку.</text>
+<text x="49" y="640" font-size="23" font-weight="700" text-anchor="start" fill="#096454">Всё сошлось?</text>
+<text x="225" y="640" font-size="22" font-weight="400" text-anchor="start" fill="#122f49">Покажите данные из журнала.</text>
+<text x="49" y="694" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Сохраните оба хеша и сравнение версий.</text>
+</svg>

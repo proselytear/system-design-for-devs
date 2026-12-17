@@ -2,35 +2,51 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-actor Клиент
-rectangle "Сервер СУБД" {
-  component "SQL Parser\nи Оптимизатор" as parser
-  component "Движок выполнения" as engine
-  database "Хранилище данных\n(таблицы, индексы)" as storage
-  component "WAL-журнал" as wal
-}
-Клиент -> parser: SQL запрос
-parser -> engine: План запроса
-engine -> storage: Чтение/Запись данных
-engine -> wal: Запись изменений (WAL)
-engine --> Клиент: Возврат результатов
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
+
+rectangle "**Клиент**\nSQL" as client
+component "**Разбор SQL**\nи выбор плана" as planner
+component "**Исполнитель**\nБуфер страниц" as engine
+database "**Индекс и таблица**\nПоиск строки" as data
+rectangle "**Клиент**\nСтрока результата" as result
+client --> planner
+planner --> engine : план
+engine --> data : SELECT
+data --> result : через исполнитель
+
+rectangle "**UPDATE**\nСтраница в памяти\nизменилась" as dirty
+component "**WAL на диске**\nИзменение и запись\nо фиксации" as wal
+component "**COMMIT**\nМожно ответить\nклиенту" as ack
+rectangle "**Сбой до записи**\n**страницы**" as crash #FFF0D7
+database "**Восстановление**\nПо журналу WAL" as redo
+dirty --> wal : синхронная запись
+wal --> ack
+ack --> crash : один из сценариев
+crash --> redo
+client -[hidden]right-> dirty
 @enduml

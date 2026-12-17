@@ -1,19 +1,46 @@
 @startuml
-skinparam dpi 140
 !include <C4/C4_Container>
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 18
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
+skinparam padding 5
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
+UpdateElementStyle("person", $bgColor="#15354B", $fontColor="#FFFFFF")
+UpdateElementStyle("system", $bgColor="#145B88", $fontColor="#FFFFFF")
+UpdateElementStyle("external_system", $bgColor="#41586B", $fontColor="#FFFFFF")
+UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
+UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
+UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
+hide stereotype
+skinparam LegendFontSize 17
+skinparam nodesep 18
+skinparam ranksep 23
+skinparam ArrowFontSize 16
+
 Person(dev, "Разработчик")
 Container(src, "Git", "Код приложения")
 Container(ci, "CI", "Сборка и тесты")
-Container(reg, "Registry", "Образы по digest")
+Container(reg, "Реестр образов", "Образы по digest")
 Container(man, "Git", "Манифесты окружения")
 Container(cd, "Argo CD", "Контроллер")
 Container(k8s, "Kubernetes", "Целевой кластер")
-Rel(dev, src, "1. Отправляет код")
-Rel(src, ci, "2. Запускает сборку")
-Rel(ci, reg, "3. Публикует образ")
-Rel(ci, man, "4. Предлагает новый digest")
-Rel(dev, man, "5. Проверяет изменение")
-Rel(cd, man, "6. Читает утверждённый коммит")
-Rel(cd, k8s, "7. Применяет манифест")
-Rel(k8s, reg, "8. Загружает образ")
+Rel_D(dev, src, "1. Отправляет код")
+Rel_D(src, ci, "2. Запуск сборки")
+Rel_D(ci, reg, "3. Публикует образ")
+Rel_D(ci, man, "4. Предлагает digest")
+Rel_U(cd, man, "6. Читает коммит")
+Rel_D(cd, k8s, "7. Применяет манифест")
+Rel_U(k8s, reg, "8. Загружает образ")
+Rel_D(dev, man, "5. Проверяет изменение")
 @enduml

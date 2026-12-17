@@ -1,21 +1,48 @@
 @startuml
-skinparam dpi 140
 !include <C4/C4_Container>
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 18
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
+skinparam padding 5
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
+UpdateElementStyle("person", $bgColor="#15354B", $fontColor="#FFFFFF")
+UpdateElementStyle("system", $bgColor="#145B88", $fontColor="#FFFFFF")
+UpdateElementStyle("external_system", $bgColor="#41586B", $fontColor="#FFFFFF")
+UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
+UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
+UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
+hide stereotype
+skinparam LegendFontSize 17
+skinparam nodesep 18
+skinparam ranksep 23
+skinparam ArrowFontSize 16
+
 Person(buyer, "Покупатель")
-System_Ext(bank, "Банк", "Списание и сверка")
+System_Ext(bank, "Банк")
 System_Ext(mail, "Почтовый сервис")
 System_Boundary(sys, "Orders") {
- Container(web, "Web UI", "SPA")
- Container(api, "Core API", "Java", "Приём и чтение заказа")
- ContainerDb(db, "PostgreSQL", "SQL", "Заказы, ключи, Outbox")
- Container(worker, "Async Worker", "Java", "Обработка задания после COMMIT")
- ContainerQueue(kafka, "События", "Kafka")
+Container(web, "Веб-клиент", "SPA")
+Container(api, "Core API", "Java", "Приём и чтение заказа")
+ContainerDb(db, "PostgreSQL", "SQL", "Заказы, ключи и outbox")
+Container(worker, "Обработчик заданий", "Java", "Работа после COMMIT")
+ContainerQueue(kafka, "События", "Kafka")
 }
-Rel(buyer,web,"Оформляет заказ")
-Rel(web,api,"POST и GET","HTTPS")
-Rel(api,db,"Пишет атомарно","JDBC")
-Rel(worker,db,"Читает задания и меняет статус","JDBC")
-Rel(worker,kafka,"Публикует результат")
-Rel(worker,bank,"Проводит и сверяет платёж","HTTPS")
-Rel(worker,mail,"Передаёт уведомление","HTTPS")
+Rel_D(buyer, web, "Оформляет заказ")
+Rel_D(web, api, "POST и GET", "HTTPS")
+Rel_D(api, db, "Сохраняет в одной транзакции", "JDBC")
+Rel_U(worker, db, "Читает задания и меняет статус", "JDBC")
+Rel_R(worker, kafka, "Итог заказа")
+Rel_D(worker, bank, "Платёж и сверка", "HTTPS")
+Rel_D(worker, mail, "Уведомление", "HTTPS")
 @enduml

@@ -2,37 +2,53 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
+ LifeLineBorderColor #7892A2
+ LifeLineBorderThickness 1.4
+ ParticipantBackgroundColor #DDF3EF
+ ParticipantBorderColor #19786E
+ ParticipantFontStyle bold
+ ParticipantFontSize 17
+ ParticipantBorderThickness 1.5
+ DividerBackgroundColor #EAF1FC
+ DividerFontColor #1B4972
+ DividerFontSize 17
+ DividerBorderColor #6381A6
+ GroupBorderColor #65869C
+ GroupHeaderFontColor #10384A
+ GroupBodyBackgroundColor #F5FAFC
+ MessageAlign center
 }
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
-actor "Order Service\n(Producer)" as Producer
-participant "Kafka (orders.events)" as Kafka
-participant "Inventory Service\n(Consumer, group=inventory)" as InvSvc
-participant "Notification Service\n(Consumer, group=notification)" as NotifSvc
+skinparam ParticipantPadding 7
+skinparam BoxPadding 6
+skinparam maxMessageSize 168
 
-Producer -> Kafka: публикует событие OrderCreated
-Kafka --> Producer: подтверждение записи (ACK)
-InvSvc -> Kafka: опрос на новые сообщения (poll)
-Kafka --> InvSvc: сообщение OrderCreated (доставлено потребителю)
-NotifSvc -> Kafka: опрос на новые сообщения (poll)
-Kafka --> NotifSvc: сообщение OrderCreated (доставлено потребителю)
+participant Orders as O
+queue Kafka as K
+participant Inventory as I
+participant Notifications as N
+O -> K : OrderCreated
+K --> O : ACK
+== Группа inventory ==
+I -> K : poll
+K --> I : OrderCreated
+note over K,I: Резерв товара
+== Группа notification ==
+N -> K : poll
+K --> N : OrderCreated
+note over I,N: Для письма об успехе\nнужен OrderConfirmed
 @enduml

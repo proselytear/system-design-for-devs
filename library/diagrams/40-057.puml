@@ -1,15 +1,38 @@
 @startuml
-skinparam dpi 140
 !include <C4/C4_Container>
-Container_Boundary(a, "Pod Orders") {
- Container(orders, "Orders", "Приложение")
- Container(pa, "Envoy", "Исходящий прокси")
-}
-Container_Boundary(b, "Pod Payments") {
- Container(pb, "Envoy", "Входящий прокси")
- Container(pay, "Payments", "Приложение")
-}
-Rel(orders, pa, "Отправляет запрос", "HTTP")
-Rel(pa, pb, "Взаимная проверка сертификатов", "mTLS")
-Rel(pb, pay, "Передаёт разрешённый запрос", "HTTP")
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 18
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
+skinparam padding 5
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
+UpdateElementStyle("person", $bgColor="#15354B", $fontColor="#FFFFFF")
+UpdateElementStyle("system", $bgColor="#145B88", $fontColor="#FFFFFF")
+UpdateElementStyle("external_system", $bgColor="#41586B", $fontColor="#FFFFFF")
+UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
+UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
+UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
+hide stereotype
+skinparam LegendFontSize 17
+skinparam nodesep 18
+skinparam ranksep 23
+skinparam ArrowFontSize 16
+
+Container(orders, "Orders", "Pod Orders")
+Container(pa, "Envoy", "Pod Orders", "Исходящий прокси")
+Container(pb, "Envoy", "Pod Payments", "Входящий прокси")
+Container(pay, "Payments", "Pod Payments")
+Rel_R(orders, pa, "Запрос", "HTTP")
+Rel_D(pa, pb, "Взаимная проверка сертификатов", "mTLS")
+Rel_L(pb, pay, "Запрос", "HTTP")
 @enduml

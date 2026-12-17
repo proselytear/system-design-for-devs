@@ -2,56 +2,47 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-top to bottom direction
-actor Клиент
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
 
-rectangle "Сторона записи" {
-  [Command API] as CA
-  [Агрегат Order] as AGG
-  database "PostgreSQL\norders + outbox" as WDB
-}
-
-queue "orders.events" as T
-[Outbox publisher / CDC] as PUB
-
-rectangle "Сторона чтения" {
-  [Projector: список заказов] as P1
-  [Projector: поиск] as P2
-  database "customer_orders_view" as RDB
-  database "Elasticsearch" as ES
-  [Query API] as QA
-}
-
-Клиент --> CA : команды
-CA --> AGG
-AGG --> WDB : состояние и событие\nв одной транзакции
-WDB --> PUB
-PUB --> T
-T --> P1
-T --> P2
-P1 --> RDB : upsert по версии
-P2 --> ES
-Клиент --> QA : запросы
-QA --> RDB
-QA --> ES
-QA ..> WDB : чтение своей записи\n(по необходимости)
+component "**Command API**\nКоманда для заказа O-100" as write
+database "**PostgreSQL**\nЗаказ v4 и событие в outbox" as db
+queue "**orders.events**\nOrderConfirmed · v4" as topic
+component "**Проекция списка**\nЕщё ждёт v4" as list
+component "**Проекция поиска**\nУже применила v4" as search
+database "**Список заказов**\nO-100 · v3" as view #FFF1D6
+database "**Elasticsearch**\nO-100 · v4" as index
+rectangle "**Query API**\nЕсли нужна v4, а список отстаёт,\nчитаем заказ в основной БД" as read
+write --> db : одна транзакция
+db --> topic : издатель outbox
+topic --> list
+topic --> search
+list --> view
+search --> index
+view <-- read : список
+index <-- read : поиск
 @enduml

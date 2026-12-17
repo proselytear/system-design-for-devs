@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="744" viewBox="0 0 680 744" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Три уровня балансировки</title>
+<desc id="description">Пакеты клиента попадают на маршрутизатор. ECMP выбирает путь к балансировщику L4, тот направляет соединение к одному из узлов L7. После завершения TLS узел L7 читает HTTP-запрос и выбирает пул по пути. Для GET /docs нужен пул Docs.</desc>
+<rect x="0" y="0" width="680" height="744" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M3 12H7Q11 12 11 8Q11 5 15 5H21M17 1L21 5L17 9M7 12Q11 12 11 16Q11 19 15 19H21M17 15L21 19L17 23" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Три уровня балансировки</text>
+<rect x="127.0" y="97.0" width="426" height="70" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(144.0,117.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="364.0" y="140.16" font-size="24" font-weight="700" text-anchor="middle" fill="#122f49">Клиент с запросом GET /docs</text>
+<path d="M340 213l-8.0 -14.0l16.0 0Z" fill="#345b79"/>
+<polyline points="340,168 340,204.0" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" />
+<text x="358" y="199" font-size="22" font-weight="700" text-anchor="start" fill="#345b79">IP</text>
+<rect x="51.0" y="214.0" width="578" height="88" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="340.0" y="253" font-size="26" font-weight="700" text-anchor="middle" fill="#164f83">Маршрутизатор с ECMP</text>
+<text x="340.0" y="281" font-size="23" font-weight="400" text-anchor="middle" fill="#164f83">Выбирает путь к одному из узлов L4</text>
+<path d="M340 357l-8.0 -14.0l16.0 0Z" fill="#345b79"/>
+<polyline points="340,303 340,348.0" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" />
+<text x="358" y="338" font-size="22" font-weight="700" text-anchor="start" fill="#345b79">Поток</text>
+<rect x="51.0" y="358.0" width="578" height="88" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="340.0" y="397" font-size="26" font-weight="700" text-anchor="middle" fill="#164f83">Балансировщик L4</text>
+<text x="340.0" y="425" font-size="23" font-weight="400" text-anchor="middle" fill="#164f83">Выбирает узел L7 для соединения</text>
+<path d="M340 501l-8.0 -14.0l16.0 0Z" fill="#345b79"/>
+<polyline points="340,447 340,492.0" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" />
+<text x="358" y="482" font-size="22" font-weight="700" text-anchor="start" fill="#345b79">TCP</text>
+<rect x="51.0" y="502.0" width="578" height="88" rx="14" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<text x="340.0" y="541" font-size="26" font-weight="700" text-anchor="middle" fill="#ffffff">Балансировщик L7</text>
+<text x="340.0" y="569" font-size="23" font-weight="400" text-anchor="middle" fill="#def2ff">Завершает TLS и читает путь запроса</text>
+<path d="M254 659l-8.0 -14.0l16.0 0Z" fill="#345b79"/>
+<polyline points="254,591 254,650.0" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path d="M426 659l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="426,591 426,650.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="232" y="634" font-size="24" font-weight="700" text-anchor="end" fill="#345b79">/slides</text>
+<text x="448" y="634" font-size="24" font-weight="700" text-anchor="start" fill="#096454">/docs</text>
+<rect x="64.0" y="660.0" width="260" height="60" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="194.0" y="697.82" font-size="23" font-weight="700" text-anchor="middle" fill="#122f49">Пул Slides</text>
+<rect x="356.0" y="660.0" width="260" height="60" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="486.0" y="697.82" font-size="23" font-weight="700" text-anchor="middle" fill="#096454">Пул Docs</text>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="546" viewBox="0 0 680 546" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Один выпуск приложения</title>
+<desc id="description">Веб-клиент обращается по HTTPS к монолитному приложению. API, правила заказа и код доступа к данным поставляются вместе. Приложение хранит заказы в PostgreSQL.</desc>
+<rect x="0" y="0" width="680" height="546" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M2 6L12 1L22 6V18L12 23L2 18Z M2 6L12 11L22 6M12 11V23M7 4L17 9V13" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Один выпуск приложения</text>
+<rect x="150.0" y="101.0" width="380" height="70" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(167.0,121.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="364.0" y="144.5" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Веб-клиент</text>
+<path d="M340 223l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="340,172 340,214.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="358" y="205" font-size="22" font-weight="700" text-anchor="start" fill="#096454">HTTPS</text>
+<rect x="29" y="224" width="622" height="163" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="340" y="266" font-size="27" font-weight="700" text-anchor="middle" fill="#096454">Монолитное приложение</text>
+<rect x="47.0" y="286.0" width="180" height="84" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="137.0" y="323" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">API</text>
+<text x="137.0" y="351" font-size="21" font-weight="400" text-anchor="middle" fill="#122f49">Приём запроса</text>
+<rect x="239.0" y="286.0" width="202" height="84" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="340.0" y="323" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Логика</text>
+<text x="340.0" y="351" font-size="21" font-weight="400" text-anchor="middle" fill="#122f49">Правила заказа</text>
+<rect x="453.0" y="286.0" width="180" height="84" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="543.0" y="323" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Доступ к БД</text>
+<text x="543.0" y="351" font-size="21" font-weight="400" text-anchor="middle" fill="#122f49">Запись заказа</text>
+<path d="M340 452l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="340,388 340,443.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="358" y="429" font-size="22" font-weight="700" text-anchor="start" fill="#096454">SQL</text>
+<rect x="150.0" y="453.0" width="380" height="70" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<path d="M3 5C3 0 21 0 21 5S3 10 3 5V19C3 24 21 24 21 19V5M3 12C3 17 21 17 21 12" transform="translate(167.0,473.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="364.0" y="496.5" font-size="25" font-weight="700" text-anchor="middle" fill="#164f83">PostgreSQL</text>
+</svg>

@@ -1,22 +1,45 @@
 @startuml
-skinparam dpi 140
 !include <C4/C4_Container>
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 18
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
+skinparam padding 5
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
+UpdateElementStyle("person", $bgColor="#15354B", $fontColor="#FFFFFF")
+UpdateElementStyle("system", $bgColor="#145B88", $fontColor="#FFFFFF")
+UpdateElementStyle("external_system", $bgColor="#41586B", $fontColor="#FFFFFF")
+UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
+UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
+UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
+hide stereotype
+skinparam LegendFontSize 17
+skinparam nodesep 18
+skinparam ranksep 23
+skinparam ArrowFontSize 16
 
 Person(user, "Пользователь")
-System_Boundary(sys, "Веб-сервис (упрощённо)") {
-  Container(lb, "Load Balancer", "L7", "Распределение запросов")
-  Container(web1, "Web/App #1", "Stateless", "Обработка запросов")
-  Container(web2, "Web/App #2", "Stateless", "Горизонтальный масштаб")
-  ContainerDb(dbp, "Primary DB", "RDBMS/NoSQL", "Записи (master)")
-  ContainerDb(dbr, "Replica DB", "R/O реплика", "Чтения, отказоустойчивость")
-  Container(cache, "Cache", "In-mem", "Снятие нагрузки с БД")
-}
-Rel(user, lb, "HTTPS")
-Rel(lb, web1, "HTTP")
-Rel(lb, web2, "HTTP")
-Rel(web1, cache, "GET/SET")
-Rel(web2, cache, "GET/SET")
-Rel(web1, dbp, "SQL/NoSQL (write)")
-Rel(web2, dbr, "SQL/NoSQL (read)")
-Rel(dbp, dbr, "Репликация")
+Container(lb, "Балансировщик", "L7")
+Container(a, "Приложение 1", "Без состояния")
+Container(b, "Приложение 2", "Без состояния")
+ContainerDb(db, "Основной узел", "PostgreSQL")
+ContainerDb(rep, "Реплика", "PostgreSQL")
+ContainerDb(cache, "Общий кэш", "Redis")
+Rel_D(user, lb, "Запрос", "HTTPS")
+Rel_D(lb, a, "Пример записи", "HTTP")
+Rel_D(lb, b, "Пример чтения", "HTTP")
+Rel_D(a, db, "Изменяет", "SQL")
+Rel_D(b, rep, "При промахе", "SQL")
+Rel_R(db, rep, "Репликация")
+Rel_D(b, cache, "Проверяет кэш")
 @enduml

@@ -2,42 +2,59 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
+ LifeLineBorderColor #7892A2
+ LifeLineBorderThickness 1.4
+ ParticipantBackgroundColor #DDF3EF
+ ParticipantBorderColor #19786E
+ ParticipantFontStyle bold
+ ParticipantFontSize 17
+ ParticipantBorderThickness 1.5
+ DividerBackgroundColor #EAF1FC
+ DividerFontColor #1B4972
+ DividerFontSize 17
+ DividerBorderColor #6381A6
+ GroupBorderColor #65869C
+ GroupHeaderFontColor #10384A
+ GroupBodyBackgroundColor #F5FAFC
+ MessageAlign center
 }
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
+skinparam ParticipantPadding 7
+skinparam BoxPadding 6
+skinparam maxMessageSize 168
+
 participant Orders as O
-participant Payments as P
 participant Inventory as I
-actor Оператор as H
-P --> O : Окончательный отказ в списании
+participant Payments as P
+participant Банк as B
+
+== 1. Банк отказал в списании ==
+B --> P : Отказ
+P --> O : Сумма ещё заблокирована
 O -> P : Снять блокировку
-P --> O : VOIDED
-O -> I : Освободить резерв R1
-I -x O : Ответ потерян
+P -> B : Отмена
+B --> P : VOIDED
+P --> O : Блокировка снята
+== 2. Освобождение резерва ==
+O -> I : Снять R1
+I -x O : Нет ответа
+note over O,P: COMPENSATION_PENDING
 O -> I : Проверить R1
-alt Резерв освобождён
- I --> O : Подтверждение
- O -> O : Закрывает компенсацию
-else Исчерпан лимит сверки
- O -> H : Номера заказа, платежа,\nрезерва и журнал попыток
-end
+I --> O : RELEASED
+== 3. Итог сверки ==
+note over O,P #D8F4EA: Теперь Orders может завершить компенсацию
 @enduml

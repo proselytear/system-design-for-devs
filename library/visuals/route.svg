@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="632" viewBox="0 0 680 632" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">С чего начать работу с Orders</title>
+<desc id="description">Три возможных маршрута. В М1 разберите повтор запроса после потери ответа. В М4 и М5 сравните состояние заказа O-100 в разных сервисах. В М11 расследуйте задержку платежа у одного из двух продавцов.</desc>
+<rect x="0" y="0" width="680" height="632" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M3 12H7Q11 12 11 8Q11 5 15 5H21M17 1L21 5L17 9M7 12Q11 12 11 16Q11 19 15 19H21M17 15L21 19L17 23" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">С чего начать работу с Orders</text>
+<rect x="24" y="101" width="632" height="148" rx="14" fill="#ffffff" stroke="#bdcfdd" stroke-width="2"/>
+<rect x="38" y="115" width="130" height="120" rx="11" fill="#d7f5ea" stroke="none" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(86.0,135.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#096454" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="103" y="209" font-size="24" font-weight="700" text-anchor="middle" fill="#096454">М1</text>
+<text x="191" y="144" font-size="24" font-weight="700" text-anchor="start" fill="#122f49">Покупатель нажал дважды</text>
+<text x="191" y="184" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Первый ответ потерялся. Проверьте,</text>
+<text x="191" y="215" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">сколько заказов сохранил магазин.</text>
+<rect x="24" y="264" width="632" height="148" rx="14" fill="#ffffff" stroke="#bdcfdd" stroke-width="2"/>
+<rect x="38" y="278" width="130" height="120" rx="11" fill="#e9f1fb" stroke="none" stroke-width="2"/>
+<path d="M4 2H20V22L16 19L12 22L8 19L4 22Z M8 7H16M8 12H16" transform="translate(86.0,298.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="103" y="372" font-size="24" font-weight="700" text-anchor="middle" fill="#164f83">М4 и М5</text>
+<text x="191" y="307" font-size="24" font-weight="700" text-anchor="start" fill="#122f49">Вы дошли до заказа O-100</text>
+<text x="191" y="347" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Банк уже списал деньги. Найдите</text>
+<text x="191" y="378" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">в журнале, когда об этом узнал Orders.</text>
+<rect x="24" y="427" width="632" height="148" rx="14" fill="#ffffff" stroke="#bdcfdd" stroke-width="2"/>
+<rect x="38" y="441" width="130" height="120" rx="11" fill="#fff0d9" stroke="none" stroke-width="2"/>
+<path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14" transform="translate(86.0,461.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#983e10" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="103" y="535" font-size="24" font-weight="700" text-anchor="middle" fill="#983e10">М11</text>
+<text x="191" y="470" font-size="24" font-weight="700" text-anchor="start" fill="#122f49">Вы на дежурстве</text>
+<text x="191" y="510" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Оба магазина приняли заказ №42.</text>
+<text x="191" y="541" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">У кого из них задержался платёж?</text>
+<text x="340" y="611" font-size="23" font-weight="700" text-anchor="middle" fill="#096454">Можно сразу перейти к нужному модулю</text>
+</svg>

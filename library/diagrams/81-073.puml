@@ -1,31 +1,53 @@
 @startuml
-skinparam dpi 140
 !include <C4/C4_Container>
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 18
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
+skinparam padding 5
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
+UpdateElementStyle("person", $bgColor="#15354B", $fontColor="#FFFFFF")
+UpdateElementStyle("system", $bgColor="#145B88", $fontColor="#FFFFFF")
+UpdateElementStyle("external_system", $bgColor="#41586B", $fontColor="#FFFFFF")
+UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
+UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
+UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
+hide stereotype
+skinparam LegendFontSize 17
+skinparam nodesep 18
+skinparam ranksep 23
+skinparam ArrowFontSize 16
 
-Person(user, "Сотрудник компании", "Бронирует переговорные")
-System_Ext(idp, "Провайдер идентификации", "OIDC")
-System_Ext(mail, "Почтовый провайдер")
-
-System_Boundary(sys, "Сервис бронирования") {
-  Container(cdn, "CDN", "", "Статика SPA")
-  Container(lb, "Балансировщик L7", "", "TLS, проверки здоровья")
-  Container(app, "Приложение", "Java, модульный монолит, x3", "Бронирования, помещения, отчёты")
-  Container(worker, "Фоновые обработчики", "Java", "Уведомления, серии броней, отчёты")
-  ContainerDb(cache, "Redis", "", "Сессии, кэш расписаний")
-  ContainerDb(db, "PostgreSQL", "мастер + синхронная реплика", "Брони, помещения, задачи")
-  ContainerDb(ro, "PostgreSQL", "асинхронная реплика", "Отчёты")
-  ContainerDb(s3, "Объектное хранилище", "", "Архив журнала, выгрузки")
-}
-
-Rel(user, cdn, "Загружает приложение", "HTTPS")
-Rel(user, lb, "Вызывает API", "HTTPS")
-Rel(user, idp, "Входит")
-Rel(lb, app, "Запросы API")
-Rel(app, cache, "Читает и пишет")
-Rel(app, db, "Транзакции")
-Rel(app, ro, "Отчёты")
-Rel(worker, db, "Забирает задачи", "SKIP LOCKED")
-Rel(worker, mail, "Отправляет письма")
-Rel(db, ro, "Репликация")
-Rel(db, s3, "Архив WAL")
+Person(u, "Сотрудник")
+System_Ext(idp, "Провайдер", "OIDC")
+System_Ext(mail, "Почтовый сервис")
+Container(cdn, "CDN", "Статика SPA")
+Container(lb, "Балансировщик", "L7")
+Container(app, "Приложение", "Java, 3 экземпляра", "Брони и расписание")
+Container(worker, "Обработчик задач", "Java", "Приглашения и отчёты")
+ContainerDb(cache, "Redis", "Кэш расписаний")
+ContainerDb(db, "PostgreSQL", "Основной узел и реплика", "Брони и задачи")
+ContainerDb(ro, "БД для отчётов", "Асинхронная реплика")
+ContainerDb(s3, "Архив WAL", "Объектное хранилище")
+Rel_L(u, cdn, "Статика", "HTTPS")
+Rel_R(u, idp, "Вход")
+Rel_D(u, lb, "Вызывает API", "HTTPS")
+Rel_D(lb, app, "Запрос")
+Rel_R(app, cache, "Расписание")
+Rel_D(app, db, "Общая транзакция")
+Rel_U(worker, db, "Забирает задачи", "SKIP LOCKED")
+Rel_D(worker, mail, "Отправляет приглашения", "HTTPS")
+Rel_R(db, ro, "Репликация")
+Rel_L(db, s3, "Архив")
+Rel_R(worker, ro, "Строит отчёты")
 @enduml

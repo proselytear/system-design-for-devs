@@ -2,39 +2,56 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
+ LifeLineBorderColor #7892A2
+ LifeLineBorderThickness 1.4
+ ParticipantBackgroundColor #DDF3EF
+ ParticipantBorderColor #19786E
+ ParticipantFontStyle bold
+ ParticipantFontSize 17
+ ParticipantBorderThickness 1.5
+ DividerBackgroundColor #EAF1FC
+ DividerFontColor #1B4972
+ DividerFontSize 17
+ DividerBorderColor #6381A6
+ GroupBorderColor #65869C
+ GroupHeaderFontColor #10384A
+ GroupBodyBackgroundColor #F5FAFC
+ MessageAlign center
 }
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
+skinparam ParticipantPadding 7
+skinparam BoxPadding 6
+skinparam maxMessageSize 168
+
 participant Orders as O
 participant Inventory as I
 participant Payments as P
 participant Банк as B
-O -> I : Зарезервировать товар
-I --> O : Резерв создан
+
+== 1. Резерв товара ==
+O -> I : Создать\nрезерв
+I --> O : Резерв R1
+== 2. Оплата ==
 O -> P : Оплатить заказ
-P -> B : Заблокировать сумму
-B --> P : Блокировка подтверждена
-P -> B : Списать сумму
+P -> B : Блокировка
+B --> P : Сумма\nзаблокирована
+P -> B : Списание
 B --> P : Списано
-P --> O : Оплата подтверждена
-O -> O : Сохраняет CONFIRMED и OrderConfirmed
+P --> O : Платёж подтверждён
+== 3. Итог заказа ==
+note over O,I #D8F4EA: Orders сохраняет\nCONFIRMED и OrderConfirmed
 @enduml

@@ -1,16 +1,43 @@
 @startuml
-skinparam dpi 140
 !include <C4/C4_Component>
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 18
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
+skinparam padding 5
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
+UpdateElementStyle("person", $bgColor="#15354B", $fontColor="#FFFFFF")
+UpdateElementStyle("system", $bgColor="#145B88", $fontColor="#FFFFFF")
+UpdateElementStyle("external_system", $bgColor="#41586B", $fontColor="#FFFFFF")
+UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
+UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
+UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
+hide stereotype
+skinparam LegendFontSize 17
+skinparam nodesep 18
+skinparam ranksep 23
+skinparam ArrowFontSize 16
+
 Container_Boundary(api, "Core API") {
- Component(c,"OrderController","HTTP","Проверяет вход")
- Component(s,"OrderService","Java","Открывает общую транзакцию")
- Component(r,"OrderRepository","JDBC","Заказ и ключ повтора")
- Component(q,"OutboxRepository","JDBC","Задание OrderCreated")
+Component(c, "OrderController", "HTTP", "Проверяет запрос")
+Component(s, "OrderService", "Java", "Открывает общую транзакцию")
+Component(r, "OrderRepository", "JDBC", "Заказ и ключ повтора")
+Component(q, "OutboxRepository", "JDBC", "Задание OrderCreated")
 }
-ContainerDb(db,"PostgreSQL","SQL")
-Rel(c,s,"Создать заказ")
-Rel(s,r,"Сохранить заказ")
-Rel(s,q,"Сохранить событие")
-Rel(r,db,"INSERT")
-Rel(q,db,"INSERT")
+ContainerDb(db, "PostgreSQL", "SQL")
+Rel_D(c, s, "Создать заказ")
+Rel_D(s, r, "Сохранить заказ")
+Rel_D(s, q, "Сохранить событие")
+Rel_D(r, db, "INSERT")
+Rel_D(q, db, "INSERT")
 @enduml

@@ -1,15 +1,40 @@
 @startuml
-skinparam dpi 140
 !include <C4/C4_Container>
-Person(user, "Пользователь")
-System_Boundary(kafka, "Kafka Cluster") {
-  Container(kafkaBroker, "Kafka Broker", "Apache Kafka", "Обработка и хранение сообщений")
-}
-Container(orderService, "Orders", "Spring Boot", "Продюсер: публикует события заказа")
-Container(invService, "Inventory", "Spring Boot", "Резервирует товар")
-Container(notifService, "Notifications", "Spring Boot", "Готовит уведомление, ждёт итог заказа")
-Rel(user, orderService, "Создает новый заказ")
-Rel(orderService, kafkaBroker, "OrderCreated -> топик orders.events (publish)")
-Rel(kafkaBroker, invService, "OrderCreated -> потребление (group=inventory)")
-Rel(kafkaBroker, notifService, "OrderCreated -> потребление (group=notification)")
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 18
+skinparam defaultFontColor #12334A
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
+skinparam padding 5
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
+UpdateElementStyle("person", $bgColor="#15354B", $fontColor="#FFFFFF")
+UpdateElementStyle("system", $bgColor="#145B88", $fontColor="#FFFFFF")
+UpdateElementStyle("external_system", $bgColor="#41586B", $fontColor="#FFFFFF")
+UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
+UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
+UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
+hide stereotype
+skinparam LegendFontSize 17
+skinparam nodesep 18
+skinparam ranksep 23
+skinparam ArrowFontSize 16
+
+Person(buyer, "Покупатель")
+Container(orders, "Orders", "Spring Boot")
+ContainerQueue(kafka, "Kafka", "orders.events", "Хранит события заказов")
+Container(inv, "Inventory", "group = inventory", "Резервирует товар")
+Container(n, "Notifications", "group = notification", "Ждёт итог заказа")
+Rel_D(buyer, orders, "Оформляет заказ")
+Rel_D(orders, kafka, "Публикует OrderCreated")
+Rel_U(inv, kafka, "Читает OrderCreated")
+Rel_U(n, kafka, "Читает OrderCreated")
 @enduml

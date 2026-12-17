@@ -2,37 +2,44 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-[Istiod] as CP
-rectangle "Pod Orders" {
- [Orders] as O
- [Envoy A] as A
-}
-rectangle "Pod Inventory" {
- [Envoy B] as B
- [Inventory] as I
-}
-CP ..> A : Конфигурация
-CP ..> B : Конфигурация
-O --> A : Запрос
-A --> B : mTLS
-B --> I : Запрос
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
+
+rectangle "**Orders**\nPod Orders" as O
+component "**Envoy A**\nPod Orders" as A
+component "**Envoy B**\nPod Inventory" as B
+rectangle "**Inventory**\nPod Inventory" as I
+O --> A : запрос
+A --> B : **mTLS**
+B --> I : запрос
+rectangle "**Istiod**\nПравила для прокси" as CP #FFF1D6
+component "**Envoy A**\nPod Orders" as CA
+component "**Envoy B**\nPod Inventory" as CB
+CP ..> CA : настройка
+CP ..> CB : настройка
+O -[hidden]right-> CP
 @enduml

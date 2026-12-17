@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="827" viewBox="0 0 680 827" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Учения на резервной площадке</title>
+<desc id="description">Согласованная точка заказов и платежей приходится на 11:59:15. В 12:00 площадка отказала. Сбой обнаружили в 12:03, старый узел изолировали в 12:08, а в 12:21 резерв принял трафик. В 12:30 истекли целевые 30 минут. Первая подтверждённая покупка после переключения отмечена в 12:32.</desc>
+<rect x="0" y="0" width="680" height="827" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Учения на резервной площадке</text>
+<rect x="24" y="98" width="632" height="243" rx="14" fill="#ffffff" stroke="#bdcfdd" stroke-width="2"/>
+<text x="49" y="149" font-size="26" font-weight="700" text-anchor="start" fill="#122f49">Свежесть данных</text>
+<rect x="374" y="117" width="258" height="46" rx="10" fill="#e9f1fb" stroke="none" stroke-width="2"/>
+<text x="503" y="149" font-size="22" font-weight="700" text-anchor="middle" fill="#164f83">Цель RPO  1 минута</text>
+<rect x="178" y="207" width="4" height="94" rx="1" fill="#bbcedc" stroke="none" stroke-width="2"/>
+<text x="155" y="215" font-size="24" font-weight="700" text-anchor="end" fill="#164f83">11:59:15</text>
+<rect x="172" y="199" width="16" height="16" rx="8" fill="#164f83" stroke="none" stroke-width="2"/>
+<text x="209" y="215" font-size="23" font-weight="400" text-anchor="start" fill="#164f83">Согласованная точка</text>
+<text x="209" y="247" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">для заказов и платежей</text>
+<text x="155" y="309" font-size="24" font-weight="700" text-anchor="end" fill="#122f49">12:00:00</text>
+<rect x="172" y="293" width="16" height="16" rx="8" fill="#122f49" stroke="none" stroke-width="2"/>
+<text x="209" y="309" font-size="23" font-weight="400" text-anchor="start" fill="#122f49">Площадка недоступна</text>
+<rect x="24" y="364" width="632" height="439" rx="14" fill="#ffffff" stroke="#bdcfdd" stroke-width="2"/>
+<text x="49" y="415" font-size="26" font-weight="700" text-anchor="start" fill="#122f49">Путь покупки</text>
+<rect x="374" y="383" width="258" height="46" rx="10" fill="#e9f1fb" stroke="none" stroke-width="2"/>
+<text x="503" y="415" font-size="22" font-weight="700" text-anchor="middle" fill="#164f83">Цель RTO  30 минут</text>
+<rect x="178" y="471" width="4" height="266" rx="1" fill="#bbcedc" stroke="none" stroke-width="2"/>
+<text x="155" y="479" font-size="24" font-weight="700" text-anchor="end" fill="#122f49">12:00</text>
+<rect x="172" y="463" width="16" height="16" rx="8" fill="#122f49" stroke="none" stroke-width="2"/>
+<text x="209" y="479" font-size="23" font-weight="400" text-anchor="start" fill="#122f49">Площадка недоступна</text>
+<text x="155" y="531" font-size="24" font-weight="700" text-anchor="end" fill="#122f49">12:03</text>
+<rect x="172" y="515" width="16" height="16" rx="8" fill="#122f49" stroke="none" stroke-width="2"/>
+<text x="209" y="531" font-size="23" font-weight="400" text-anchor="start" fill="#122f49">Дежурный обнаружил сбой</text>
+<text x="155" y="583" font-size="24" font-weight="700" text-anchor="end" fill="#122f49">12:08</text>
+<rect x="172" y="567" width="16" height="16" rx="8" fill="#122f49" stroke="none" stroke-width="2"/>
+<text x="209" y="583" font-size="23" font-weight="400" text-anchor="start" fill="#122f49">Старый узел изолировали</text>
+<text x="155" y="635" font-size="24" font-weight="700" text-anchor="end" fill="#122f49">12:21</text>
+<rect x="172" y="619" width="16" height="16" rx="8" fill="#122f49" stroke="none" stroke-width="2"/>
+<text x="209" y="635" font-size="23" font-weight="400" text-anchor="start" fill="#122f49">Резерв принял трафик</text>
+<rect x="38" y="656" width="604" height="52" rx="11" fill="#fff0d9" stroke="none" stroke-width="2"/>
+<text x="155" y="689" font-size="24" font-weight="700" text-anchor="end" fill="#983e10">12:30</text>
+<rect x="172" y="673" width="16" height="16" rx="8" fill="#983e10" stroke="none" stroke-width="2"/>
+<text x="209" y="689" font-size="23" font-weight="700" text-anchor="start" fill="#983e10">Истекает срок по RTO</text>
+<text x="155" y="745" font-size="24" font-weight="700" text-anchor="end" fill="#096454">12:32</text>
+<rect x="172" y="729" width="16" height="16" rx="8" fill="#096454" stroke="none" stroke-width="2"/>
+<text x="209" y="745" font-size="23" font-weight="700" text-anchor="start" fill="#096454">Первый успешный тест покупки</text>
+<text x="209" y="777" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Сверка с банком завершена</text>
+</svg>

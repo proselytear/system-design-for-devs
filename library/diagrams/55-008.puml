@@ -2,42 +2,59 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
+ LifeLineBorderColor #7892A2
+ LifeLineBorderThickness 1.4
+ ParticipantBackgroundColor #DDF3EF
+ ParticipantBorderColor #19786E
+ ParticipantFontStyle bold
+ ParticipantFontSize 17
+ ParticipantBorderThickness 1.5
+ DividerBackgroundColor #EAF1FC
+ DividerFontColor #1B4972
+ DividerFontSize 17
+ DividerBorderColor #6381A6
+ GroupBorderColor #65869C
+ GroupHeaderFontColor #10384A
+ GroupBodyBackgroundColor #F5FAFC
+ MessageAlign center
 }
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
-database Outbox as D
+skinparam ParticipantPadding 7
+skinparam BoxPadding 6
+skinparam maxMessageSize 168
+
+participant Orders as O
 participant Издатель as P
 queue Kafka as K
 participant Inventory as I
-P -> D : Читает событие E1
+== Транзакция в Orders ==
+note over O,P: Заказ и событие E1 в Outbox
+P -> O : Читает E1
+P -> K : E1
+K -x P : ACK потерян
+note over P,K: Сбой до записи publishedAt
+K -> I : E1
+== Транзакция в Inventory ==
+note over K,I #D8F4EA: Inbox(E1) и резерв\nфиксируются вместе
+== Повторная отправка ==
+P -> O : Читает E1
 P -> K : E1
 K --> P : ACK
+P -> O : Ставит\npublishedAt
 K -> I : E1
-I -> I : В одной транзакции\nInbox(E1) и резерв
-... сбой до отметки об отправке ...
-P -> D : Повторно читает E1
-P -> K : E1
-K --> P : ACK
-P -> D : Отмечает отправку
-K -> I : E1
-I -> I : Inbox уже содержит E1.\nПовторного резерва нет
+note over K,I: В Inbox уже есть E1.\nВторого резерва нет
 @enduml

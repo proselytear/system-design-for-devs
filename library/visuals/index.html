@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>Orders. Тринадцать схем курса</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#122f49;--muted:#345b79;--link:#096454;--line:#c9dbe5}
+body{margin:0;color:var(--text);background:white;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--link);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid #bc5700;outline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+header{background:#122f49;color:#fff}
+header div,main{max-width:1120px;padding:24px 32px;margin:auto}
+header div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2{margin:0;line-height:1.18}
+h1{font-size:clamp(23px,3vw,31px)}
+h2{font-size:clamp(22px,3vw,28px)}
+header a{color:#a5eada;font-size:16px}
+main{display:grid;grid-template-columns:264px minmax(0,1fr);gap:54px}
+nav{position:sticky;top:15px;align-self:start;padding:6px;border-radius:12px;background:#f4f8fc;max-height:calc(100vh - 30px);overflow:auto}
+nav a{font-size:16px;padding:10px 8px;display:grid;grid-template-columns:82px auto;align-items:baseline;color:var(--text);border-radius:8px;text-decoration:none}
+nav a:hover,nav a:focus-visible{background:#d7f5ea}
+nav span,.meta{font-weight:650;font-size:14px;color:var(--link)}
+section{padding:9px 0 32px;border-bottom:1px solid var(--line);margin-bottom:20px;scroll-margin-top:12px}
+section:last-child{border:0}
+section p{max-width:63ch;margin:12px 0 19px}
+section .meta{margin:0 0 7px}
+.source{display:block}
+img{display:block;width:100%;height:auto;border-radius:10px}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:15px}
+@media(max-width:850px){
+ main{display:block;padding:18px 16px}
+ header div{padding:18px 16px}
+ nav{position:static;max-height:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));margin-bottom:26px}
+ nav a{padding:8px;line-height:1.3}
+}
+@media print{
+ nav,footer,header{display:none}
+ main{display:block;padding:0}
+ section{break-before:page;border:0}
+ section:first-child{break-before:auto}
+ img{max-height:72vh;object-fit:contain}
+}
+</style>
+</head>
+<body>
+<header id="top"><div><h1>Orders. Схемы курса</h1><a href="../atlas.html">Атлас PlantUML ↗</a></div></header>
+<main>
+<nav aria-label="Список схем">
+<a href="#fig-route"><span>Введение</span>Маршруты Orders</a>
+<a href="#fig-16a"><span>М2</span>Монолит</a>
+<a href="#fig-20a"><span>М3</span>Мощность узла</a>
+<a href="#fig-20b"><span>М3</span>Новый экземпляр</a>
+<a href="#fig-21a"><span>М3</span>Сервис лимитов</a>
+<a href="#fig-21b"><span>М3</span>Общая квота</a>
+<a href="#fig-22a"><span>М3</span>Выбор региона</a>
+<a href="#fig-22b"><span>М3</span>Выбор пула</a>
+<a href="#fig-23a"><span>М3</span>Путь через шлюз</a>
+<a href="#fig-23b"><span>М3</span>Отказы шлюза</a>
+<a href="#fig-26a"><span>М4</span>Сервисы магазина</a>
+<a href="#fig-recovery"><span>М11</span>Проверка резерва</a>
+<a href="#fig-defense"><span>М12</span>Две версии проекта</a>
+</nav>
+<div>
+<section id="fig-route" aria-labelledby="title-route">
+  <p class="meta">Введение</p>
+  <h2 id="title-route">Три задачи для знакомства с проектом Orders</h2>
+  <p>Какой случай из практики вы хотите разобрать первым?</p>
+  <a class="source" href="route.svg" title="Открыть рисунок отдельно"><img src="route.svg" width="680" height="632" alt="Три возможных маршрута. В М1 разберите повтор запроса после потери ответа. В М4 и М5 сравните состояние заказа O-100 в разных сервисах. В М11 расследуйте задержку платежа у одного из двух продавцов."></a>
+  <footer><a href="route.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-16a" aria-labelledby="title-16a">
+  <p class="meta">М2</p>
+  <h2 id="title-16a">Монолитное приложение и его база данных</h2>
+  <p>Если запустить пять экземпляров одной версии, сколько приложений придётся выпускать при изменении правил заказа?</p>
+  <a class="source" href="16a.svg" title="Открыть рисунок отдельно"><img src="16a.svg" width="680" height="546" alt="Веб-клиент обращается по HTTPS к монолитному приложению. API, правила заказа и код доступа к данным поставляются вместе. Приложение хранит заказы в PostgreSQL."></a>
+  <footer><a href="16a.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-20a" aria-labelledby="title-20a">
+  <p class="meta">М3</p>
+  <h2 id="title-20a">Вертикальное масштабирование одного узла API</h2>
+  <p>Изменится ли задержка, если приложение в основном ждёт ответа PostgreSQL?</p>
+  <a class="source" href="20a.svg" title="Открыть рисунок отдельно"><img src="20a.svg" width="680" height="510" alt="Клиент обращается по HTTPS к единственному экземпляру API. Приложение выполняет SQL в PostgreSQL. В примере ресурсы узла API увеличили с двух до четырёх vCPU и с 4 до 8 ГиБ памяти."></a>
+  <footer><a href="20a.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-20b" aria-labelledby="title-20b">
+  <p class="meta">М3</p>
+  <h2 id="title-20b">Два экземпляра API с общим хранилищем сессий</h2>
+  <p>Пользователь вошёл через первый экземпляр. Где второй найдёт его сессию?</p>
+  <a class="source" href="20b.svg" title="Открыть рисунок отдельно"><img src="20b.svg" width="680" height="607" alt="Балансировщик отправляет запросы на любой из двух экземпляров API. Оба работают с одной сессией в Redis и с заказами в PostgreSQL."></a>
+  <footer><a href="20b.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-21a" aria-labelledby="title-21a">
+  <p class="meta">М3</p>
+  <h2 id="title-21a">Шлюз получает решение от сервиса лимитов</h2>
+  <p>Кто отвечает клиенту, если квота исчерпана? Проследите, до какого узла дойдёт запрос.</p>
+  <a class="source" href="21a.svg" title="Открыть рисунок отдельно"><img src="21a.svg" width="680" height="562" alt="Шлюз запрашивает решение у сервиса лимитов. Тот заранее получает правила и атомарно проверяет и списывает квоту в Redis. При допуске запрос идёт в API, при отказе шлюз возвращает клиенту 429."></a>
+  <footer><a href="21a.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-21b" aria-labelledby="title-21b">
+  <p class="meta">М3</p>
+  <h2 id="title-21b">Встроенная проверка лимита на двух экземплярах</h2>
+  <p>На два экземпляра одновременно пришли запросы с одним ключом. Как исключить двойной расход последнего разрешения?</p>
+  <a class="source" href="21b.svg" title="Открыть рисунок отдельно"><img src="21b.svg" width="680" height="623" alt="У двух запросов один ключ и одно минутное окно. Два экземпляра приложения конкурируют за последнее разрешение. Redis атомарно выделяет его первому из двух. Второй получает отказ."></a>
+  <footer><a href="21b.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-22a" aria-labelledby="title-22a">
+  <p class="meta">М3</p>
+  <h2 id="title-22a">Выбор региона через DNS и маршрутизация Anycast</h2>
+  <p>Кто выбирает регион в каждом примере? Что произойдёт с уже открытым соединением при изменении записи DNS?</p>
+  <a class="source" href="22a.svg" title="Открыть рисунок отдельно"><img src="22a.svg" width="680" height="736" alt="Два примера выбора региона. В первом DNS возвращает адрес региона А, и клиент открывает соединение с этим адресом. Во втором два региона объявляют один IP, а по выбранному сетью маршруту пакеты попадают в регион Б. Внутри региона соединение приходит к балансировщику L4, затем L7 распределяет запросы между приложениями."></a>
+  <footer><a href="22a.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-22b" aria-labelledby="title-22b">
+  <p class="meta">М3</p>
+  <h2 id="title-22b">От маршрута ECMP до выбора пула по пути запроса</h2>
+  <p>На каком уровне впервые виден путь /docs?</p>
+  <a class="source" href="22b.svg" title="Открыть рисунок отдельно"><img src="22b.svg" width="680" height="744" alt="Пакеты клиента попадают на маршрутизатор. ECMP выбирает путь к балансировщику L4, тот направляет соединение к одному из узлов L7. После завершения TLS узел L7 читает HTTP-запрос и выбирает пул по пути. Для GET /docs нужен пул Docs."></a>
+  <footer><a href="22b.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-23a" aria-labelledby="title-23a">
+  <p class="meta">М3</p>
+  <h2 id="title-23a">Запрос к Order API и служебные операции шлюза</h2>
+  <p>Какой сервис получит POST /orders и какие данные нужны шлюзу для решения о допуске?</p>
+  <a class="source" href="23a.svg" title="Открыть рисунок отдельно"><img src="23a.svg" width="680" height="707" alt="Клиент отправляет POST /orders через CDN и WAF в шлюз. Шлюз проверяет подпись токена по кэшу ключей Keycloak, проверяет квоту и отправляет метрики. Заказы направляются в Order API, запросы каталога идут по другому маршруту."></a>
+  <footer><a href="23a.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-23b" aria-labelledby="title-23b">
+  <p class="meta">М3</p>
+  <h2 id="title-23b">Проверки JWT, прав и квоты перед отправкой в Order API</h2>
+  <p>У клиента действительный токен, но нет права на операцию. Дойдёт ли запрос до проверки квоты?</p>
+  <a class="source" href="23b.svg" title="Открыть рисунок отдельно"><img src="23b.svg" width="680" height="922" alt="Шлюз узнаёт адрес jwks_uri из конфигурации доверенного сервера, загружает по нему набор ключей JWKS и кэширует ключи. Для запроса POST /orders он проверяет токен, права и квоту. Шлюз возвращает 401 для недействительного токена, 403 при недостатке прав и 429 при исчерпанной квоте. Если все условия выполнены, запрос идёт в Order API."></a>
+  <footer><a href="23b.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-26a" aria-labelledby="title-26a">
+  <p class="meta">М4</p>
+  <h2 id="title-26a">Сервисы магазина и путь заказа после подтверждения покупки</h2>
+  <p>После оплаты покупатель очистил корзину и сменил адрес в профиле. Где взять данные для доставки?</p>
+  <a class="source" href="26a.svg" title="Открыть рисунок отдельно"><img src="26a.svg" width="680" height="1056" alt="Веб-клиент обращается через шлюз к шести сервисам магазина. У каждого своё хранилище. Сервис заказов сохраняет подтверждённый состав покупки и адрес. После резерва товара и подтверждения списания сервис оплаты публикует событие. Сервис заказов обновляет статус заказа. Склад подтверждает расход резерва, затем начинается доставка."></a>
+  <footer><a href="26a.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-recovery" aria-labelledby="title-recovery">
+  <p class="meta">М11</p>
+  <h2 id="title-recovery">Состояние данных и проверка покупки при отказе площадки</h2>
+  <p>Можно ли по журналу установить, проходили ли покупки в 12:30?</p>
+  <a class="source" href="recovery.svg" title="Открыть рисунок отдельно"><img src="recovery.svg" width="680" height="827" alt="Согласованная точка заказов и платежей приходится на 11:59:15. В 12:00 площадка отказала. Сбой обнаружили в 12:03, старый узел изолировали в 12:08, а в 12:21 резерв принял трафик. В 12:30 истекли целевые 30 минут. Первая подтверждённая покупка после переключения отмечена в 12:32."></a>
+  <footer><a href="recovery.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+<section id="fig-defense" aria-labelledby="title-defense">
+  <p class="meta">М12</p>
+  <h2 id="title-defense">Как показать на защите результат проверки одного отказа</h2>
+  <p>Как коллега проверит по двум версиям проекта, что случилось после отказа?</p>
+  <a class="source" href="defense.svg" title="Открыть рисунок отдельно"><img src="defense.svg" width="680" height="749" alt="Для выбранной операции укажите обещание клиенту, покажите на схеме точку записи и смоделируйте отказ. Сохраните прогноз и хеш первой версии. Сравните с журналом. При ошибке исправьте решение и повторите проверку, при совпадении зафиксируйте подтверждение. Сохраните хеш второй версии и сравнение."></a>
+  <footer><a href="defense.svg">Открыть SVG</a><a href="#top">К списку ↑</a></footer>
+</section>
+</div>
+</main>
+</body>
+</html>

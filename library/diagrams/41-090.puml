@@ -2,37 +2,41 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-artifact "calculator.proto" as F
-rectangle "Клиент" {
- [Java-код] as C
- [BlockingStub] as S
-}
-rectangle "Сервер" {
- [gRPC Server] as G
- [Реализация Add] as I
-}
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
+
+rectangle "**calculator.proto**\nСервис и сообщения" as F
+component "**BlockingStub**\nКлиент" as S
+component "**Базовый класс**\nСервер" as G
+rectangle "**Код клиента**\nadd(request)" as C
+rectangle "**Реализация Add**\nКод разработчика" as I
 F ..> S : генерация
-F ..> G : описание сервиса
-C -> S : add(request)
-S --> G : Protobuf поверх HTTP/2
-G -> I : Add
+F ..> G : генерация
+C -up-> S : вызов
+G --> I : обработка
+S -right-> G : gRPC\nHTTP/2
 @enduml

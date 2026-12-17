@@ -2,57 +2,54 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-top to bottom direction
-[Orders] as O
-[Payments] as P
-database "Справочник клиентов" as CDB
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
 
-queue "orders.events" as TO
-queue "payments.events" as TP
-queue "customers.cdc" as TCDC
-
-rectangle "Потоковый движок" {
-  [Агрегация заказов\nпо городам, окно 1 мин] as J1
-  [Антифрод:\nпопытки по карте] as J2
-  database "Состояние\n(RocksDB)" as ST
-}
-storage "Контрольные точки\n(объектное хранилище)" as CP
-
-queue "fraud.alerts" as TA
-database "ClickHouse\n(панели)" as CH
-[Проверка сигнала] as B
-[Панель мониторинга] as Dash
-
+component "**Orders**" as O
+component "**Payments**" as P
+queue "**orders.events**" as TO
+queue "**payments.events**" as TP
+component "**Сводка заказов**\nПо городам\nОкно 1 минута" as J1
+component "**Антифрод**\nПопытки оплаты\nпо карте" as J2
+queue "**fraud.alerts**\nИдентификатор\nсобытия" as TA
+database "**ClickHouse**\nГород и окно" as CH
+rectangle "**Проверка сигнала**\nС учётом дублей" as B
+rectangle "**Панель**\nЗаказы по городам" as Dash
 O --> TO
 P --> TP
-CDB --> TCDC : Debezium
 TO --> J1
-TCDC --> J1 : обогащение сегментом
 TP --> J2
-J1 --> ST
-J2 --> ST
-ST ..> CP : периодически
-J1 --> CH : upsert (город, окно)
-J2 --> TA
-TA --> B : идемпотентно
-Dash --> CH : запрос
+J1 --> CH : обновление
+J2 --> TA : сигнал
+TA --> B
+Dash -up-> CH : запрос
+legend bottom
+ Сегмент клиента для сводки приходит из customers.cdc.
+ Состояние обработки хранится в RocksDB.
+ Контрольные точки попадают в объектное хранилище.
+endlegend
 @enduml

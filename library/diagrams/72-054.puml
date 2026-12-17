@@ -2,57 +2,54 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-left to right direction
-actor "Покупатель" as Client
-actor "Платёжный\nпровайдер" as PSP
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
 
-rectangle "Граница: публичная зона" {
-  [API Gateway] as GW
-}
-
-rectangle "Граница: внутренняя сеть" {
-  [Orders] as Orders
-  [Inventory] as Inv
-  [Payments] as Payments
-  [Notifications] as Notif
-  queue "Брокер" as Broker
-  rectangle "Граница: данные" {
-    database "Orders DB" as ODB
-    database "Payments DB" as PDB
-  }
-}
-
-Client --> GW : HTTPS, access token\n(1, 2, 3, 4)
-GW --> Orders : mTLS, JWT
-Orders --> ODB : SQL, сервисная учётная запись (8)
-Orders --> Broker : outbox, OrderCreated (7)
-Broker --> Inv : резерв
-Inv --> Orders : результат резерва
-Orders --> Payments : mTLS, token exchange (6)
-Payments --> PDB
-Payments --> PSP : HTTPS, API-ключ
-PSP --> GW : webhook с подписью (5)
-GW --> Payments : проверка webhook и попытки
-Payments --> Orders : результат списания
-Orders --> Broker : итог заказа
-Broker --> Notif : OrderConfirmed или OrderCancelled
+rectangle "**Покупатель**" as buyer
+component "**Публичный шлюз**\nПроверка токена" as gw
+component "**Orders**\nВнутренняя сеть\nПрава и цена" as o
+database "**Orders DB (8)**\nЗаказ и outbox" as odb
+queue "**Брокер (7)**\nACL на топики" as broker
+rectangle "**Inventory**\nРезерв товара" as inv
+buyer --> gw : HTTPS (1, 2, 3, 4)
+gw --> o : mTLS и JWT
+o --> odb : SQL
+odb --> broker : издатель outbox
+broker --> inv : OrderCreated
+rectangle "**Провайдер**" as psp
+component "**Публичный шлюз**\nПриём webhook" as edge
+component "**Payments**\nВнутренняя сеть\nПроверка подписи\nи статуса попытки" as pay
+database "**Payments DB**\nИсход попытки" as pdb
+rectangle "**Orders**\nИтог заказа" as result
+rectangle "**Notifications**\nУведомление" as noti
+psp --> edge : HTTPS (5)
+edge --> pay : тело и подпись
+pay --> pdb : SQL
+pdb --> result : через Payments
+result --> noti : через брокер
+o -right-> pay : mTLS (6)\nтокен
 @enduml

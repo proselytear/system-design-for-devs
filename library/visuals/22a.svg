@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="736" viewBox="0 0 680 736" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Как запрос попадает в регион</title>
+<desc id="description">Два примера выбора региона. В первом DNS возвращает адрес региона А, и клиент открывает соединение с этим адресом. Во втором два региона объявляют один IP, а по выбранному сетью маршруту пакеты попадают в регион Б. Внутри региона соединение приходит к балансировщику L4, затем L7 распределяет запросы между приложениями.</desc>
+<rect x="0" y="0" width="680" height="736" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M3 12H7Q11 12 11 8Q11 5 15 5H21M17 1L21 5L17 9M7 12Q11 12 11 16Q11 19 15 19H21M17 15L21 19L17 23" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Как запрос попадает в регион</text>
+<text x="175" y="116" font-size="27" font-weight="700" text-anchor="middle" fill="#164f83">Выбор через DNS</text>
+<rect x="24.0" y="135.0" width="302" height="82" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="175.0" y="171" font-size="25" font-weight="700" text-anchor="middle" fill="#164f83">Ответ DNS</text>
+<text x="175.0" y="199" font-size="22" font-weight="400" text-anchor="middle" fill="#164f83">IP региона А</text>
+<path d="M175 267l-8.0 -14.0l16.0 0Z" fill="#164f83"/>
+<polyline points="175,218 175,258.0" fill="none" stroke="#164f83" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<text x="192" y="250" font-size="21" font-weight="700" text-anchor="start" fill="#164f83">IP</text>
+<rect x="24.0" y="268.0" width="302" height="66" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(41.0,286.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="199.0" y="309.5" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Клиент</text>
+<path d="M175 384l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="175,335 175,375.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="192" y="368" font-size="21" font-weight="700" text-anchor="start" fill="#096454">HTTPS</text>
+<rect x="24.0" y="385.0" width="302" height="82" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="175.0" y="421" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">Соединение</text>
+<text x="175.0" y="449" font-size="22" font-weight="400" text-anchor="middle" fill="#096454">С адресом региона А</text>
+<path d="M175 517l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="175,468 175,508.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="24" y="518" width="302" height="132" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="175" y="557" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Регион А</text>
+<text x="75" y="610" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">L4</text>
+<text x="162" y="610" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">L7</text>
+<text x="264" y="610" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">API</text>
+<path d="M133 602l-14.0 8.0l0 -16.0Z" fill="#096454"/>
+<polyline points="100,602 124.0,602" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M227 602l-14.0 8.0l0 -16.0Z" fill="#096454"/>
+<polyline points="187,602 218.0,602" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="505" y="116" font-size="27" font-weight="700" text-anchor="middle" fill="#164f83">Anycast</text>
+<rect x="354.0" y="135.0" width="302" height="82" rx="14" fill="#e9f1fb" stroke="#729bc8" stroke-width="2"/>
+<text x="505.0" y="171" font-size="25" font-weight="700" text-anchor="middle" fill="#164f83">Ответ DNS</text>
+<text x="505.0" y="199" font-size="22" font-weight="400" text-anchor="middle" fill="#164f83">Общий IP регионов А и Б</text>
+<path d="M505 267l-8.0 -14.0l16.0 0Z" fill="#164f83"/>
+<polyline points="505,218 505,258.0" fill="none" stroke="#164f83" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<text x="522" y="250" font-size="21" font-weight="700" text-anchor="start" fill="#164f83">IP</text>
+<rect x="354.0" y="268.0" width="302" height="66" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(371.0,286.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="529.0" y="309.5" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Клиент</text>
+<path d="M505 384l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="505,335 505,375.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="522" y="368" font-size="21" font-weight="700" text-anchor="start" fill="#096454">HTTPS</text>
+<rect x="354.0" y="385.0" width="302" height="82" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<text x="505.0" y="421" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">Маршрут BGP</text>
+<text x="505.0" y="449" font-size="22" font-weight="400" text-anchor="middle" fill="#096454">Ведёт в регион Б</text>
+<path d="M505 517l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="505,468 505,508.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="354" y="518" width="302" height="132" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<text x="505" y="557" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Регион Б</text>
+<text x="405" y="610" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">L4</text>
+<text x="492" y="610" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">L7</text>
+<text x="594" y="610" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">API</text>
+<path d="M463 602l-14.0 8.0l0 -16.0Z" fill="#096454"/>
+<polyline points="430,602 454.0,602" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<path d="M557 602l-14.0 8.0l0 -16.0Z" fill="#096454"/>
+<polyline points="517,602 548.0,602" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<rect x="0" y="674" width="680" height="62" rx="0" fill="#d8efe9" stroke="none" stroke-width="2"/>
+<text x="340" y="713" font-size="23" font-weight="700" text-anchor="middle" fill="#096454">Смена записи DNS не перенесёт открытое соединение</text>
+</svg>

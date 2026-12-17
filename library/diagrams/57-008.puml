@@ -2,38 +2,53 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
-  LifeLineBorderColor #8AA8BA
-  ParticipantBackgroundColor #E1F1F6
-  ParticipantBorderColor #256779
-  ParticipantFontStyle bold
-  DividerBackgroundColor #F0F5F7
-  GroupBorderColor #739AA6
-  GroupHeaderFontColor #10384A
+ LifeLineBorderColor #7892A2
+ LifeLineBorderThickness 1.4
+ ParticipantBackgroundColor #DDF3EF
+ ParticipantBorderColor #19786E
+ ParticipantFontStyle bold
+ ParticipantFontSize 17
+ ParticipantBorderThickness 1.5
+ DividerBackgroundColor #EAF1FC
+ DividerFontColor #1B4972
+ DividerFontSize 17
+ DividerBorderColor #6381A6
+ GroupBorderColor #65869C
+ GroupHeaderFontColor #10384A
+ GroupBodyBackgroundColor #F5FAFC
+ MessageAlign center
 }
-skinparam maxMessageSize 260
-skinparam ParticipantPadding 14
-skinparam NoteBackgroundColor #FFF3D7
-skinparam NoteBorderColor #CC8941
-actor Покупатель as C
+skinparam ParticipantPadding 7
+skinparam BoxPadding 6
+skinparam maxMessageSize 168
+
+participant Покупатель as C
 participant Orders as O
-database PostgreSQL as DB
-C -> O : Ключ K1, оформление X
-O -> DB : Сохраняет заказ 42 и X
-O -x C : Ответ потерян
-... срок хранения ключа истёк ...
-C -> O : Новый ключ K2, оформление X
-O -> DB : Проверяет продавца, покупателя и X
-DB --> O : Уже есть заказ 42
-O -> O : Сверяет состав запроса
-O --> C : Существующий заказ при совпадении\nили конфликт при изменении
+database БД as D
+== Первый запрос ==
+C -> O : Ключ K1\ncheckout_id = X
+O -> D : Заказ №42,\nK1 и X
+D --> O : COMMIT
+O -x C : 201 потерян
+== Через сутки запись о K1 удалена ==
+C -> O : Ключ K2\ncheckout_id = X
+O -> D : Продавец,\nпокупатель и X
+D --> O : Есть заказ №42
+O --> C : 409\nCHECKOUT_EXISTS
+note over C,D: Владелец получает ссылку на заказ №42.\nНовый ключ не меняет checkout_id.
 @enduml

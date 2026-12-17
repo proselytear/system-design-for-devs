@@ -2,51 +2,52 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 15
+skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
-skinparam ArrowColor #166C78
-skinparam ArrowFontColor #10384A
-skinparam ArrowFontSize 14
-skinparam roundcorner 12
+skinparam ArrowColor #146A73
+skinparam ArrowFontColor #173E55
+skinparam ArrowFontSize 17
+skinparam ArrowThickness 1.8
+skinparam roundcorner 16
 skinparam padding 5
-skinparam dpi 145
+skinparam dpi 116
+skinparam NoteBackgroundColor #FFF1D6
+skinparam NoteBorderColor #AB5B18
+skinparam NoteFontSize 17
+skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 38
-skinparam ranksep 46
-skinparam componentBackgroundColor #E3F3F4
-skinparam componentBorderColor #187783
-skinparam rectangleBackgroundColor #F4F8FA
-skinparam rectangleBorderColor #7A9FB6
-skinparam databaseBackgroundColor #E9EDFF
+skinparam nodesep 25
+skinparam ranksep 28
+skinparam componentBackgroundColor #DFF4F1
+skinparam componentBorderColor #19786E
+skinparam rectangleBackgroundColor #EAF1FC
+skinparam rectangleBorderColor #375E94
+skinparam databaseBackgroundColor #ECECFF
 skinparam databaseBorderColor #555690
 skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
-top to bottom direction
+skinparam defaultTextAlignment center
+skinparam BorderThickness 1.6
 
-rectangle "Узел кластера" {
-  [Сервис + OTel SDK] as S1
-  [Сервис + OTel агент] as S2
-  [Collector (агент на узле)] as A
-}
-
-[Collector (шлюз):\nсэмплирование, фильтрация,\nудаление чувствительных данных] as G
-
-database "Prometheus / Mimir\n(метрики)" as M
-database "Tempo / Jaeger\n(трассы)" as T
-database "Loki / Elasticsearch\n(логи)" as L
-[Grafana] as Gr
-[Alertmanager] as AM
-actor Дежурный
-
+component "**Сервис A**\nOTel SDK" as S1
+component "**Сервис B**\nOTel Agent" as S2
+rectangle "**Collector на узле**" as A
+rectangle "**Collector на шлюзе**\nФильтрация и выборка данных" as G
+database "**Prometheus**\nМетрики" as M
+database "**Tempo**\nТрассы" as T
+database "**Loki**\nЛоги" as L
+component "**Grafana**\nЗапросы для панелей" as Gr
+component "**Alertmanager**" as AM
+rectangle "**Дежурный**" as Op #FFF1D6
 S1 --> A : OTLP
 S2 --> A : OTLP
 A --> G : OTLP
 G --> M
 G --> T
 G --> L
-Gr --> M : запрос
-Gr --> T : запрос
-Gr --> L : запрос
-M --> AM : активные алерты
-AM --> Дежурный
+Gr -up-> M
+Gr -up-> T
+Gr -up-> L
+M --> AM : сработало правило
+AM --> Op : оповещение
 @enduml

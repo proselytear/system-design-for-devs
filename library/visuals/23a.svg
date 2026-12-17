@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="707" viewBox="0 0 680 707" font-family="Arial, Helvetica, sans-serif" role="img" aria-labelledby="name description">
+<title id="name">Маршрут запроса к Order API</title>
+<desc id="description">Клиент отправляет POST /orders через CDN и WAF в шлюз. Шлюз проверяет подпись токена по кэшу ключей Keycloak, проверяет квоту и отправляет метрики. Заказы направляются в Order API, запросы каталога идут по другому маршруту.</desc>
+<rect x="0" y="0" width="680" height="707" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
+<rect x="0" y="0" width="680" height="74" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
+<path d="M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5Z M8 11L11 14L16 9" transform="translate(25.0,20.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#a5eada" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="80" y="47" font-size="30" font-weight="700" text-anchor="start" fill="#ffffff">Маршрут запроса к Order API</text>
+<rect x="27.0" y="99.0" width="302" height="82" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<path d="M2 5Q2 3 4 3H20Q22 3 22 5V19Q22 21 20 21H4Q2 21 2 19Z M2 9H22M6 6H6.1M9 6H9.1" transform="translate(44.0,125.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#096454" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="202.0" y="135" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">Клиент</text>
+<text x="202.0" y="163" font-size="22" font-weight="400" text-anchor="middle" fill="#096454">POST /orders</text>
+<path d="M178 236l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="178,182 178,227.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="196" y="216" font-size="22" font-weight="700" text-anchor="start" fill="#096454">HTTPS</text>
+<rect x="27.0" y="237.0" width="302" height="82" rx="14" fill="#ffffff" stroke="#93aec1" stroke-width="2"/>
+<path d="M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5Z M8 11L11 14L16 9" transform="translate(44.0,263.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#345b79" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="202.0" y="273" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">CDN и WAF</text>
+<text x="202.0" y="301" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Фильтрация запроса</text>
+<path d="M178 374l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="178,320 178,365.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="196" y="354" font-size="22" font-weight="700" text-anchor="start" fill="#096454">HTTPS</text>
+<rect x="27.0" y="375.0" width="302" height="82" rx="14" fill="#122f49" stroke="#122f49" stroke-width="2"/>
+<path d="M3 12H7Q11 12 11 8Q11 5 15 5H21M17 1L21 5L17 9M7 12Q11 12 11 16Q11 19 15 19H21M17 15L21 19L17 23" transform="translate(44.0,401.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#ffffff" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="202.0" y="411" font-size="25" font-weight="700" text-anchor="middle" fill="#ffffff">API Gateway</text>
+<text x="202.0" y="439" font-size="22" font-weight="400" text-anchor="middle" fill="#def2ff">Выбор маршрута</text>
+<path d="M178 539l-8.0 -14.0l16.0 0Z" fill="#096454"/>
+<polyline points="178,458 178,530.0" fill="none" stroke="#096454" stroke-width="3.5" stroke-linejoin="round" />
+<text x="196" y="507" font-size="24" font-weight="700" text-anchor="start" fill="#096454">/orders</text>
+<rect x="27.0" y="540.0" width="302" height="82" rx="14" fill="#d7f5ea" stroke="#439885" stroke-width="2"/>
+<path d="M4 2H20V22L16 19L12 22L8 19L4 22Z M8 7H16M8 12H16" transform="translate(44.0,566.0) scale(1.25)" stroke-width="1.85" fill="none" stroke="#096454" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="202.0" y="576" font-size="25" font-weight="700" text-anchor="middle" fill="#096454">Order API</text>
+<text x="202.0" y="604" font-size="22" font-weight="400" text-anchor="middle" fill="#096454">Создаёт заказ</text>
+<rect x="359" y="99" width="294" height="523" rx="14" fill="#ffffff" stroke="#bfd0dd" stroke-width="2"/>
+<text x="506" y="139" font-size="25" font-weight="700" text-anchor="middle" fill="#122f49">Работа шлюза</text>
+<path d="M13 11A6 6 0 1 0 11 13L20 22L23 19L21 17H19V15H17V13Z M7 7H7.2" transform="translate(380.0,187.0) scale(1.1666666666666667)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="423" y="209" font-size="24" font-weight="700" text-anchor="start" fill="#164f83">Ключи</text>
+<text x="506" y="247" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Обновляет кэш JWKS</text>
+<text x="506" y="275" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">из Keycloak</text>
+<rect x="383" y="309" width="246" height="2" rx="1" fill="#d7e3ed" stroke="none" stroke-width="2"/>
+<path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14" transform="translate(380.0,345.0) scale(1.1666666666666667)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="423" y="367" font-size="24" font-weight="700" text-anchor="start" fill="#164f83">Квота</text>
+<text x="506" y="405" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Запрашивает допуск</text>
+<text x="506" y="433" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">у сервиса лимитов</text>
+<rect x="383" y="467" width="246" height="2" rx="1" fill="#d7e3ed" stroke="none" stroke-width="2"/>
+<path d="M3 2V21H22 M8 16V12M14 16V8M20 16V4" transform="translate(380.0,503.0) scale(1.1666666666666667)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="423" y="525" font-size="24" font-weight="700" text-anchor="start" fill="#164f83">Метрики</text>
+<text x="506" y="563" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">Передаёт длительность</text>
+<text x="506" y="591" font-size="22" font-weight="400" text-anchor="middle" fill="#122f49">запроса и код ответа</text>
+<rect x="0" y="645" width="680" height="62" rx="0" fill="#d8efe9" stroke="none" stroke-width="2"/>
+<text x="340" y="684" font-size="23" font-weight="700" text-anchor="middle" fill="#096454">Запросы к /catalog шлюз направляет в Catalog API</text>
+</svg>
