@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="740" height="548" viewBox="0 0 740 548" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
 <title id="name">М6. Путь письма об одном заказе</title>
-<desc id="description">Два POST дошли до Orders. На пути итогового события от Orders через брокер к Notifications и почтовому шлюзу возможны повторы. Покупатель получил два письма.</desc>
+<desc id="description">Два POST дошли до Orders. На пути итогового события от Orders через брокер к Notifications и почтовому шлюзу возможны повторы. Покупатель сообщает о двух письмах.</desc>
 <rect x="0" y="0" width="740" height="548" rx="0" fill="#f4f8fc" stroke="none" stroke-width="2"/>
 <rect x="0" y="0" width="740" height="72" rx="0" fill="#122f49" stroke="none" stroke-width="2"/>
 <rect x="22" y="16" width="148" height="40" rx="9" fill="#d3e6fb" stroke="none" stroke-width="2"/>
@@ -47,7 +47,7 @@
 <g>
 <rect x="414" y="377" width="296" height="86" rx="13" fill="#fff0d9" stroke="#d98643" stroke-width="2"/>
 <text x="562" y="415" font-size="25" fill="#964013" font-weight="700" text-anchor="middle">Покупатель</text>
-<text x="562" y="444" font-size="22" fill="#964013" font-weight="400" text-anchor="middle">Пришло два письма</text>
+<text x="562" y="444" font-size="22" fill="#964013" font-weight="400" text-anchor="middle">Жалоба на два письма</text>
 </g>
 <polyline points="327,420 404,420" fill="none" stroke="#345b79" stroke-width="3.5" stroke-linejoin="round"/>
 <path d="M413 420 l-14 8 l0 -16Z" fill="#345b79"/>

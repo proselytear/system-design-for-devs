@@ -17,8 +17,8 @@
 <path d="M4 2H20V22L16 19L12 22L8 19L4 22Z M8 7H16M8 12H16" transform="translate(86.0,298.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#164f83" stroke-linejoin="round" stroke-linecap="round"/>
 <text x="103" y="372" font-size="24" font-weight="700" text-anchor="middle" fill="#164f83">М4 и М5</text>
 <text x="191" y="307" font-size="24" font-weight="700" text-anchor="start" fill="#122f49">Вы дошли до заказа O-100</text>
-<text x="191" y="347" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Банк уже списал деньги. Найдите</text>
-<text x="191" y="378" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">в журнале, когда об этом узнал Orders.</text>
+<text x="191" y="347" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Когда Payments записал списание?</text>
+<text x="191" y="378" font-size="22" font-weight="400" text-anchor="start" fill="#345b79">Когда Orders подтвердил заказ?</text>
 <rect x="24" y="427" width="632" height="148" rx="14" fill="#ffffff" stroke="#bdcfdd" stroke-width="2"/>
 <rect x="38" y="441" width="130" height="120" rx="11" fill="#fff0d9" stroke="none" stroke-width="2"/>
 <path d="M22 12A10 10 0 1 1 2 12A10 10 0 1 1 22 12M12 6V12L16 14" transform="translate(86.0,461.0) scale(1.4166666666666667)" stroke-width="1.85" fill="none" stroke="#983e10" stroke-linejoin="round" stroke-linecap="round"/>
