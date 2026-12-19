@@ -1,6 +1,7 @@
-"""Два заказа, последняя упаковка и повторная доставка."""
+"""Последняя упаковка. Гонка двух заказов и повтор одной операции."""
 import csv
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 
@@ -15,10 +16,15 @@ def database():
     return db
 
 
-def inventory(db):
+def quantities(db):
     available = db.execute("SELECT available FROM stock WHERE sku='tea'").fetchone()[0]
     reserved = db.execute("SELECT count(*) FROM decision WHERE state='RESERVED'").fetchone()[0]
     sold = db.execute("SELECT count(*) FROM decision WHERE state='COMMITTED'").fetchone()[0]
+    return available, reserved, sold
+
+
+def inventory(db):
+    available, reserved, sold = quantities(db)
     print("  свободно", available, "резерв", reserved, "продано", sold)
     return available + reserved + sold
 
@@ -42,16 +48,45 @@ def reserve(db, row):
         inserted = db.execute("INSERT INTO inbox VALUES (?) ON CONFLICT DO NOTHING",
                               (row["event_id"],))
         if not inserted.rowcount:
-            return
+            return "повтор event_id"
+        # В этом опыте у каждого заказа только одна операция резервирования.
         created = db.execute("INSERT INTO decision VALUES (?, 'PENDING') ON CONFLICT DO NOTHING",
                              (order,))
         if not created.rowcount:
-            return
+            return "повтор операции"
         changed = db.execute("UPDATE stock SET available=available-1 "
                              "WHERE sku='tea' AND available>=1")
         state = "RESERVED" if changed.rowcount else "REJECTED"
         db.execute("UPDATE decision SET state=? WHERE order_id=?", (state, order))
         db.execute("INSERT INTO outbox VALUES (?, ?)", (order, state))
+        return state
+
+
+def replay_reservation(first):
+    print("Отдельный прогон R-100 до завершения резерва. Заказ 100, свободна одна упаковка")
+    # Отправитель заново создал сообщение для той же операции. Файл не меняется.
+    reissued = dict(first, event_id="e-3")
+    steps = [
+        (first, "RESERVED", ["e-1"]),
+        (first, "повтор event_id", ["e-1"]),
+        (reissued, "повтор операции", ["e-1", "e-3"]),
+    ]
+    with closing(database()) as db:
+        for row, expected, expected_inbox in steps:
+            result = reserve(db, row)
+            inbox = [r[0] for r in db.execute("SELECT event_id FROM inbox ORDER BY event_id")]
+            decisions = list(db.execute("SELECT order_id, state FROM decision"))
+            events = list(db.execute("SELECT order_id, state FROM outbox"))
+            available, reserved, sold = quantities(db)
+            print(row["event_id"], result, "| Inbox", len(inbox), inbox,
+                  "| решений", len(decisions), "| Outbox", len(events),
+                  "| свободно", available, "резерв", reserved, "продано", sold)
+            if result != expected or inbox != expected_inbox:
+                raise AssertionError("Проверьте event_id и порядок проверок в reserve")
+            if decisions != [(100, "RESERVED")] or events != decisions:
+                raise AssertionError("Ожидается одно решение и одно событие RESERVED для заказа 100")
+            if (available, reserved, sold) != (0, 1, 0):
+                raise AssertionError("Упаковка должна оставаться в резерве")
 
 
 def finish(db, order, final):
@@ -102,3 +137,4 @@ if __name__ == "__main__":
     for ordering in (attempts, [attempts[1], attempts[0], attempts[2]]):
         for result in ("COMMITTED", "RELEASED"):
             safe_run(ordering, result)
+    replay_reservation(attempts[0])

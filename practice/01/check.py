@@ -109,9 +109,17 @@ def verify(work, expected, prefix=""):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--work", action="store_true", help="сверить заполненный work.json")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--work", action="store_true", help="сверить заполненный work.json")
+    mode.add_argument("--snapshot", choices=("A", "B"), help="сравнить снимок заданий с прогнозом для повтора")
     args = parser.parse_args()
-    expected = model()
+    case = read_case()
+    data, pair = case
+    expected = model(case)
+    jobs = read_jobs(pair[0])
+    if args.snapshot:
+        compare(args.snapshot, pair, expected["two_attempts"], jobs, data["slo"]["post_fast_limit_ms"])
+        return
     work = read("work.json")
     print("Входные данные прочитаны.", flush=True)
     if not args.work:
@@ -134,23 +142,65 @@ def main():
     print("Числа согласованы, поля заполнены. Проверьте ход решения и схемы по self-check.md.")
 
 
-def model():
+def read_case():
     data = read("inputs.json")
     rows = read("requests.csv")
     require(len(rows) == 4, "В requests.csv ожидаются четыре пробы с разными именами.")
     rows = {r["case"]: r for r in rows}
     first, retry = rows["first"], rows["retry"]
-    require(all(first[k] == retry[k] for k in ("key", "seller", "buyer", "checkout_id", "address_code")),
+    require(all(first[k] and first[k] == retry[k] for k in ("key", "seller", "buyer", "checkout_id", "address_code")),
             "Проверьте запросы первой пары")
+    require(first["gateway_status"] == "201" and
+            0 < int(retry["after_commit_s"]) < data["idempotency_key_ttl_seconds"],
+            "В этом опыте заказ принят и ключ ещё действует при повторе.")
+    require(all(row["client_received"] in ("yes", "no") for row in (first, retry)),
+            "В client_received для first и retry укажите yes или no.")
     require(first["address_code"] != rows["changed_address"]["address_code"], "Нет пробы с новым адресом")
     require(int(rows["at_expiry"]["after_commit_s"]) == data["idempotency_key_ttl_seconds"],
             "Нет пробы на границе срока")
+    return data, (first, retry)
+
+
+def read_jobs(first):
+    snapshots = {"before": set(), "A": set(), "B": set()}
+    seen = set()
+    for row in read("jobs.csv"):
+        name, job = row["snapshot"], row["job_id"].strip()
+        require(name in snapshots and job, "Проверьте snapshot и job_id в jobs.csv.")
+        seen.add(name)
+        if all(row[k] == first[k] for k in ("seller", "buyer", "checkout_id")):
+            require(job not in snapshots[name], f"В снимке {name} дважды записано задание {job}.")
+            snapshots[name].add(job)
+    require(seen == snapshots.keys(), "В jobs.csv нужны снимки before, A и B.")
+    require(len(snapshots["before"]) == 1, "До повтора в jobs.csv должно быть одно исходное задание.")
+    return snapshots
+
+
+def compare(name, pair, result, jobs, limit_ms):
+    accepted = sum(row["gateway_status"] == "201" for row in pair)
+    received = sum(row["client_received"] == "yes" for row in pair)
+    print(f"requests.csv, first и retry. Шлюз вернул 201 в {accepted} из {len(pair)} случаев. "
+          f"Доля ответов 201 за {limit_ms} мс или быстрее по порогу из inputs.json "
+          f"составила {result['fast_events']} из {len(pair)}.")
+    print(f"По отметкам client_received покупатель получил {received} из {len(pair)} ответов.")
+    print(f"Прогноз по договорённостям Orders. Заказов {result['orders']}, исходных заданий {result['jobs']}.")
+    for snapshot in ("before", name):
+        ids = jobs[snapshot]
+        print(f"jobs.csv, снимок {snapshot}, оформление {pair[0]['checkout_id']}. "
+              f"Исходных заданий {len(ids)} ({', '.join(sorted(ids)) or 'нет'}).", flush=True)
+    if len(jobs[name]) != result["jobs"] or jobs[name] != jobs["before"]:
+        raise SystemExit("Нарушение. При повторе изменился набор исходных заданий.")
+    print("Снимок согласуется с прогнозом. Сохранилось исходное задание.")
+
+
+def model(case=None):
+    data, pair = case or read_case()
     base, slo = data["baseline"], data["slo"]
     orders = base["daily_active_users"] * base["orders_per_user_day"]
     peak = orders * base["busy_fraction"] / (base["busy_hours"] * 3600)
     window = orders * slo["window_days"]
     fast = sum(int(r["gateway_status"]) == 201 and int(r["gateway_ms"]) <= slo["post_fast_limit_ms"]
-               for r in (first, retry))
+               for r in pair)
     return dict(
         total_kopecks=sum(r["quantity"] * r["price_kopecks"] for r in data["lines"]),
         orders_per_day=orders, daily_rps=orders / 86400, peak_rps=peak,
@@ -160,8 +210,8 @@ def model():
         acceptance_budget=math.floor(window * (1 - slo["post_success"]) + 1e-8),
         speed_budget=math.floor(window * (1 - slo["post_fast_success"]) + 1e-8),
         downtime_seconds=slo["window_days"] * 86400 * (1 - data["time_availability"]),
-        two_attempts=dict(orders=len({r["checkout_id"] for r in (first, retry)}),
-                          jobs=len({r["key"] for r in (first, retry)}), fast_events=fast),
+        # По договорённостям повтор читает результат первой транзакции.
+        two_attempts=dict(orders=1, jobs=1, fast_events=fast),
         changed_address=str, at_expiry=str,
     )
 

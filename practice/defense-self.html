@@ -104,6 +104,7 @@ aside p.note {font-size:.82rem}
 <label class="field">Хеш первой версии<input type="text" id="first" autocomplete="off" spellcheck="false" aria-describedby="hashHelp" placeholder="Коммит с прогнозом"></label>
 <label class="field">Хеш второй версии<input type="text" id="second" autocomplete="off" spellcheck="false" aria-describedby="hashHelp" placeholder="Коммит с результатом"></label>
 </div>
+<label class="field">Какая запись подтверждает прогноз или опровергает его? Можно пропустить<textarea id="observation" autocomplete="off" rows="2" placeholder="Входные данные, ответ, строки до и после повтора, ссылка на проверку"></textarea></label>
 <label class="field">Какое условие вы изменили?<textarea id="change" autocomplete="off" rows="2" placeholder="Укажите сценарий, прежнее условие и новое значение"></textarea></label>
 </section>
 <section class="panel" id="grades">
@@ -151,7 +152,7 @@ const criteria = [
   ["Отказы и путь пользователя",15,"Для каждого сбоя проследите последнее устойчивое состояние, ответ пользователю и путь к подтверждённому результату.","Сценарий отказа и ветвь на диаграмме"],
   ["Безопасность",10,"Покажите запрещённую операцию. Сверьте ответ, отсутствие чужих данных и состояние объекта после запроса.","Отрицательный тест, ответ и снимок данных"],
   ["Эксплуатация",10,"Свяжите симптом, сигнал дежурному, действие и измеримый признак восстановления. Когда можно считать путь клиента восстановленным?","Журнал учения и значение показателя после восстановления"],
-  ["Защита при новом условии",10,"Сравните оба варианта на одном запросе или расчёте. Покажите правку схемы или контракта и объясните, какие гарантии сохранились.","Раздел docs/defense.md и ссылка на изменение"]
+  ["Защита при новом условии",10,"Сравните оба варианта на одном запросе или расчёте. Покажите правку схемы или контракта. Если решение сохраняется, укажите запас и границу пересмотра.","Раздел docs/defense.md и ссылка на изменение"]
 ]
 const risks = ["Двойное списание","Доступ к чужим данным","Потеря подтверждённой операции в пределах заявленной гарантии"]
 const outcomes = {safe:"Проверено, сбой не возник",bad:"Сбой воспроизводится",na:"Вне задачи"}
@@ -202,6 +203,7 @@ function reportText(data,view,md=true) {
     "Баллы "+numberRu(view.sum)+" из 100. Ориентир 70. Оценено "+view.count+" из 7.",
     ...view.rows.map(row=>"- "+row[1]),"",title("Две версии и новое условие"),"",
     "- Первая версия. "+entry(data.first),"- Вторая версия. "+entry(data.second),
+    ...(data.observation?.trim() ? ["- Проверка прогноза. "+entry(data.observation)] : []),
     "- Изменённое условие. "+entry(data.change),"",title("Оценки и обоснования"),""]
   criteria.forEach(([name,max],i)=>{
     const score = view.values[i]
@@ -263,7 +265,7 @@ function getState(){
     scores:criteria.map((_,i)=>{const s=choice("grade"+i);return s===null ? null : Number(s)}),
     proofs:criteria.map((_,i)=>byId("proof"+i).value),
     results:risks.map((_,i)=>choice("risk"+i)),
-    record:byId("record").value
+    observation:byId("observation").value,record:byId("record").value
   }
 }
 function refresh(){

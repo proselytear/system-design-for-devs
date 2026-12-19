@@ -17,6 +17,9 @@ nav button{display:flex;align-items:center;text-align:left;gap:10px;padding:9px 
 nav b{font-size:13px;font-variant-numeric:tabular-nums;color:#586f85}
 nav button[aria-current=true],button[type=submit]{background:#153e81;color:white}
 nav button[aria-current=true] b{color:#b9dafc}button[type=submit]:hover{background:#0d2f66}nav span{margin-left:auto;color:#007562}nav [aria-current=true] span{color:#78ebce}
+#modes{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}
+#modes button{font-size:15px;padding:8px 12px}
+#modes [aria-pressed=true]{background:#e5edf9;border-color:#153e81;color:#153e81}
 article{min-width:0;background:white;box-shadow:0 6px 24px #102e5410;border:1px solid #dfe7ef;border-radius:18px;padding:clamp(20px,4vw,36px)}article p{margin:12px 0 20px}
 label{display:block;font-weight:600}input{width:100%;margin-top:5px;font-weight:500;max-width:270px;font-variant-numeric:tabular-nums}
 .field{padding:14px 0;border-top:1px solid #e6ecf2}.note{font-size:15px;margin-top:8px;color:#8a4403}.good{color:#07675b}
@@ -28,9 +31,14 @@ input[aria-invalid=true]{border:2px solid #c67420}input[aria-invalid=false]{bord
 </style></head>
 <body><main><header><div class="top"><small>СИСТЕМНЫЙ ДИЗАЙН ГЛАЗАМИ РАЗРАБОТЧИКА</small><a href="../index.html">К списку материалов</a></div>
 <h1>Проверка расчётов</h1>
-<p>Выберите опыт и впишите свои числа. После попытки можно открыть расчёт по шагам. Для каждого опыта достаточно данных на этой странице.</p></header>
+<p>Выберите опыт и впишите свои числа. После попытки откройте расчёт по шагам. В шести модулях можно разобрать второй случай. Ответы двух вариантов хранятся отдельно. Для каждого опыта достаточно данных на этой странице.</p></header>
 <noscript>Для проверки в браузере включите JavaScript. В каждой папке практикума есть и текстовый разбор self-check.md.</noscript>
-<div class="layout"><nav aria-label="Практикумы"></nav><article aria-live="off"><small id="module"></small><h2 id="title" tabindex="-1"></h2>
+<div class="layout"><nav aria-label="Практикумы"></nav><article aria-live="off"><small id="module"></small>
+<div id="modes" role="group" aria-label="Вариант опыта" hidden>
+<button type="button" id="basic">Основной расчёт</button>
+<button type="button" id="extra">Проверить другой случай</button>
+</div>
+<h2 id="title" tabindex="-1"></h2>
 <p id="case"></p><form novalidate><div id="fields"></div><div class="actions"><button type="submit">Проверить</button><button type="button" id="clear">Очистить этот опыт</button></div></form>
 <p id="state" role="status"></p><details hidden><summary>Посмотреть расчёт</summary><p id="method"></p></details>
 <p>Для полного задания возьмите новые данные из файла <a id="task" target="_blank" rel="noopener"></a>. <a id="guide" target="_blank" rel="noopener">Порядок работы</a></p></article></div>
@@ -74,6 +82,49 @@ const labs=[
 [["Сколько броней примут в A, если сначала рассмотреть все короткие заявки",4,"Нарисуйте границы получасовых встреч."],["Сколько броней примут в A, если начать заново с двухчасовой заявки",1,"Сравните каждую короткую встречу с интервалом первой брони."],["Сколько броней примут в B при любом из этих порядков",2,"Уточните, в пределах какой компании уникален номер комнаты."]],
 "Четыре короткие встречи занимают разные интервалы и не оставляют места для общей. Если первой зафиксировать двухчасовую встречу, каждая короткая пересечётся с ней. В B обе встречи состоятся при любом порядке в A. Для своей защиты сохраните порядок фиксации и полученные записи."]
 ]
+const variants = {
+ 1: ["Сколько заданий создал Orders?",
+ "Для оформления c71 покупатель дважды отправил одинаковый POST с ключом k71. Шлюз отправил 201 за 180 мс и 201 за 90 мс. До покупателя дошёл только второй ответ. По договорённости одно оформление порождает одно исходное задание на оплату. Сравните два независимых снимка после повтора. В A есть job-1. В B есть job-1 и job-2. Все записи относятся к c71, у каждого задания свой номер.",
+ [["Сколько ответов 201 отправил шлюз",2,"Разделите отправку и получение ответа."],
+  ["Сколько исходных заданий ожидаете по договорённости",1,"Сколько разных оформлений у покупателя?"],
+  ["Сколько лишних заданий видно в снимке B",1,"Вычтите ожидаемое число из числа разных заданий в B."]],
+ "У шлюза два ответа, у покупателя один. Снимок A согласуется с прогнозом. В B видны два разных задания для c71. Второе нарушает договорённость. Если смотреть только на коды 201, различить эти случаи нельзя."],
+ 2: ["Что произойдёт при возврате первого работника?",
+ "Задание сохранено. В 10:00:00 работник А получил его на минуту с номером захвата 7 и остановился до вызова банка. В 10:01:00 работник Б получил то же задание с номером 8 до 10:03. В 10:02:00 оба готовы передать команду. Диспетчер в одной транзакции сверяет владельца, номер и срок захвата и только при совпадении регистрирует отправку. Сравните с ошибочным диспетчером, который принимает каждую команду без проверок. В этом опыте каждый работник подаёт ровно одну команду.",
+ [["Какой номер захвата действует в 10:02:00",8,"Проверьте, кому передали задание в 10:01:00."],
+  ["Сколько команд зарегистрирует диспетчер с проверкой",1,"Имеет ли А право действовать с прежним номером?"],
+  ["Сколько команд зарегистрирует ошибочный диспетчер",2,"Учитывайте и вернувшегося работника."]],
+ "После передачи действителен номер 8. Команда с номером 7 отклонена. Если принять обе команды, в журнале окажутся две команды на отправку по одному заданию. Число списаний по этому журналу неизвестно. Для повторной отправки в банк отдельно проверьте идентификатор операции."],
+ 8: ["Новый номер у прежнего резерва",
+ "Свободна одна упаковка. Для заказа 100 разрешён один резерв R-100. Таблицы пусты. Последовательно приходят e-1, e-1 и e-3. Все три доставки требуют одну упаковку по R-100. В Inbox сохраняют каждый новый номер события. При первом решении по заказу меняют остаток и записывают результат в Outbox. До оплаты и отмены дело пока не дошло.",
+ [["Разных событий в Inbox после третьей доставки",2,"Сравните номера сообщений, включая последний."],
+  ["Решений по заказу 100",1,"Сколько операций разрешено для заказа 100?"],
+  ["Записей в Outbox",1,"Новое сообщение может относиться к уже принятому решению."],
+  ["Свободных упаковок",0,"Сколько упаковок закреплено за R-100?"]],
+ "Первая доставка создаёт резерв и запись в Outbox. Вторую узнаём по e-1. Третья добавляет e-3 в Inbox, но решение по заказу уже есть. Второе сообщение о результате было бы ошибкой, даже если свободный остаток остался нулевым."],
+ 9: ["Что вернёт v1 после отката?",
+ "Сервис v2 принял оформление c73 с ключом k73 и сохранил ответ 201 с адресом /orders/73. Ответ потерян. После возврата v1 данные доступны. Через минуту клиент дважды отправляет то же тело. Сначала с k73, затем с новым ключом new-key. По контракту повтор по исходному ключу получает сохранённый ответ. Новый ключ для занятого оформления даёт конфликт 409 со ссылкой на существующий заказ.",
+ [["Код ответа v1 на запрос с k73",201,"Проверьте, осталась ли запись об исходном запросе."],
+  ["Новых заказов при повторе с k73",0,"Сравните номер заказа с сохранённым в ответе v2."],
+  ["Новых записей OrderCreated при повторе с k73",0,"Должно ли чтение ответа запускать обработку ещё раз?"],
+  ["Код ответа v1 с новым ключом",409,"Что произошло с c73 при смене ключа?"],
+  ["Новых заказов при запросе с new-key",0,"Сравните номера заказов в обоих адресах."],
+  ["Новых записей OrderCreated при запросе с new-key",0,"Для какого нового заказа понадобилось бы событие?"]],
+ "У v1 получаются 201 и 409. В обоих ответах Location указывает на /orders/73. Сравните таблицы после каждого POST. Второе событие OrderCreated для заказа 73 выдаст ошибку даже при правильных кодах ответа."],
+ 10: ["Два магазина одного покупателя",
+ "У c7 есть права в A и B. Заказ A/42 стоит 15 500 копеек, B/42 стоит 4 900. Кэш пуст. Сначала c7 открывает B/42 в магазине B. Затем переключает активный магазин на A и повторяет запрос в кабинет B. Наконец, из A отправляет POST на создание покупки в B. Кабинет в запросе должен совпадать с активным магазином. При отказе система не выдаёт данные заказа и не сохраняет покупку.",
+ [["Сумма при первом чтении, копеек",4900,"В каком магазине выполнено первое чтение?"],
+  ["Сколько карточек вернётся при втором чтении",0,"Достаточно ли присутствия карточки в кэше?"],
+  ["Сколько отказов получит c7 за три запроса",2,"Проверьте совпадение магазина и кабинета и для чтения, и для записи."],
+  ["Сколько новых записей суммарно появится в заказах, ключах и Outbox",0,"Что изменил бы запрещённый POST, если бы отказ пришёл после записи?"]],
+ "Первый ответ содержит 4 900. Затем c7 получает два отказа без данных. Если проверять лишь членство в B, покупатель получит карточку из другого кабинета. Если отказать после записи, лишняя строка останется хотя бы в одной таблице. Повторите опыт с пустым кэшем и поменяйте A и B местами."],
+ 12: ["Когда сработает правило антифрода?",
+ "За десять минут нужно обнаружить третье различное неуспешное действие одного пользователя. По времени приёма в UTC пришли e91 для a21 в 12:00:11, e92 для a22 в 12:04:22, e94 для a22 в 12:06:00 и e93 для a23 в 12:09:59. Все действия попадают в одно окно. Обработчик проверяет порог сразу после каждого сообщения.",
+ [["Разных событий сразу после e94",3,"Запишите номера с буквой e до e94 включительно."],
+  ["Разных действий сразу после e94",2,"Проверьте номера с буквой a у e92 и e94."],
+  ["На сколько секунд раньше сработает ошибочное правило, если считать события",239,"Сравните время приёма третьего события со временем приёма третьего действия."]],
+ "Из-за повторного сообщения о действии a22 счётчик событий достигнет трёх в 12:06:00. Третье действие a23 станет известно в 12:09:59. Разница составляет 3 минуты 59 секунд. По одному лишь итогу дня можно пропустить ранний сигнал. Для защиты сохраните время первого срабатывания в каждом варианте."]
+}
 function valueOfAnswer(raw){
  const s=raw.trim().replace(/[\u00a0\u202f]/g," ")
  if(!/^(?:\d+|\d{1,3}(?: \d{3})+)(?:[.,]\d+)?$/.test(s))return null
@@ -88,20 +139,32 @@ function grade(raw,expected){
 }
 const by=id=>document.getElementById(id)
 const node=(tag,parent,text="")=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
-const cache=labs.map(lab=>({raw:lab[3].map(()=>""),checked:false}))
+const choices=labs.map((lab,i)=>{
+ const items=[lab]
+ if(variants[i+1])items.push([lab[0],...variants[i+1]])
+ return items.map(test=>({test,raw:test[3].map(()=>""),checked:false}))
+})
+const selected=labs.map(()=>0)
+const current=i=>choices[i][selected[i]]
+const passed=item=>item.checked&&item.test[3].every((q,k)=>grade(item.raw[k],q[1])==="ok")
 const nav=document.querySelector("nav"),detail=document.querySelector("details")
 let idx=0
 function menu(){
  labs.forEach((lab,i)=>{
-  const button=nav.children[i],item=cache[i]
+  const button=nav.children[i]
   button.setAttribute("aria-current",String(i===idx))
-  const done=item.checked&&lab[3].every((q,k)=>grade(item.raw[k],q[1])==="ok")
-  button.lastChild.textContent=done?"✓":""
-  button.setAttribute("aria-label","М"+(i+1)+". "+lab[0]+(done?". Расчёт совпал":""))
+  const marks=choices[i].map(passed)
+  button.lastChild.textContent=marks.filter(Boolean).map(()=>"✓").join("")
+  const info=(marks[0]?". Основной расчёт совпал":"")+(marks[1]?". Второй расчёт совпал":"")
+  button.setAttribute("aria-label","М"+(i+1)+". "+lab[0]+info)
+  if(i===idx){
+   by("basic").textContent="Основной расчёт"+(marks[0]?" ✓":"")
+   by("extra").textContent="Проверить другой случай"+(marks[1]?" ✓":"")
+  }
  })
 }
 function feedback(){
- const item=cache[idx],questions=labs[idx][3]
+ const item=current(idx),questions=item.test[3]
  let hits=0,all=true
  questions.forEach((q,i)=>{
   const input=by("f"+i),line=by("n"+i)
@@ -118,13 +181,16 @@ function feedback(){
  })
  detail.hidden=!item.checked||!all
  if(detail.hidden)detail.open=false
- by("method").textContent=detail.hidden?"":labs[idx][4]
+ by("method").textContent=detail.hidden?"":item.test[4]
  by("state").textContent=item.checked?("Совпало "+hits+" из "+questions.length+". "+(!all?"Чтобы открыть расчёт, заполните все поля числами.":hits===questions.length?"Теперь объясните результат и проверьте его на другом входе.":"Сверьте подсказки у полей или откройте расчёт.")):"Вводите числа без единиц. Дробную часть можно отделить запятой или точкой."
  menu()
 }
 function render(i,focus){
  idx=i
- const [name,title,story,questions]=labs[i],item=cache[i]
+ const item=current(i),[name,title,story,questions]=item.test
+ by("modes").hidden=choices[i].length===1
+ by("basic").setAttribute("aria-pressed",String(selected[i]===0))
+ by("extra").setAttribute("aria-pressed",String(selected[i]===1))
  const folder=String(i+1).padStart(2,"0")
  by("task").textContent="practice/"+folder+"/task.md"
  by("task").href=folder+"/task.md"
@@ -158,8 +224,20 @@ labs.forEach(([name],i)=>{
   else location.hash=labHash(i)
  }
 })
-by("clear").onclick=()=>{cache[idx].raw.fill("");cache[idx].checked=false;render(idx,false);by("f0").focus()}
-document.querySelector("form").onsubmit=e=>{e.preventDefault();cache[idx].checked=true;feedback()}
+function choose(variant){
+ selected[idx]=variant
+ render(idx,true)
+}
+by("basic").onclick=()=>choose(0)
+by("extra").onclick=()=>choose(1)
+by("clear").onclick=()=>{
+ const item=current(idx)
+ item.raw.fill("")
+ item.checked=false
+ render(idx,false)
+ by("f0").focus()
+}
+document.querySelector("form").onsubmit=e=>{e.preventDefault();current(idx).checked=true;feedback()}
 window.addEventListener("hashchange",()=>fromHash(true))
 fromHash(Boolean(location.hash))
 </script></body></html>

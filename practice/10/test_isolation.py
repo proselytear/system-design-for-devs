@@ -4,10 +4,41 @@ from lab import SA, SB, CA, CB, OTHER, BODY, KEY
 from orders import Orders
 
 
+# В обоих контекстах c7 состоит в выбранном магазине, но активен другой.
+MISMATCHES = ((CA, "B"), (CB, "A"))
+
+
 class Isolation(unittest.TestCase):
     def setUp(self):
         self.s = Orders()
         self.addCleanup(self.s.close)
+
+    def _check_mismatched_get(self, warm):
+        for actor, shop in MISMATCHES:
+            self.s.cache.clear()
+            if warm:
+                # Прогреваем обе карточки от имени того же покупателя.
+                for owner, total in ((CA, 15500), (CB, 4900)):
+                    expected = (200, (owner.tenant, 42, total))
+                    self.assertEqual(self.s.get(owner, owner.tenant, 42), expected)
+                    reads = self.s.reads
+                    self.assertEqual(self.s.get(owner, owner.tenant, 42), expected)
+                    self.assertEqual(self.s.reads, reads, f"Проверьте кэш {owner.tenant}/42 для c7")
+            state = "прогретый" if warm else "пустой"
+            case = f"GET /orders/42, c7, активен {actor.tenant}, кабинет {shop}, кэш {state}"
+            status, data = self.s.get(actor, shop, 42)
+            self.assertIn(status, (403, 404), case)
+            self.assertIsNone(data, case)
+
+    def _check_mismatched_post(self, now):
+        for actor, shop in MISMATCHES:
+            case = f"POST /orders, c7, активен {actor.tenant}, кабинет {shop}, t={now}"
+            before = {name: self.s.snapshot(name) for name in "AB"}
+            status, location = self.s.post(actor, shop, KEY, BODY, now)
+            self.assertIn(status, (403, 404), case)
+            self.assertIsNone(location, case)
+            for name in "AB":
+                self.assertEqual(self.s.snapshot(name), before[name], f"{case}, записи {name}")
 
     def test_access(self):
         before = {shop: self.s.snapshot(shop) for shop in "AB"}
@@ -20,6 +51,7 @@ class Isolation(unittest.TestCase):
             status, data = self.s.get(actor, shop, 42)
             self.assertIn(status, expected)
             self.assertIsNone(data)
+        self._check_mismatched_get(warm=False)
         self.assertEqual(before, {shop: self.s.snapshot(shop) for shop in "AB"})
 
     def test_cache(self):
@@ -36,9 +68,11 @@ class Isolation(unittest.TestCase):
             status, data = self.s.get(OTHER, "A", 42)
             self.assertEqual(status, 404)
             self.assertIsNone(data)
+        self._check_mismatched_get(warm=True)
         self.assertEqual(before, {shop: self.s.snapshot(shop) for shop in "AB"})
 
     def test_checkout(self):
+        self._check_mismatched_post(now=0)
         results = {}
         for actor, shop, neighbor, total in ((CA, "A", "B", 15500), (CB, "B", "A", 4900)):
             other = self.s.snapshot(neighbor)
@@ -53,6 +87,7 @@ class Isolation(unittest.TestCase):
             self.assertEqual(len(rows["requests"]), 1)
             self.assertEqual(self.s.snapshot(neighbor), other)
         stable = {shop: self.s.snapshot(shop) for shop in "AB"}
+        self._check_mismatched_post(now=30)
         for actor, shop in ((CA, "A"), (CB, "B")):
             self.assertEqual(self.s.post(actor, shop, KEY, BODY, 60), results[shop])
         changed = (BODY[0], BODY[1], 2, BODY[3])

@@ -1,0 +1,5 @@
+snapshot,seller,buyer,checkout_id,job_id
+before,A,b7,c71,job-1
+A,A,b7,c71,job-1
+B,A,b7,c71,job-1
+B,A,b7,c71,job-2

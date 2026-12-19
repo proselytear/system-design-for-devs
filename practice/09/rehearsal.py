@@ -98,6 +98,24 @@ def order_71(db):
     return db.execute("SELECT total,state,currency FROM orders WHERE id=71").fetchone()
 
 
+def counts(db):
+    return db.execute("SELECT (SELECT count(*) FROM orders), (SELECT count(*) FROM outbox)").fetchone()
+
+
+def retry_after_rollback(db, key, body):
+    orders_before, events_before = counts(db)
+    status, location = post(db, "v1", key, body)
+    orders_after, events_after = counts(db)
+    new_orders = orders_after - orders_before
+    new_events = events_after - events_before
+    print("v1", body[0], key, "| HTTP", status, "| Location", location,
+          "| прирост orders", new_orders, "| прирост Outbox", new_events)
+    check((new_orders, new_events) == (0, 0), f"Повтор с ключом {key} изменил число заказов или событий")
+    check(db.execute("SELECT state FROM orders WHERE id=73").fetchone() == ("PAYMENT_PENDING",),
+          f"Повтор с ключом {key} изменил статус заказа 73")
+    return status, location
+
+
 def run(db, update_status=False):
     setup(db, update_status)
     expand(db)
@@ -134,17 +152,17 @@ def run(db, update_status=False):
     check(migrate_one(db), "Повтор не выполнился")
     check(order_71(db) == (before[0], before[1], "RUB"), "Повторный перенос изменил заказ 71")
     body = ("c73", 2, 1, "p3")
-    result = post(db, "v2", "k73", body)
-    check(result == (201, "/orders/73"), "Ошибка приёма v2")
+    original = post(db, "v2", "k73", body)
+    check(original == (201, "/orders/73"), "Ошибка приёма v2")
     with db:
         db.execute("UPDATE orders SET state='RESERVED' WHERE id=73 AND state='PENDING'")
     with db:
         db.execute("UPDATE orders SET state='PAYMENT_PENDING' WHERE id=73 AND state='RESERVED'")
-    check(post(db, "v1", "k73", body) == result, "Повтор после отката")
-    check(post(db, "v1", "new-key", body) == (409, "/orders/73"),
+    same_key = retry_after_rollback(db, "k73", body)
+    check(same_key == original, "Повтор с ключом k73 должен вернуть исходный ответ v2")
+    new_key = retry_after_rollback(db, "new-key", body)
+    check(new_key == (409, "/orders/73"),
           "При смене ключа оформление c73 должно по-прежнему указывать на заказ 73")
-    check(db.execute("SELECT state FROM orders WHERE id=73").fetchone() == ("PAYMENT_PENDING",),
-          "Повтор после отката изменил статус заказа 73")
     describe(db, "После возврата v1")
     expected = [(70, 15500, "RUB"), (71, 35900, "RUB"), (72, 4900, "RUB"), (73, 35900, "RUB")]
     check(read(db, "v1") == read(db, "v2") == expected, "Суммы после отката")
@@ -153,7 +171,7 @@ def run(db, update_status=False):
     events = list(db.execute("SELECT * FROM outbox ORDER BY id"))
     check(events == [(72, "OrderCreated"), (73, "OrderCreated")], "Проверьте Outbox")
     check(db.execute("SELECT count(*) FROM requests").fetchone() == (2,), "Проверьте ключи")
-    print("Ответ v1 при повторе", result, "Исходные задания", events)
+    print("События в Outbox", events)
     print("Проверены 4 заказа и 2 записи Outbox")
 
 
