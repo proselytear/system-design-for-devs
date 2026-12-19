@@ -23,26 +23,26 @@ UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
 UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
 UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
 hide stereotype
-skinparam LegendFontSize 17
+skinparam LegendFontSize 18
 skinparam nodesep 18
 skinparam ranksep 23
-skinparam ArrowFontSize 16
+skinparam ArrowFontSize 18
 
 Person(user, "Покупатель")
-Container(web, "Веб-клиент", "React")
-Container(app, "Модульный монолит", "Spring Boot", "Orders, Users, Payments\nи Notifications")
-ContainerDb(db, "PostgreSQL", "SQL", "Своя схема у каждого модуля")
-System_Ext(bank, "Платёжный провайдер")
-System_Ext(mail, "Сервис уведомлений")
-Rel_D(user, web, "Оформляет заказ", "HTTPS")
-Rel_D(web, app, "POST /orders", "HTTPS")
-Rel_D(app, db, "Хранит заказ и задание", "JDBC")
-Rel_R(app, bank, "Платёж", "HTTPS")
+Container(web, "Веб-клиент", "", "React")
+Container(app, "Spring Boot", "", "Orders, Users\nPayments\nNotifications")
+ContainerDb(db, "PostgreSQL", "", "У модулей\nсвои схемы")
+System_Ext(bank, "Банк")
+System_Ext(mail, "Почта")
+Rel_D(user, web, "Оформляет заказ")
+Rel_D(web, app, "POST /orders")
+Rel_D(app, db, "Заказ и задание")
+Rel_R(app, bank, "Оплата")
 Lay_R(db, mail)
-Rel_D(app, mail, "Уведомление", "HTTPS")
+Rel_D(app, mail, "Письмо")
 legend bottom
- **Сборка в CI**
- ArchUnit проверяет зависимости модулей.
- Для вызова Payments доступен пакет payments.api.
+ **Один выпуск**
+ Четыре модуля обновляются вместе.
+ Банк и почта работают отдельно.
 endlegend
 @enduml

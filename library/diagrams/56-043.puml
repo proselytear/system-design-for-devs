@@ -2,18 +2,17 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 18
+skinparam defaultFontSize 19
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
@@ -22,36 +21,34 @@ skinparam sequence {
  ParticipantBackgroundColor #DDF3EF
  ParticipantBorderColor #19786E
  ParticipantFontStyle bold
- ParticipantFontSize 17
+ ParticipantFontSize 18
  ParticipantBorderThickness 1.5
  DividerBackgroundColor #EAF1FC
  DividerFontColor #1B4972
- DividerFontSize 17
+ DividerFontSize 18
  DividerBorderColor #6381A6
  GroupBorderColor #65869C
  GroupHeaderFontColor #10384A
  GroupBodyBackgroundColor #F5FAFC
  MessageAlign center
 }
-skinparam ParticipantPadding 7
-skinparam BoxPadding 6
-skinparam maxMessageSize 168
-
-participant "Сервис A" as A
-database PostgreSQL as DB
+skinparam BoxPadding 2
+skinparam ParticipantPadding 0
+skinparam padding 2
+participant A
+database БД as DB
 participant Debezium as D
 queue Kafka as K
-participant "Сервис B" as B
-== Запись у A ==
-A -> DB : UPDATE
-A -> DB : COMMIT
-DB --> A : Успех
-note over A,DB: A может ответить
-== Перенос изменения ==
-DB -> D : Из WAL
-D -> K : Ключ\nи версия
+participant B
+== Запись цены в PostgreSQL ==
+A -> DB : Цена
+DB --> A : OK
+note over A,D: Каталог A сохранил\nцену при COMMIT
+== Чтение изменений ==
+DB -> D : WAL
+D -> K : Ключ,\nцена,\nверсия
 B -> K : poll
-K --> B : Данные
-note over K,B: B сохраняет новую\nверсию в своей БД
-B -> K : Фиксирует\nпозицию
+K --> B : Цена
+note over D,B: Поиск B обновил\nиндекс. Новая цена\nвидна в выдаче
+B -> K : Commit\noffset
 @enduml

@@ -2,18 +2,18 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 18
+skinparam defaultFontSize 19
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
+skinparam padding 4
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
 skinparam nodesep 25
@@ -28,14 +28,13 @@ skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
 skinparam defaultTextAlignment center
 skinparam BorderThickness 1.6
-
 rectangle "**Клиент**" as C
-component "**mongos**\nКарта диапазонов" as M
-database "**Серверы конфигурации**\nReplica Set" as F
-database "**Шард A**\nReplica Set" as A
-database "**Шард B**\nReplica Set" as B #EBEFF4
-C --> M : запрос
-M -right-> F : обновление\nкарты
-M --> A : ключ из диапазона A
-M ..> B : возможен поиск\nбез ключа
+component "**mongos**\nДиапазоны ключей" as M
+database "**Серверы**\n**конфигурации**" as F
+database "**Шард A**\nID от 1 до 99" as A
+database "**Шард B**\nID от 100" as B #EBEFF4
+C --> M : **Ключ шарда**\nID продавца
+F --> M : Обновление\nкарты
+M --> A : Ключ 17
+M ..> B : Без ключа\nвозможен поиск\nи в A, и в B
 @enduml

@@ -6,14 +6,14 @@ skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
+skinparam padding 0
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
@@ -22,38 +22,38 @@ skinparam sequence {
  ParticipantBackgroundColor #DDF3EF
  ParticipantBorderColor #19786E
  ParticipantFontStyle bold
- ParticipantFontSize 17
+ ParticipantFontSize 18
  ParticipantBorderThickness 1.5
  DividerBackgroundColor #EAF1FC
  DividerFontColor #1B4972
- DividerFontSize 17
+ DividerFontSize 18
  DividerBorderColor #6381A6
  GroupBorderColor #65869C
  GroupHeaderFontColor #10384A
  GroupBodyBackgroundColor #F5FAFC
  MessageAlign center
 }
-skinparam ParticipantPadding 7
-skinparam BoxPadding 6
+skinparam ParticipantPadding 0
+skinparam BoxPadding 3
 participant Клиент as C
-participant "Wallet API" as W
+participant Wallet as W
 participant Ledger as L
 participant Провайдер as P
-== Пополнение ==
-C -> W : POST /topups
-note over C,W: Idempotency-Key связан\nс операцией T1
-W -> P : POST /charges с\nключом T1
+== Пополнение T1 ==
+C -> W : POST\n/topups
+note over C,W: Ключ связан с T1
+W -> P : POST /charges\nКлюч T1
 P -x W : Ответ потерян
-W --> C : 202 Accepted\nPENDING
+W --> C : 202\nPENDING
 == Сверка через 30 секунд ==
-W -> P : GET\n/charges?reference=T1
+W -> P : GET /charges\n?reference=T1
 P --> W : SUCCEEDED
-W -> L : Провести T1
-note over W,L: Списание со счёта расчётов\nи зачисление пользователю
+W -> L : Провести\nT1
+note over W,L: Со счёта расчётов\nна счёт клиента
 L --> W : POSTED
-note over W,L #D8F4EA: Операция T1 проведена
-== Запоздалое уведомление ==
+note over W,L #D8F4EA: **Зачисление T1**
+== Позднее уведомление ==
 P -> W : webhook SUCCEEDED
-note over W,P: Подпись верна. T1 уже проведена.
+note over W,P: Подпись верна. Для T1\nуже есть проводка.
 W --> P : 200 OK
 @enduml

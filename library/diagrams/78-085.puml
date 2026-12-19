@@ -2,21 +2,20 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 18
+skinparam defaultFontSize 19
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
+skinparam padding 4
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 skinparam componentStyle rectangle
-skinparam nodesep 25
 skinparam ranksep 28
 skinparam componentBackgroundColor #DFF4F1
 skinparam componentBorderColor #19786E
@@ -28,23 +27,30 @@ skinparam queueBackgroundColor #FFF2DA
 skinparam queueBorderColor #B77327
 skinparam defaultTextAlignment center
 skinparam BorderThickness 1.6
-
-rectangle "**Глобальный балансировщик**" as glb
-component "**Регион 1**\nПолная мощность" as r1
-component "**Регион 2**\nДо переключения\n20% мощности" as r2
-database "**PostgreSQL**\nОсновной узел\nи синхронная копия" as db
-database "**PostgreSQL**\nАсинхронная\nреплика" as rep
-queue "**Kafka**\nИсходные топики" as k1
-queue "**Kafka**\nЗеркало" as k2
-rectangle "**В отдельной учётной записи**\nБазовые копии и архив WAL\nЗащита от перезаписи" as archive #FFF1D6
-glb --> r1 : 100% трафика
-glb ..> r2 : после проверки
-r1 --> db
-r2 --> rep
-db -right-> rep : лаг свыше\n30 с: сигнал
-db --> archive
-db -[hidden]down-> k1
-rep -[hidden]down-> k2
-k1 -right-> k2 : копия
-k1 -[hidden]down-> archive
+skinparam nodesep 32
+skinparam LegendFontSize 18
+rectangle "**Балансировщик**" as G
+component "**Регион 1**\nМощность\n100%" as A
+component "**Регион 2**\nМощность\n20% до сбоя" as B
+database "**PostgreSQL**\nОсновной\nузел и его\nсинхронная\nкопия" as D
+database "**PostgreSQL**\nАсинхронная\nреплика" as S
+queue "**Kafka**\nТопики" as K
+queue "**Kafka**\nЗеркало" as M
+rectangle "**Копии и WAL**\nОтдельная учётная запись\nЗащита от перезаписи" as F #FFF1D6
+G --> A : До\nотказа
+G ..> B : После\nпроверки
+A --> D
+B --> S
+D -right-> S
+D -[hidden]down-> K
+S -[hidden]down-> M
+K -right-> M
+K -[hidden]down-> F
+D --> F
+legend bottom
+ Сигнал при лаге свыше 30 с.
+ **Маршрут уже готов?**
+ Проверьте покупку целиком.
+ Между пробами исход неизвестен.
+endlegend
 @enduml

@@ -2,18 +2,17 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 18
+skinparam defaultFontSize 19
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
@@ -22,37 +21,33 @@ skinparam sequence {
  ParticipantBackgroundColor #DDF3EF
  ParticipantBorderColor #19786E
  ParticipantFontStyle bold
- ParticipantFontSize 17
+ ParticipantFontSize 18
  ParticipantBorderThickness 1.5
  DividerBackgroundColor #EAF1FC
  DividerFontColor #1B4972
- DividerFontSize 17
+ DividerFontSize 18
  DividerBorderColor #6381A6
  GroupBorderColor #65869C
  GroupHeaderFontColor #10384A
  GroupBodyBackgroundColor #F5FAFC
  MessageAlign center
 }
-skinparam ParticipantPadding 7
-skinparam BoxPadding 6
-participant Клиент as C
+skinparam BoxPadding 2
+skinparam ParticipantPadding 0
+skinparam padding 2
 participant Резолвер as R
 participant Корень as Root
 participant ".com" as T
 participant "example.com" as D
-note over C,R: A для shop.example.com
-C -> R : Запрос
-== Если в кэше нет ответа и делегаций ==
+note over R,D: Клиент ищет A для shop.example.com
+== Кэш пуст ==
 R -> Root : Где .com?
-Root --> R : Серверы .com
+Root --> R : Серверы\n.com
 R -> T : Где example.com?
-T --> R : Серверы example.com
-R -> D : A для\nshop.example.com
-D --> R : 192.0.2.1\nTTL 300 с
-note over R,T: Резолвер сохраняет ответ
-R --> C : 192.0.2.1
-== Повтор до истечения TTL ==
-C -> R : Запрос
-R --> C : 192.0.2.1
-note over C,R: Остаток TTL уменьшается
+T --> R : Серверы\nexample.com
+R -> D : A для shop.example.com
+D --> R : 192.0.2.1, TTL 300 с
+note over R,T: Резолвер сохраняет запись\nи отвечает клиенту
+== Повтор запроса через 40 с ==
+note over R,D: Ответ из кэша резолвера\n192.0.2.1, TTL 260 с
 @enduml

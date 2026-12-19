@@ -23,23 +23,26 @@ UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
 UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
 UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
 hide stereotype
-skinparam LegendFontSize 17
+skinparam LegendFontSize 18
 skinparam nodesep 18
 skinparam ranksep 23
-skinparam ArrowFontSize 16
+skinparam ArrowFontSize 18
 
-Person(user, "Пользователь")
-Container(lb, "Балансировщик", "L7")
-Container(a, "Приложение 1", "Без состояния")
-Container(b, "Приложение 2", "Без состояния")
-ContainerDb(db, "Основной узел", "PostgreSQL")
-ContainerDb(rep, "Реплика", "PostgreSQL")
-ContainerDb(cache, "Общий кэш", "Redis")
-Rel_D(user, lb, "Запрос", "HTTPS")
-Rel_D(lb, a, "Пример записи", "HTTP")
-Rel_D(lb, b, "Пример чтения", "HTTP")
-Rel_D(a, db, "Изменяет", "SQL")
-Rel_D(b, rep, "При промахе", "SQL")
-Rel_R(db, rep, "Репликация")
-Rel_D(b, cache, "Проверяет кэш")
+Person(u,"Клиент")
+Container(lb, "Балансировщик L7", "", "Узел А недоступен")
+Container(b, "Узел Б", "", "Приложение")
+ContainerDb(db, "Основной\nузел")
+ContainerDb(rep, "Реплика")
+ContainerDb(cache, "Redis")
+Rel_D(u,lb,"POST, затем GET")
+Rel_D(lb,b,"Оба запроса")
+Rel_D(b,db,"Запись")
+Rel_R(b,cache,"Кэш")
+Rel_D(b,rep,"При промахе")
+Rel_R(db,rep,"Данные")
+legend bottom
+ Узел Б пишет в основную БД.
+ При промахе в Redis читает реплику.
+ Успела ли она применить запись?
+endlegend
 @enduml

@@ -6,14 +6,14 @@ skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
+skinparam padding 2
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
@@ -22,30 +22,31 @@ skinparam sequence {
  ParticipantBackgroundColor #DDF3EF
  ParticipantBorderColor #19786E
  ParticipantFontStyle bold
- ParticipantFontSize 17
+ ParticipantFontSize 18
  ParticipantBorderThickness 1.5
  DividerBackgroundColor #EAF1FC
  DividerFontColor #1B4972
- DividerFontSize 17
+ DividerFontSize 18
  DividerBorderColor #6381A6
  GroupBorderColor #65869C
  GroupHeaderFontColor #10384A
  GroupBodyBackgroundColor #F5FAFC
  MessageAlign center
 }
-skinparam ParticipantPadding 7
-skinparam BoxPadding 6
-actor "Клиент 1" as U
-participant "Лидер A" as A
-participant "Узел B" as B
-participant "Узел C" as C
-actor "Клиент 2" as V
-== C отделён от A и B ==
+skinparam ParticipantPadding 2
+skinparam BoxPadding 3
+actor "Клиент\n1" as U
+participant "Лидер\nA" as A
+participant B
+participant C #FFF1D6
+actor "Клиент\n2" as V
+== Узел C отделён от A и B ==
 U -> A : 10:00:01\nОплачен
 A -> B : Запись
-B --> A : Записано
-A --x C : Связи нет
+B --> A : ACK
+A -[#AB5B18,dashed]x C : Связи нет
 A --> U : 10:00:02\nУспех
+== Чтение по тому же ключу ==
 V -> C : 10:00:03\nСтатус?
-note over C,V : На узле C заказ ещё\nожидает оплаты
+note over C,V: На C заказ\nждёт оплаты
 @enduml

@@ -6,14 +6,14 @@ skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
+skinparam padding 0
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
@@ -22,39 +22,38 @@ skinparam sequence {
  ParticipantBackgroundColor #DDF3EF
  ParticipantBorderColor #19786E
  ParticipantFontStyle bold
- ParticipantFontSize 17
+ ParticipantFontSize 18
  ParticipantBorderThickness 1.5
  DividerBackgroundColor #EAF1FC
  DividerFontColor #1B4972
- DividerFontSize 17
+ DividerFontSize 18
  DividerBorderColor #6381A6
  GroupBorderColor #65869C
  GroupHeaderFontColor #10384A
  GroupBodyBackgroundColor #F5FAFC
  MessageAlign center
 }
-skinparam ParticipantPadding 7
-skinparam BoxPadding 6
-skinparam maxMessageSize 168
-
+skinparam ParticipantPadding 0
+skinparam BoxPadding 3
 participant Браузер as U
-participant "Клиент\nshop-web" as C
-participant "Сервер\nавторизации" as S
-participant "Orders\nAPI" as A
-== 1. Получение кода ==
+participant Клиент as C
+participant "Сервер\nOAuth" as S
+participant API as A
+== 1. Вход в shop-web ==
 U -> C : Вход
-note over U,C: Клиент сохраняет state\nи code_verifier
-C --> U : Переход на\n/authorize
-U -> S : code_challenge, S256 и state
-note over U,S: Вход и согласие пользователя
+note over U,C: Клиент хранит state\nи code_verifier
+C --> U : Открыть\n/authorize
+U -> S : code_challenge,\nS256 и state
+note over U,S: Вход и согласие
 S --> U : Переход на redirect_uri
-U -> C : code и state
+U -> C : code, state
 note over U,C: Клиент сверяет state
-== 2. Обмен кода ==
+== 2. Обмен кода с PKCE ==
 C -> S : POST /token\ncode и\ncode_verifier
-note over C,S: Сервер вычисляет challenge\nи сравнивает с исходным
+note over C,S: Сервер вычисляет challenge\nпо code_verifier и сверяет\nего с исходным
 S --> C : access_token
-C -> A : GET /orders с токеном доступа
-note over S,A: Для JWT проверяются\nподпись, iss, aud, exp и scope
+== 3. Заказы пользователя ==
+C -> A : GET /orders\nс access_token
+note over C,A: JWT. Подпись, iss,\naud, exp и scope.\nЧьи заказы доступны\nв выбранном магазине?
 A --> C : 200 OK
 @enduml

@@ -6,14 +6,14 @@ skinparam defaultFontSize 18
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
+skinparam padding 2
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
@@ -22,33 +22,32 @@ skinparam sequence {
  ParticipantBackgroundColor #DDF3EF
  ParticipantBorderColor #19786E
  ParticipantFontStyle bold
- ParticipantFontSize 17
+ ParticipantFontSize 18
  ParticipantBorderThickness 1.5
  DividerBackgroundColor #EAF1FC
  DividerFontColor #1B4972
- DividerFontSize 17
+ DividerFontSize 18
  DividerBorderColor #6381A6
  GroupBorderColor #65869C
  GroupHeaderFontColor #10384A
  GroupBodyBackgroundColor #F5FAFC
  MessageAlign center
 }
-skinparam ParticipantPadding 7
-skinparam BoxPadding 6
-skinparam maxMessageSize 168
-
+skinparam ParticipantPadding 2
+skinparam BoxPadding 3
 participant Orders as O
 queue Kafka as K
-participant Inventory as I
-participant Notifications as N
-O -> K : OrderCreated
+participant Склад as I
+participant Письма as N
+== Событие OrderCreated ==
+O -> K : Запись
 K --> O : ACK
-== Группа inventory ==
+== Группа Inventory ==
 I -> K : poll
-K --> I : OrderCreated
-note over K,I: Резерв товара
-== Группа notification ==
+K --> I : Событие
+note over K,I: Резерв сохранён
+== Группа Notifications ==
 N -> K : poll
-K --> N : OrderCreated
-note over I,N: Для письма об успехе\nнужен OrderConfirmed
+K --> N : То же событие
+note over K,N: Шаблон готов. Для письма\nоб успехе ждём OrderConfirmed
 @enduml

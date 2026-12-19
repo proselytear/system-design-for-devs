@@ -23,31 +23,24 @@ UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
 UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
 UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
 hide stereotype
-skinparam LegendFontSize 17
+skinparam LegendFontSize 18
 skinparam nodesep 18
 skinparam ranksep 23
-skinparam ArrowFontSize 16
+skinparam ArrowFontSize 18
 
 Person(u, "Сотрудник")
-System_Ext(idp, "Провайдер", "OIDC")
+Container(app, "Сервис брони", "", "Java, 3 экземпляра")
+ContainerDb(db, "PostgreSQL", "", "Бронь и задача")
+Container(worker, "Обработчик задач")
+ContainerDb(ro, "Реплика")
 System_Ext(mail, "Почтовый сервис")
-Container(cdn, "CDN", "Статика SPA")
-Container(lb, "Балансировщик", "L7")
-Container(app, "Приложение", "Java, 3 экземпляра", "Брони и расписание")
-Container(worker, "Обработчик задач", "Java", "Приглашения и отчёты")
-ContainerDb(cache, "Redis", "Кэш расписаний")
-ContainerDb(db, "PostgreSQL", "Основной узел и реплика", "Брони и задачи")
-ContainerDb(ro, "БД для отчётов", "Асинхронная реплика")
-ContainerDb(s3, "Архив WAL", "Объектное хранилище")
-Rel_L(u, cdn, "Статика", "HTTPS")
-Rel_R(u, idp, "Вход")
-Rel_D(u, lb, "Вызывает API", "HTTPS")
-Rel_D(lb, app, "Запрос")
-Rel_R(app, cache, "Расписание")
-Rel_D(app, db, "Общая транзакция")
-Rel_U(worker, db, "Забирает задачи", "SKIP LOCKED")
-Rel_D(worker, mail, "Отправляет приглашения", "HTTPS")
-Rel_R(db, ro, "Репликация")
-Rel_L(db, s3, "Архив")
-Rel_R(worker, ro, "Строит отчёты")
+Rel_D(u, app, "Заявка через\nбалансировщик")
+Rel_D(app, db, "Одна транзакция")
+Rel_D(db, worker, "Задача доступна\nпосле COMMIT")
+Rel_D(worker, mail, "Приглашение")
+Rel_D(worker, ro, "Читает для отчёта")
+legend bottom
+ Обработчик сам читает задачи
+ с помощью SKIP LOCKED.
+endlegend
 @enduml

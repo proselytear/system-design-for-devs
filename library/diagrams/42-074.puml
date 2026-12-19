@@ -2,18 +2,18 @@
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
 skinparam defaultFontName SansSerif
-skinparam defaultFontSize 18
+skinparam defaultFontSize 19
 skinparam defaultFontColor #12334A
 skinparam ArrowColor #146A73
 skinparam ArrowFontColor #173E55
-skinparam ArrowFontSize 17
+skinparam ArrowFontSize 18
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
+skinparam padding 4
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
-skinparam NoteFontSize 17
+skinparam NoteFontSize 18
 skinparam NoteFontColor #5E3619
 hide footbox
 skinparam sequence {
@@ -22,36 +22,33 @@ skinparam sequence {
  ParticipantBackgroundColor #DDF3EF
  ParticipantBorderColor #19786E
  ParticipantFontStyle bold
- ParticipantFontSize 17
+ ParticipantFontSize 18
  ParticipantBorderThickness 1.5
  DividerBackgroundColor #EAF1FC
  DividerFontColor #1B4972
- DividerFontSize 17
+ DividerFontSize 18
  DividerBorderColor #6381A6
  GroupBorderColor #65869C
  GroupHeaderFontColor #10384A
  GroupBodyBackgroundColor #F5FAFC
  MessageAlign center
 }
-skinparam ParticipantPadding 7
-skinparam BoxPadding 6
-skinparam maxMessageSize 168
-
-participant Orders as O
-database "БД Orders" as DB
+skinparam ParticipantPadding 2
+skinparam BoxPadding 2
+database "БД" as DB
 participant Издатель as P
 queue Kafka as K
-participant "Сервис\nуведомлений" as N
-== Одна транзакция ==
-O -> DB : Итог\nи событие
-DB --> O : COMMIT
-note over O,DB: CONFIRMED в заказе\nOrderConfirmed в outbox
-== После перезапуска ==
-P -> DB : Читает\noutbox
+participant "Сервис\nписем" as N
+note over DB,N: Клиент уже получил 201\nс номером заказа
+== Подтверждение заказа ==
+note over DB,P: Один COMMIT в Orders\nCONFIRMED в заказе\nOrderConfirmed в Outbox
+== Отправка события ==
+P -> DB : Читает\nOutbox
 P -> K : Событие
 K --> P : ACK
+note over P,N: Сбой до отметки?\nВозможен повтор
 P -> DB : Ставит\nотметку
 N -> K : poll
-K --> N : Событие
-note over K,N: Notifications сохраняет\nзадание по event_id
+K --> N : Запись
+note over P,N: Задание на письмо\nодин раз по event_id
 @enduml

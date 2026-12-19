@@ -23,32 +23,31 @@ UpdateElementStyle("container", $bgColor="#09695F", $fontColor="#FFFFFF")
 UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
 UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
 hide stereotype
-skinparam LegendFontSize 17
+skinparam LegendFontSize 18
 skinparam nodesep 18
 skinparam ranksep 23
-skinparam ArrowFontSize 16
+skinparam ArrowFontSize 18
 
-Component(controller, "OrderController", "orders.api", "Принимает POST /orders")
-Component(service, "OrderService", "orders.application", "Сохраняет заказ, ключ и задание одной транзакцией")
-Component(users, "UsersApi", "users.api", "Возвращает профиль")
-ContainerDb(db, "PostgreSQL", "orders.*", "Заказ и задание")
-Component(worker, "Обработчик заданий", "orders.application", "Работает после COMMIT")
-Component(pay, "PaymentsApi", "payments.api", "Ведёт попытки оплаты")
-Component(notify, "NotificationsApi", "notifications.api", "Хранит квитанции")
-System_Ext(bank, "Платёжный провайдер")
-System_Ext(gw, "Сервис уведомлений")
-Rel_D(controller, service, "Передаёт заказ")
-Rel_R(service, users, "Читает профиль")
-Rel_D(service, db, "Запись", "JDBC")
-Rel_U(worker, db, "Читает задание и сохраняет итог", "JDBC")
-Rel_D(worker, pay, "Сумма и номер попытки")
-Rel_D(worker, notify, "После фиксации итога")
-Rel_D(pay, bank, "Списание", "HTTPS")
-Rel_D(notify, gw, "Уведомление", "HTTPS")
+Component(controller, "OrderController", "", "POST /orders")
+Component(service, "OrderService")
+ContainerDb(db, "Схема orders", "", "Заказ, ключ и задание")
+Component(worker, "Обработчик Orders")
+Component(pay, "PaymentsApi", "", "payments.api")
+ContainerDb(bankdb, "Схема payments", "", "Попытка оплаты")
+System_Ext(bank, "Банк")
+Rel_D(controller,service,"Передаёт заказ")
+Rel_D(service,db,"Одна транзакция")
+Rel_U(worker,db,"Читает задание после COMMIT")
+Rel_D(worker,pay,"Сумма и номер попытки")
+Rel_D(pay,bankdb,"Запись")
+Rel_D(pay,bank,"Списание")
 legend bottom
- **Сборка в CI**
- ArchUnit запрещает прямые зависимости
- Orders от внутренних классов Payments.
- Права в БД проверяют отдельно.
+ **При сборке**
+ ArchUnit ищет в Orders зависимости
+ от внутренних классов Payments.
+
+ **В PostgreSQL**
+ Роли Orders запрещён UPDATE
+ таблицы payments.attempts.
 endlegend
 @enduml

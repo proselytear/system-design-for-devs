@@ -1,4 +1,7 @@
 @startuml
+!$MAX_MESSAGE_SIZE = 208
+!$TECHN_FONT_SIZE = 16
+!$STEREOTYPE_FONT_SIZE = 16
 !include <C4/C4_Container>
 skinparam backgroundColor #FFFFFF
 skinparam shadowing false
@@ -10,7 +13,7 @@ skinparam ArrowFontColor #173E55
 skinparam ArrowFontSize 17
 skinparam ArrowThickness 1.8
 skinparam roundcorner 16
-skinparam padding 5
+skinparam padding 3
 skinparam dpi 116
 skinparam NoteBackgroundColor #FFF1D6
 skinparam NoteBorderColor #AB5B18
@@ -24,25 +27,25 @@ UpdateElementStyle("component", $bgColor="#DDF3EF", $fontColor="#12334A")
 UpdateRelStyle($textColor="#15354B", $lineColor="#23616D")
 hide stereotype
 skinparam LegendFontSize 17
-skinparam nodesep 18
-skinparam ranksep 23
-skinparam ArrowFontSize 16
+skinparam nodesep 14
+skinparam ranksep 14
+skinparam ArrowFontSize 18
 
 Person(buyer, "Покупатель")
 System_Ext(bank, "Банк")
-System_Ext(mail, "Почтовый сервис")
+System_Ext(mail, "Почта")
 System_Boundary(sys, "Orders") {
 Container(web, "Веб-клиент", "SPA")
-Container(api, "Core API", "Java", "Приём и чтение заказа")
-ContainerDb(db, "PostgreSQL", "SQL", "Заказы, ключи и outbox")
-Container(worker, "Обработчик заданий", "Java", "Работа после COMMIT")
+Container(api, "Core API", "Java")
+ContainerDb(db, "PostgreSQL", "SQL", "Заказ, ключ\nи Outbox")
+Container(worker, "Обработчик", "Java", "После COMMIT")
 ContainerQueue(kafka, "События", "Kafka")
 }
-Rel_D(buyer, web, "Оформляет заказ")
+Rel_D(buyer, web, "Заказ")
 Rel_D(web, api, "POST и GET", "HTTPS")
-Rel_D(api, db, "Сохраняет в одной транзакции", "JDBC")
-Rel_U(worker, db, "Читает задания и меняет статус", "JDBC")
-Rel_R(worker, kafka, "Итог заказа")
-Rel_D(worker, bank, "Платёж и сверка", "HTTPS")
-Rel_D(worker, mail, "Уведомление", "HTTPS")
+Rel_D(api, db, "Одна транзакция", "JDBC")
+Rel_U(worker, db, "Читает задание,\nменяет статус", "JDBC")
+Rel_R(worker, kafka, "Итог")
+Rel_D(worker, bank, "Платёж\nи сверка", "HTTPS")
+Rel_D(worker, mail, "Письмо", "HTTPS")
 @enduml
