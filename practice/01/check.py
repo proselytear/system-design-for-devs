@@ -153,6 +153,9 @@ def read_case():
     require(first["gateway_status"] == "201" and
             0 < int(retry["after_commit_s"]) < data["idempotency_key_ttl_seconds"],
             "В этом опыте заказ принят и ключ ещё действует при повторе.")
+    for row in (first, retry):
+        require(row["gateway_ms"].strip().isdecimal(),
+                f"В requests.csv для {row['case']} укажите в gateway_ms целое неотрицательное число миллисекунд.")
     require(all(row["client_received"] in ("yes", "no") for row in (first, retry)),
             "В client_received для first и retry укажите yes или no.")
     require(first["address_code"] != rows["changed_address"]["address_code"], "Нет пробы с новым адресом")
@@ -182,6 +185,8 @@ def compare(name, pair, result, jobs, limit_ms):
     print(f"requests.csv, first и retry. Шлюз вернул 201 в {accepted} из {len(pair)} случаев. "
           f"Доля ответов 201 за {limit_ms} мс или быстрее по порогу из inputs.json "
           f"составила {result['fast_events']} из {len(pair)}.")
+    print(f"Из бюджета приёма за две попытки потрачено {len(pair) - accepted}, "
+          f"из бюджета скорости {len(pair) - result['fast_events']}.")
     print(f"По отметкам client_received покупатель получил {received} из {len(pair)} ответов.")
     print(f"Прогноз по договорённостям Orders. Заказов {result['orders']}, исходных заданий {result['jobs']}.")
     for snapshot in ("before", name):

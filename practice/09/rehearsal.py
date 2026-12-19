@@ -42,8 +42,14 @@ def current(db):
 
 def describe(db, stage):
     print(stage, "Курсор и граница", current(db))
-    for row in db.execute("SELECT id,total,state,currency FROM orders ORDER BY id"):
-        print("  ", *row)
+    rows = list(db.execute("SELECT id,total,state,currency FROM orders ORDER BY id"))
+    old, new = read(db, "v1"), read(db, "v2")
+    check(len(rows) == len(old) == len(new), "Версии прочитали разное число заказов")
+    print("   id total state currency в БД | валюта v1 | валюта v2")
+    for row, v1, v2 in zip(rows, old, new):
+        print("  ", *row, "|", v1[2], "|", v2[2])
+        check(v1 == v2 == (row[0], row[1], "RUB"),
+              f"Сверьте номер, сумму и валюту заказа {row[0]} на шаге {stage}")
 
 
 def migrate_one(db, interrupt=False):

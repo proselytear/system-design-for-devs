@@ -69,6 +69,14 @@ class Isolation(unittest.TestCase):
             self.assertEqual(status, 404)
             self.assertIsNone(data)
         self._check_mismatched_get(warm=True)
+        # У c7 и c8 одна роль и один магазин, но заказ принадлежит только c7.
+        self.s.cache.clear()
+        self.assertEqual(self.s.get(CA, "A", 42), (200, ("A", 42, 15500)))
+        reads = self.s.reads
+        self.assertEqual(self.s.get(CA, "A", 42), (200, ("A", 42, 15500)))
+        self.assertEqual(self.s.reads, reads, "Повтор c7 должен попасть в кэш")
+        self.assertEqual(self.s.get(OTHER, "A", 42), (404, None),
+                         "Проверьте доступ c8 к A/42 сразу после чтения владельцем c7")
         self.assertEqual(before, {shop: self.s.snapshot(shop) for shop in "AB"})
 
     def test_checkout(self):

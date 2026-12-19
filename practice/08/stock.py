@@ -25,20 +25,25 @@ def quantities(db):
 
 def inventory(db):
     available, reserved, sold = quantities(db)
-    print("  свободно", available, "резерв", reserved, "продано", sold)
+    holders = [str(order) for order, in db.execute(
+        "SELECT order_id FROM decision WHERE state='RESERVED' ORDER BY order_id")]
+    print("  свободно", available, "резерв", reserved, "продано", sold,
+          "| заказы с резервом", ", ".join(holders) or "нет")
     return available + reserved + sold
 
 
 def stale_reads(rows):
-    db = database()
-    snapshots = [db.execute("SELECT available FROM stock").fetchone()[0] for row in rows[:2]]
-    for row, original in zip(rows, snapshots):
-        with db:
-            db.execute("UPDATE stock SET available=?", (original - 1,))
-            db.execute("INSERT INTO decision VALUES (?, 'RESERVED')", (row["order_id"],))
-    total = inventory(db)
-    db.close()
-    return total
+    if len(rows) < 2:
+        raise ValueError("Для двух чтений нужны два заказа из attempts.csv")
+    with closing(database()) as db:
+        snapshots = [db.execute("SELECT available FROM stock").fetchone()[0] for _ in rows[:2]]
+        for row, original in zip(rows, snapshots):
+            with db:
+                db.execute("UPDATE stock SET available=?", (original - 1,))
+                db.execute("INSERT INTO decision VALUES (?, 'RESERVED')", (row["order_id"],))
+            print("Запись заказа", row["order_id"], "| при чтении было", original)
+            total = inventory(db)
+        return total
 
 
 def reserve(db, row):
@@ -106,7 +111,8 @@ def safe_run(rows, final):
     print("Первый заказ", winner, "в конце", final)
     for row in rows:
         print("Получено", row["event_id"], "заказ", row["order_id"])
-        reserve(db, row)
+        result = reserve(db, row)
+        print("Результат обработки", result)
         total = inventory(db)
         assert total == 1
     assert db.execute("SELECT order_id FROM decision WHERE state='RESERVED'").fetchall() == [(winner,)]

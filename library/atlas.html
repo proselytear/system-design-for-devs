@@ -168,6 +168,7 @@ noscript{display:block;padding:18px;background:#fff4dc;border-radius:12px}
 <div class="grid">
 <aside id="side">
   <div class="lookup js">
+    <a id="course-home" href="../index.html" hidden>К списку материалов</a>
     <label class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       <input id="search" type="search" placeholder="Поиск по схемам" aria-label="Поиск по номеру, теме и тексту схем" autocomplete="off"></label>
     <div class="searchmeta"><span role="status" id="count">Занятий 45 · Схем 71</span><span aria-hidden="true">/</span></div>
@@ -6092,6 +6093,7 @@ W --&gt; P : 200 OK
   window.addEventListener('resize',()=>{if(!mobile.matches)drawer(false)});
   search.addEventListener('input',()=>filter());
   search.value='';
+  document.getElementById('course-home').hidden = !location.pathname.endsWith('/library/atlas.html');
   document.body.classList.add('active');
   filter(byID.get(location.hash.slice(1)));
   window.addEventListener('load',()=>{if(location.hash) window.scrollTo(0,0)},{once:true});

@@ -58,19 +58,26 @@ def immediate(order, verbose=False):
     # Повтор той же команды возвращает исходный ответ, включая отказ.
     saved, accepted = {}, []
     for q in order:
+        bookings_before = len(accepted)
+        decisions_before = len(saved)
         replay = q.key in saved
         if replay:
-            before, status = saved[q.key]
+            before, status, result = saved[q.key]
             if before != q:
                 raise ValueError("У запроса с прежним ключом изменилось содержимое")
         else:
-            status = 409 if any(q.conflicts(a) for a in accepted) else 201
-            if status == 201:
+            if any(q.conflicts(a) for a in accepted):
+                status, result = 409, "интервал занят"
+            else:
                 accepted.append(q)
-            saved[q.key] = q, status
+                status, result = 201, f"бронь №{len(accepted)}"
+            saved[q.key] = q, status, result
         verify(accepted)
         if verbose:
-            print(q.key, "повтор" if replay else "первый запрос", status, "|", summary(accepted))
+            print(q.key, "повтор" if replay else "первый запрос", status, result,
+                  "| новых броней", len(accepted) - bookings_before,
+                  "| новых решений", len(saved) - decisions_before)
+            print(" ", summary(accepted))
     return frozenset(a.key for a in accepted)
 
 
